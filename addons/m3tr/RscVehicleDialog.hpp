@@ -19,6 +19,7 @@
 
 class GVAR(VehicleDialog): EGVAR(common,RadioDialog) {
     m3trs_keys[] = GUI_VEHICLE_KEYS;
+    m3trs_keyActions[] = KEY_ACTIONS;
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;

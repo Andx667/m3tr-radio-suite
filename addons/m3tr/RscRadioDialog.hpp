@@ -23,6 +23,7 @@ class EGVAR(common,RadioDialog);
 
 class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     m3trs_keys[] = GUI_KEYS;
+    m3trs_keyActions[] = KEY_ACTIONS;
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;

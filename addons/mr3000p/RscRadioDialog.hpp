@@ -22,6 +22,14 @@ class EGVAR(common,RadioDialog);
 
 class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     m3trs_keys[] = GUI_KEYS;
+    // The keys double as digits (CAL 1 ... SET 0); SEL turns the menu page, ESC clears or goes
+    // home, the arrows step through the channels (see common's menuKey)
+    m3trs_keyActions[] = {
+        {"cal", "", "1"}, {"syn", "", "2"}, {"up", "up", "3"},
+        {"aut", "", "4"}, {"sel", "next", "5"}, {"down", "down", "6"},
+        {"alr", "", "7"}, {"pwr", "", "8"}, {"spc", "", "9"},
+        {"esc", "clear", ""}, {"set", "", "0"}, {"ent", "enter", ""}
+    };
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
@@ -59,6 +67,14 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class LcdSecureLabel: LcdSignalLabel {LCD_POS(0.45,0.85,0.17,0.13); text = "SEC";};
         class LcdSquelchLabel: LcdSignalLabel {LCD_POS(0.62,0.85,0.15,0.13); text = "SQ";};
         class LcdPowerLabel: LcdSignalLabel {LCD_POS(0.78,0.85,0.19,0.13); style = 1; text = "PWR";};
+
+        // Menu pages (CHAN, FREQ, BAT, ANT, LINK): title and page number, a large line, a small
+        // line and a hint
+        class MenuTitle: EGVAR(common,LcdText) {LCD_POS(0.03,0.03,0.6,0.15); m3trs_page = "menu"; m3trs_field = "title";};
+        class MenuNumber: MenuTitle {LCD_POS(0.63,0.03,0.34,0.15); style = 1; m3trs_field = "number";};
+        class MenuLine1: MenuTitle {LCD_POS(0.03,0.24,0.94,0.3); m3trs_field = "line1";};
+        class MenuLine2: MenuTitle {LCD_POS(0.03,0.59,0.94,0.15); m3trs_field = "line2";};
+        class MenuHint: MenuTitle {LCD_POS(0.03,0.82,0.94,0.14); m3trs_field = "hint";};
 
         // Keys: the shade under the invisible key area over the keypad
         class KeyPressed: EGVAR(common,KeyPressed) {};

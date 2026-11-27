@@ -34,6 +34,8 @@ if (_rackId != "") then {
 GVAR(currentRadioId) = _radioId;
 GVAR(currentGuiConfig) = _guiConfig;
 GVAR(menuPage) = "home";
+GVAR(menuInput) = "";
+GVAR(menuMessage) = "";
 GVAR(lcdControls) = [];
 createDialog getText (_guiConfig >> "m3trs_dialog");
 // Keep the LCD current (reception, transmission, battery) while the dialog is open

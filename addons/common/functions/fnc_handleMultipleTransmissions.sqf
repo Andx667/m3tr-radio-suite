@@ -79,5 +79,7 @@ if (_dbm < _sensitivity + (_rx getVariable ["squelch", 0])) exitWith {
     []
 };
 
+// For the LINK menu page
+[_radioId, "signal", _dbm] call acre_sys_data_fnc_setScratchData;
 [_radioId, true] call FUNC(setReceiving);
 [_best]

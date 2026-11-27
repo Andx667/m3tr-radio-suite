@@ -13,3 +13,10 @@ class LcdModulation: EGVAR(common,LcdText) {LCD_POS(0.04,0.54,0.15,0.19); m3trs_
 class LcdPower: EGVAR(common,LcdText) {LCD_POS(0.24,0.54,0.3,0.19); m3trs_field = "power";};
 class LcdMode: EGVAR(common,LcdText) {LCD_POS(0.04,0.77,0.3,0.19); text = "PLAIN";};
 class LcdSecure: EGVAR(common,LcdText) {LCD_POS(0.4,0.77,0.56,0.19); style = 1; m3trs_field = "secure"; m3trs_format = "SEC %1";};
+
+// Menu pages (CHAN, FREQ, BAT, ANT, LINK): title and page number, two lines and a hint
+class MenuTitle: EGVAR(common,LcdText) {LCD_POS(0.04,0.07,0.6,0.19); m3trs_page = "menu"; m3trs_field = "title";};
+class MenuNumber: MenuTitle {LCD_POS(0.66,0.07,0.3,0.19); style = 1; m3trs_field = "number";};
+class MenuLine1: MenuTitle {LCD_POS(0.04,0.31,0.92,0.19); m3trs_field = "line1";};
+class MenuLine2: MenuTitle {LCD_POS(0.04,0.54,0.92,0.19); m3trs_field = "line2";};
+class MenuHint: MenuTitle {LCD_POS(0.04,0.77,0.92,0.19); m3trs_field = "hint";};

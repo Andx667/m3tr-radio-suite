@@ -3,7 +3,8 @@
  * Author: Andx
  * Handles a click on the radio dialog's key area: finds the key under the mouse (the dialog's
  * m3trs_keys[], regions as fractions of the key area, which covers the keypad), darkens it
- * briefly, clicks and, while the radio is on, passes the key to the current menu page.
+ * briefly, clicks and, while the radio is on, passes the key to the menu as the action and digit
+ * the dialog's m3trs_keyActions[] give it ({key, action, digit}).
  *
  * Arguments:
  * 0: Key area control <CONTROL>
@@ -27,7 +28,8 @@ if (_button != 0) exitWith {};
 (ctrlPosition _area) params ["_areaX", "_areaY", "_areaW", "_areaH"];
 private _pointX = (_mouseX - _areaX) / _areaW;
 private _pointY = (_mouseY - _areaY) / _areaH;
-private _keys = getArray (configFile >> getText (GVAR(currentGuiConfig) >> "m3trs_dialog") >> "m3trs_keys");
+private _dialog = configFile >> getText (GVAR(currentGuiConfig) >> "m3trs_dialog");
+private _keys = getArray (_dialog >> "m3trs_keys");
 private _index = _keys findIf {
     _x params ["", "_x0", "_y0", "_w", "_h"];
     _pointX >= _x0 && {_pointX <= _x0 + _w} && {_pointY >= _y0} && {_pointY <= _y0 + _h}
@@ -47,5 +49,9 @@ _shade ctrlCommit 0;
 
 // The keys do nothing while the radio is off
 if (([GVAR(currentRadioId), "getOnOffState"] call acre_sys_data_fnc_dataEvent) != 1) exitWith {};
-["key", _key] call (GVAR(menuPages) get GVAR(menuPage));
+private _actions = getArray (_dialog >> "m3trs_keyActions");
+private _mapped = _actions findIf {_x select 0 == _key};
+if (_mapped == -1) exitWith {};
+(_actions select _mapped) params ["", "_action", "_digit"];
+[_action, _digit] call FUNC(menuKey);
 [] call FUNC(renderGui);

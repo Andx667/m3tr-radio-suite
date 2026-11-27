@@ -35,6 +35,9 @@ class CfgAcreComponents {
         // 20 W, like ACRE2's AN/PRC-117F
         m3trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         m3trs_transmitPower = 20000;
+        // VHF/UHF (MR300xU)
+        m3trs_frequencyMin = 30;
+        m3trs_frequencyMax = 512;
         // The M3TR has its own power switch
         m3trs_volumeIsPower = 0;
     };
