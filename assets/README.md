@@ -96,3 +96,7 @@ What it does for each model in `MODELS`:
 Part offsets are relative to the first part's origin, in Blender axes. HEMTT binarizes the P3D at build time, using `model.cfg` from the addon.
 
 Rebuilding a model always changes its P3D slightly, even when nothing else changed: the exporter writes the box LODs' sharp edges in a different order each run. The geometry is the same, so only rebuild and commit the models you actually changed. `--only icon` re-renders a picture without touching the P3D.
+
+## Promo images
+
+`python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery and the README banner into `img/`. `tools/promo/scene.py` builds a tabletop scene in Blender (Cycles) from the same entities and parts as the models, in a composition modelled on the author's original render: dark background, warm side light, shallow depth of field. `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). They are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
