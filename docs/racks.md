@@ -53,11 +53,19 @@ Add `"trs_m3tr"` or `"trs_mr3000p"` (the addon of the rack you use) to your `req
 ACRE2's API adds racks at mission time. Run it on the server. The third argument forces the vehicle's rack initialisation: ACRE2 otherwise initialises racks only when someone gets in, and refuses to add racks to a vehicle before that.
 
 ```sqf
-// An empty MR3000P adapter for the driver and front passenger
-[_vehicle, ["ACRE_TRS_MR3000P_VEHICLE", "Dash", "Dash", true, ["driver", ["cargo", 0]], [], "", [], []], true] call acre_api_fnc_addRackToVehicle;
-
 // An M3TR installation with the radio mounted, for driver and commander
 [_vehicle, ["ACRE_TRS_M3TR_VEHICLE", "Radio", "Rad", false, ["driver", "commander"], [], "ACRE_TRS_M3TR", [], ["intercom_1"]], true] call acre_api_fnc_addRackToVehicle;
+```
+
+The initialisation isn't finished right away. To add more racks to the same vehicle, wait for it instead of forcing it again; a rack added before it is finished is refused:
+
+```sqf
+// A second rack: an empty MR3000P adapter for the driver and front passenger
+[{
+    [_this] call acre_api_fnc_areVehicleRacksInitialized
+}, {
+    [_this, ["ACRE_TRS_MR3000P_VEHICLE", "Dash", "Dash", true, ["driver", ["cargo", 0]], [], "", [], []], false] call acre_api_fnc_addRackToVehicle;
+}, _vehicle] call CBA_fnc_waitUntilAndExecute;
 ```
 
 The rack arguments are ACRE2's: rack class, name, short name, radio removable, allowed positions, disabled positions, mounted radio, components, intercoms.

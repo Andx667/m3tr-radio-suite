@@ -111,7 +111,9 @@ class CfgAcreComponents {
                 initializeComponent = "acre_sys_rack_fnc_initializeRack";
 
                 attachComponent = "acre_sys_rack_fnc_attachComponent";
-                detachComponent = "acre_sys_data_fnc_noApiSystemFunction";
+                // ACRE2's system handler does the detaching; an empty entry skips the rack-specific
+                // call instead of logging a "not defined" warning on every unmount
+                detachComponent = "";
                 mountableRadio = QFUNC(rackMountableRadio);
                 mountRadio = QFUNC(rackMountRadio);
                 unmountRadio = QFUNC(rackUnmountRadio);
