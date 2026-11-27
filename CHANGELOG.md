@@ -15,7 +15,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Added
 
-* MR3000P - Add the MR3000P handheld radio as a placeable object in Eden and Zeus by Andx
+* MR3000P - Add the MR3000P handheld radio as a placeable object in Eden and Zeus (#3) by Andx
 
 ## [0.1.0] - 2026-09-14
 
