@@ -1,0 +1,37 @@
+// ACRE2 data interface
+PREP(initializeRadio);
+PREP(getState);
+PREP(setState);
+PREP(getStates);
+PREP(getVolume);
+PREP(setVolume);
+PREP(getSpatial);
+PREP(setSpatial);
+PREP(getOnOffState);
+PREP(setOnOffState);
+PREP(getCurrentChannel);
+PREP(setCurrentChannel);
+PREP(getChannelData);
+PREP(getCurrentChannelData);
+PREP(setChannelData);
+PREP(getChannelDescription);
+PREP(isExternalAudio);
+PREP(getExternalAudioPosition);
+
+// ACRE2 transmission interface
+PREP(handleBeginTransmission);
+PREP(handleEndTransmission);
+PREP(handleSignalData);
+PREP(handleMultipleTransmissions);
+PREP(handlePTTDown);
+PREP(handlePTTUp);
+
+// ACRE2 interact interface
+PREP(openGui);
+PREP(closeGui);
+
+// Internal
+PREP(registerPresets);
+PREP(setReceiving);
+PREP(renderGui);
+PREP(onKnob);
