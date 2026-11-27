@@ -38,4 +38,4 @@ if (_knob == "volume") then {
     ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
 };
 
-call FUNC(renderGui);
+[] call FUNC(renderGui);
