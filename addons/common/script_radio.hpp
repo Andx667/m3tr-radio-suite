@@ -14,8 +14,6 @@
 // Every radio dialog uses the same IDD and IDCs, so one set of functions drives them all.
 
 #define IDD_RADIO 17300
-#define IDC_DISPLAY_CHANNEL 101
-#define IDC_DISPLAY_FREQUENCY 102
 #define IDC_CHANNEL 201
 #define IDC_VOLUME 202
 #define IDC_POWER 203
@@ -23,6 +21,20 @@
 #define IDC_CHANNEL_PICTURE 301
 #define IDC_VOLUME_PICTURE 302
 #define IDC_POWER_PICTURE 303
+// Invisible button over the whole radio picture that finds the clicked key (m3trs_keys[] of the
+// dialog), and the shade that briefly darkens a pressed key
+#define IDC_KEYS 204
+#define IDC_KEY_PRESSED 304
+
+// LCD controls are placed in fractions of the display region. A dialog defines LCD_BOX_X/Y/W/H
+// (its picture box) and LCD_DISPLAY_X/Y/W/H (the display region from its gui_layout.hpp) and
+// then places each control with LCD_POS(x, y, w, h); the text fills the control's height.
+#define LCD_POS(fx,fy,fw,fh) \
+    x = QUOTE(LCD_BOX_X + (LCD_DISPLAY_X + fx * LCD_DISPLAY_W) * LCD_BOX_W); \
+    y = QUOTE(LCD_BOX_Y + (LCD_DISPLAY_Y + fy * LCD_DISPLAY_H) * LCD_BOX_H); \
+    w = QUOTE(fw * LCD_DISPLAY_W * LCD_BOX_W); \
+    h = QUOTE(fh * LCD_DISPLAY_H * LCD_BOX_H); \
+    sizeEx = QUOTE(fh * LCD_DISPLAY_H * LCD_BOX_H)
 
 // The radio picture is a square box, 85 % of the screen height, centred. pixelW / pixelH keeps
 // it square on every aspect ratio. Regions from a radio's gui_layout.hpp are fractions of it.

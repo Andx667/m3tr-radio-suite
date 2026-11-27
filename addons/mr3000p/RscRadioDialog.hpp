@@ -1,14 +1,27 @@
 #include "gui_layout.hpp"
 
 class RscPicture;
-class EGVAR(common,DisplayLine);
+class EGVAR(common,LcdText);
+class EGVAR(common,LcdSegment);
+class EGVAR(common,KeyArea);
+class EGVAR(common,KeyPressed);
 class EGVAR(common,Knob);
 class EGVAR(common,RadioDialog);
 
 // Positions come from gui_layout.hpp (fractions of the picture box, see common's
 // script_radio.hpp). The region names are written out: the preprocessor doesn't expand
 // pasted macro names.
+#define LCD_BOX_X BOX_X
+#define LCD_BOX_Y BOX_Y
+#define LCD_BOX_W BOX_W
+#define LCD_BOX_H BOX_H
+#define LCD_DISPLAY_X GUI_DISPLAY_X
+#define LCD_DISPLAY_Y GUI_DISPLAY_Y
+#define LCD_DISPLAY_W GUI_DISPLAY_W
+#define LCD_DISPLAY_H GUI_DISPLAY_H
+
 class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
+    m3trs_keys[] = GUI_KEYS;
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
@@ -21,19 +34,39 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     };
 
     class controls {
-        // The LCD covers the display texture, which has a fixed reading baked in.
-        class DisplayChannel: EGVAR(common,DisplayLine) {
-            idc = IDC_DISPLAY_CHANNEL;
-            x = QUOTE(BOX_X + GUI_DISPLAY_X * BOX_W);
-            y = QUOTE(BOX_Y + GUI_DISPLAY_Y * BOX_H);
-            w = QUOTE(GUI_DISPLAY_W * BOX_W);
-            h = QUOTE(GUI_DISPLAY_H * BOX_H / 2);
-            sizeEx = QUOTE(GUI_DISPLAY_H * BOX_H * 0.36);
-            colorBackground[] = {0.58, 0.714, 0.71, 1}; // the LCD in the render
-        };
-        class DisplayFrequency: DisplayChannel {
-            idc = IDC_DISPLAY_FREQUENCY;
-            y = QUOTE(BOX_Y + (GUI_DISPLAY_Y + GUI_DISPLAY_H / 2) * BOX_H);
+        // LCD, laid out like the original's home screen. The labels are the radio's own
+        // markings. The build takes the fixed reading off the display picture.
+        class LcdMode: EGVAR(common,LcdText) {LCD_POS(0.03,0.02,0.1,0.13); text = "C";};
+        class LcdRxTx: EGVAR(common,LcdText) {LCD_POS(0.36,0.02,0.15,0.13); m3trs_field = "rxtx";};
+        class LcdOwn: EGVAR(common,LcdText) {LCD_POS(0.6,0.02,0.37,0.13); style = 1; m3trs_field = "own"; m3trs_format = "OWN:%1";};
+        class LcdChannelLabel: LcdMode {LCD_POS(0.03,0.16,0.12,0.12); text = "CH";};
+        class LcdFrequencyLabel: LcdMode {LCD_POS(0.3,0.16,0.45,0.12); text = "FREQUENCY";};
+        class LcdUnit: LcdMode {LCD_POS(0.78,0.16,0.19,0.12); style = 1; text = "MHz";};
+        class LcdChannel: EGVAR(common,LcdText) {LCD_POS(0.02,0.29,0.13,0.32); m3trs_field = "channel";};
+        class LcdModulation: EGVAR(common,LcdText) {LCD_POS(0.15,0.29,0.12,0.15); m3trs_field = "modulation";};
+        class LcdFrequency: EGVAR(common,LcdText) {LCD_POS(0.27,0.29,0.71,0.32); style = 1; m3trs_field = "frequency";};
+        class LcdRule: LcdMode {LCD_POS(0.03,0.62,0.94,0.06); text = "-------------------------------";};
+        class LcdBattery1: EGVAR(common,LcdSegment) {LCD_POS(0.04,0.72,0.035,0.11); m3trs_field = "batteryBars"; m3trs_segment = 1;};
+        class LcdBattery2: LcdBattery1 {LCD_POS(0.085,0.72,0.035,0.11); m3trs_segment = 2;};
+        class LcdBattery3: LcdBattery1 {LCD_POS(0.13,0.72,0.035,0.11); m3trs_segment = 3;};
+        class LcdBattery4: LcdBattery1 {LCD_POS(0.175,0.72,0.035,0.11); m3trs_segment = 4;};
+        class LcdSignal: EGVAR(common,LcdText) {LCD_POS(0.27,0.71,0.17,0.13); style = 2; m3trs_field = "signal";};
+        class LcdSecure: LcdSignal {LCD_POS(0.45,0.71,0.17,0.13); m3trs_field = "secure";};
+        class LcdSquelch: LcdSignal {LCD_POS(0.62,0.71,0.15,0.13); m3trs_field = "squelch";};
+        class LcdPower: LcdSignal {LCD_POS(0.78,0.71,0.19,0.13); style = 1; m3trs_field = "power";};
+        class LcdBatteryLabel: LcdMode {LCD_POS(0.03,0.85,0.2,0.13); text = "BAT";};
+        class LcdSignalLabel: LcdMode {LCD_POS(0.27,0.85,0.17,0.13); style = 2; text = "SIG";};
+        class LcdSecureLabel: LcdSignalLabel {LCD_POS(0.45,0.85,0.17,0.13); text = "SEC";};
+        class LcdSquelchLabel: LcdSignalLabel {LCD_POS(0.62,0.85,0.15,0.13); text = "SQ";};
+        class LcdPowerLabel: LcdSignalLabel {LCD_POS(0.78,0.85,0.19,0.13); style = 1; text = "PWR";};
+
+        // Keys: the shade under the invisible key area, both under the knob buttons
+        class KeyPressed: EGVAR(common,KeyPressed) {};
+        class Keys: EGVAR(common,KeyArea) {
+            x = QUOTE(BOX_X);
+            y = QUOTE(BOX_Y);
+            w = QUOTE(BOX_W);
+            h = QUOTE(BOX_H);
         };
 
         // Knob pictures (one per position, set by renderGui) under the invisible knob buttons
@@ -72,3 +105,12 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         };
     };
 };
+
+#undef LCD_BOX_X
+#undef LCD_BOX_Y
+#undef LCD_BOX_W
+#undef LCD_BOX_H
+#undef LCD_DISPLAY_X
+#undef LCD_DISPLAY_Y
+#undef LCD_DISPLAY_W
+#undef LCD_DISPLAY_H

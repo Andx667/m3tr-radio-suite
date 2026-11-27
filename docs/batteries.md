@@ -31,7 +31,7 @@ The defaults are about the real radios'. Most missions are shorter: lower the ba
 - A radio that is switched off doesn't drain.
 - A radio mounted in a [vehicle rack](racks.md) runs on vehicle power and doesn't drain either.
 
-The charge shows on the radio's display next to the channel (`CH 3 74%`, or `LOW` below 10%). When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
+The charge shows on the radio's display: battery bars on the MR3000P, a battery gauge on the M3TR. Below 10% it blinks. When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
 
 ## Swapping
 

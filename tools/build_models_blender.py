@@ -24,6 +24,8 @@ job = json.loads(sys.argv[sys.argv.index("--") + 1])
 region_points = {}
 # GUI knobs: knob name -> its source objects, kept out of the joined mesh so they can turn
 knob_objects = {}
+# GUI keys: key object name prefix -> world-space points of each loose part of that object
+key_islands = {}
 
 A3OB = "bl_ext.user_default.Arma3ObjectBuilder"
 
@@ -89,6 +91,73 @@ def placement(offset, rotation):
     return Matrix.Translation(offset) @ Euler([math.radians(a) for a in rotation], "XYZ").to_matrix().to_4x4()
 
 
+def islands(mesh):
+    # Vertex positions of each loose part of a mesh
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    seen, parts = set(), []
+    for vert in bm.verts:
+        if vert.index in seen:
+            continue
+        stack, points = [vert], []
+        seen.add(vert.index)
+        while stack:
+            current = stack.pop()
+            points.append(current.co.copy())
+            for edge in current.link_edges:
+                other = edge.other_vert(current)
+                if other.index not in seen:
+                    seen.add(other.index)
+                    stack.append(other)
+        parts.append(points)
+    bm.free()
+    return parts
+
+
+def key_regions(project):
+    # Click regions of the keys, "key_<name>": [x, y, w, h]. A key object's loose parts that
+    # overlap on screen are one key (e.g. key body and face); the keys are sorted into rows
+    # top to bottom, each left to right, and named from the job's grid. "dpad" splits one part
+    # into up, down, left and right thirds.
+    regions = {}
+    for prefix, grid in job.get("gui_keys", {}).items():
+        boxes = []
+        for points in key_islands.get(prefix, []):
+            xs, ys = zip(*(project(p) for p in points))
+            box = [min(xs), min(ys), max(xs), max(ys)]
+            for other in boxes:
+                if box[0] < other[2] and other[0] < box[2] and box[1] < other[3] and other[1] < box[3]:
+                    other[:] = [min(box[0], other[0]), min(box[1], other[1]), max(box[2], other[2]), max(box[3], other[3])]
+                    break
+            else:
+                boxes.append(box)
+        if grid == "dpad":
+            if len(boxes) != 1:
+                raise RuntimeError(f"Expected one D-pad part in {prefix}, found {len(boxes)}")
+            x0, y0, x1, y1 = boxes[0]
+            w, h = (x1 - x0) / 3, (y1 - y0) / 3
+            named = {"up": [x0 + w, y0, x0 + 2 * w, y0 + h], "down": [x0 + w, y1 - h, x0 + 2 * w, y1],
+                     "left": [x0, y0 + h, x0 + w, y0 + 2 * h], "right": [x1 - w, y0 + h, x1, y0 + 2 * h]}
+        else:
+            boxes.sort(key=lambda b: (b[1] + b[3]) / 2)
+            rows = []
+            for box in boxes:
+                if rows and (box[1] + box[3]) / 2 - (rows[-1][0][1] + rows[-1][0][3]) / 2 < (box[3] - box[1]) / 2:
+                    rows[-1].append(box)
+                else:
+                    rows.append([box])
+            shape = [len(row) for row in rows]
+            if shape != [len(row) for row in grid]:
+                raise RuntimeError(f"Keys of {prefix} form rows {shape}, the grid expects {[len(r) for r in grid]}")
+            named = {}
+            for row, names in zip(rows, grid):
+                for box, name in zip(sorted(row, key=lambda b: b[0]), names):
+                    named[name] = box
+        for name, (x0, y0, x1, y1) in named.items():
+            regions[f"key_{name}"] = [round(x0, 4), round(y0, 4), round(x1 - x0, 4), round(y1 - y0, 4)]
+    return regions
+
+
 def assemble():
     parts = []
     for part_index, (entity, offset, *extra) in enumerate(job["parts"]):
@@ -114,6 +183,9 @@ def assemble():
             for region, prefixes in job.get("gui_regions", {}).items():
                 if obj.name.startswith(tuple(prefixes)):
                     region_points.setdefault(region, []).extend(v.co.copy() for v in obj.data.vertices)
+            for prefix in job.get("gui_keys", {}):
+                if obj.name.startswith(prefix):
+                    key_islands.setdefault(prefix, []).extend(islands(obj.data))
             knob = next((k for k, spec in job.get("gui_knobs", {}).items() if obj.name.startswith(tuple(spec["objects"]))), None)
             if knob:
                 knob_objects.setdefault(knob, []).append(obj)
@@ -336,6 +408,7 @@ def render_gui(obj, path):
     for name, points in region_points.items():
         xs, ys = zip(*(project(p) for p in points))
         regions[name] = [round(min(xs), 4), round(min(ys), 4), round(max(xs) - min(xs), 4), round(max(ys) - min(ys), 4)]
+    regions.update(key_regions(project))
     with open(os.path.splitext(path)[0] + ".json", "w") as f:
         json.dump(regions, f)
     log("regions", regions)

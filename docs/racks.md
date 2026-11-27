@@ -89,4 +89,4 @@ private _station = createVehicle ["m3trs_m3tr_station", getPosATL player, [], 0,
 
 - Mount and unmount radios through ACE3's interaction menu, as with ACRE2's racks.
 - From an allowed seat, use the rack's radio like your own: select it, open it with ACRE2's *Open radio* key and talk with PTT.
-- The M3TR opens a wide window showing it in the rack's vehicle mount. Its knobs work like in the M3TR window.
+- The M3TR opens a wide window showing it in the rack's vehicle mount. Its knobs, keys and display work like in the M3TR window.

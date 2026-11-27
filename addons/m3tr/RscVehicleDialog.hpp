@@ -8,7 +8,17 @@
 #define VBOX_X (0.5 - VBOX_W / 2)
 #define VBOX_Y (0.5 - VBOX_H / 2)
 
+#define LCD_BOX_X VBOX_X
+#define LCD_BOX_Y VBOX_Y
+#define LCD_BOX_W VBOX_W
+#define LCD_BOX_H VBOX_H
+#define LCD_DISPLAY_X GUI_VEHICLE_DISPLAY_X
+#define LCD_DISPLAY_Y GUI_VEHICLE_DISPLAY_Y
+#define LCD_DISPLAY_W GUI_VEHICLE_DISPLAY_W
+#define LCD_DISPLAY_H GUI_VEHICLE_DISPLAY_H
+
 class GVAR(VehicleDialog): EGVAR(common,RadioDialog) {
+    m3trs_keys[] = GUI_VEHICLE_KEYS;
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
@@ -21,19 +31,15 @@ class GVAR(VehicleDialog): EGVAR(common,RadioDialog) {
     };
 
     class controls {
-        // The LCD covers the display texture, which has a fixed reading baked in.
-        class DisplayChannel: EGVAR(common,DisplayLine) {
-            idc = IDC_DISPLAY_CHANNEL;
-            x = QUOTE(VBOX_X + GUI_VEHICLE_DISPLAY_X * VBOX_W);
-            y = QUOTE(VBOX_Y + GUI_VEHICLE_DISPLAY_Y * VBOX_H);
-            w = QUOTE(GUI_VEHICLE_DISPLAY_W * VBOX_W);
-            h = QUOTE(GUI_VEHICLE_DISPLAY_H * VBOX_H / 2);
-            sizeEx = QUOTE(GUI_VEHICLE_DISPLAY_H * VBOX_H * 0.42);
-            colorBackground[] = {0.741, 0.89, 0.937, 1}; // the LCD in the render
-        };
-        class DisplayFrequency: DisplayChannel {
-            idc = IDC_DISPLAY_FREQUENCY;
-            y = QUOTE(VBOX_Y + (GUI_VEHICLE_DISPLAY_Y + GUI_VEHICLE_DISPLAY_H / 2) * VBOX_H);
+        #include "lcd.hpp"
+
+        // Keys: the shade under the invisible key area, both under the knob buttons
+        class KeyPressed: EGVAR(common,KeyPressed) {};
+        class Keys: EGVAR(common,KeyArea) {
+            x = QUOTE(VBOX_X);
+            y = QUOTE(VBOX_Y);
+            w = QUOTE(VBOX_W);
+            h = QUOTE(VBOX_H);
         };
 
         // Knob pictures (one per position, set by renderGui) under the invisible knob buttons
@@ -88,3 +94,12 @@ class GVAR(VehicleDialog): EGVAR(common,RadioDialog) {
         };
     };
 };
+
+#undef LCD_BOX_X
+#undef LCD_BOX_Y
+#undef LCD_BOX_W
+#undef LCD_BOX_H
+#undef LCD_DISPLAY_X
+#undef LCD_DISPLAY_Y
+#undef LCD_DISPLAY_W
+#undef LCD_DISPLAY_H

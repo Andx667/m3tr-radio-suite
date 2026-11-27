@@ -18,6 +18,10 @@ GVAR(radioClasses) = (configProperties [configFile >> "CfgAcreComponents", "isCl
 
 if (hasInterface) then {
     GVAR(currentRadioId) = "";
+    GVAR(lcdControls) = [];
+    // Radio menu pages, see fnc_menuHome
+    GVAR(menuPages) = createHashMapFromArray [["home", FUNC(menuHome)]];
+    GVAR(menuPage) = "home";
 };
 
 ADDON = true;
