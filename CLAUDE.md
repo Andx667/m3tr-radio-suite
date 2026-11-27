@@ -1,11 +1,11 @@
-# MOD_TITLE (MOD_REPO)
+# Tactical Radio Suite (tactical-radio-suite)
 
-Arma 3 mod built on CBA and ACE, packaged with HEMTT. It runs inside large modsets next to other mods and must load cleanly beside them; other mods and missions should be able to build on it.
+Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs inside large modsets next to other mods and must load cleanly beside them; other mods and missions should be able to build on it.
 
-<!-- Fill in per repo: prefix, docs location, required mods. Delete sections that don't apply. -->
-- **Prefix**: `MOD_PREFIX` (globals `MOD_PREFIX_<component>_*`, classnames `MOD_PREFIX_*`)
-- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/MOD_REPO/>)
-- **Hard dependencies**: CBA_A3 <!-- adjust -->
+- **Prefix**: `trs` (globals `trs_<component>_*`, classnames `trs_*`)
+- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/tactical-radio-suite/>)
+- **Hard dependencies**: CBA_A3, ACRE2
+- **Assets**: based on "R&S Military radio" by ~D-Try~ (Sketchfab, CC BY 4.0) — credit required wherever the mod is published. The model depicts the Rohde & Schwarz MR3000P (handheld) and M3TR (manpack/vehicle transceiver, with a shock-mounted vehicle installation and amplifier/filter unit); in-game names stay generic unless decided otherwise.
 
 ## Guiding principles
 
@@ -110,7 +110,7 @@ A behaviour change without matching docs updates is incomplete.
 ## Don'ts
 
 - No rewrites of working components without an agreed issue.
-- No new dependencies beyond CBA/ACE outside compat addons.
+- No new dependencies beyond CBA/ACRE outside compat addons (ACE goes in a compat addon too).
 - No `remoteExec`/`publicVariable` where a CBA event fits; no scheduled polling.
 - No public functions or events "just in case".
 - No unrelated formatting changes in functional PRs.

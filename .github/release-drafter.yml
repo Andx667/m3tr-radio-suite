@@ -38,8 +38,7 @@ exclude-labels:
 
 change-template: '* $TITLE (#$NUMBER) by $AUTHOR'
 template: |
-  <!-- TEMPLATE: list required addons/DLC here, e.g. -->
-  <!-- _Requires [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACE3](https://github.com/acemod/ACE3)._ -->
+  _Requires [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2)._
 
   ## Summary
 

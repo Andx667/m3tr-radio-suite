@@ -1,29 +1,27 @@
-# MOD_TITLE
+# Tactical Radio Suite
 
 <p align="center">
-    <img src="https://github.com/Andx667/MOD_REPO/blob/main/img/icon.png" alt="MOD_TITLE Logo">
+    <img src="https://github.com/Andx667/tactical-radio-suite/blob/main/img/icon.png" alt="Tactical Radio Suite Logo">
 </p>
 
 <p align="center">
-    <a href="https://github.com/Andx667/MOD_REPO/issues">
-        <img src="https://img.shields.io/github/issues-raw/Andx667/MOD_REPO.svg?style=flat-square&label=Issues" alt="MOD_TITLE Issues">
+    <a href="https://github.com/Andx667/tactical-radio-suite/issues">
+        <img src="https://img.shields.io/github/issues-raw/Andx667/tactical-radio-suite.svg?style=flat-square&label=Issues" alt="Tactical Radio Suite Issues">
     </a>
     <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=0">
-        <img src="https://img.shields.io/steam/downloads/0.svg?style=flat-square&label=Downloads" alt="MOD_TITLE Downloads">
+        <img src="https://img.shields.io/steam/downloads/0.svg?style=flat-square&label=Downloads" alt="Tactical Radio Suite Downloads">
     </a>
-    <a href="https://github.com/Andx667/MOD_REPO/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MOD_TITLE License">
+    <a href="https://github.com/Andx667/tactical-radio-suite/blob/main/LICENSE">
+        <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="Tactical Radio Suite License">
     </a>
     <br>
-    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/MOD_REPO/check.yml?style=flat-square&label=Check" alt="Check">
-    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/MOD_REPO/validate.yml?style=flat-square&label=Validate" alt="Validate">
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/tactical-radio-suite/check.yml?style=flat-square&label=Check" alt="Check">
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/tactical-radio-suite/validate.yml?style=flat-square&label=Validate" alt="Validate">
 </p>
 
-__Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3).
-<!-- TEMPLATE: if this mod has no hard dependency, replace the line above with something like: -->
-<!-- __No hard dependencies__ — built on Arma 3's own <X> module. -->
+__Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2).
 
-__MOD_TITLE__ (MOD_ABBR) one-sentence description of what the mod does.
+__Tactical Radio Suite__ (TRS) an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
 
 The project is entirely __open-source__ and any contributions are welcome.
 
@@ -32,8 +30,10 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features
 
-- Feature one
-- Feature two
+- Handheld radio for ACRE2 (in development)
+- Swappable antennas (in development)
+- Usable batteries (in development)
+- Rack-mounted vehicle and station radio (in development)
 
 ## Contributing
 
@@ -45,4 +45,4 @@ Radio, antenna, battery and accessory models: [R&S Military radio](https://sketc
 
 ## License
 
-MOD_TITLE is licensed under [MIT](./LICENSE).
+Tactical Radio Suite is licensed under [MIT](./LICENSE).

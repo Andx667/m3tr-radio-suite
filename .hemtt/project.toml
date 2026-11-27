@@ -1,6 +1,6 @@
-name = "MOD_TITLE"
+name = "Tactical Radio Suite"
 author = "Andx"
-prefix = "MOD_PREFIX"
+prefix = "trs"
 mainprefix = "z"
 
 [version]
