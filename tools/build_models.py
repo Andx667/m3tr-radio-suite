@@ -60,8 +60,8 @@ TEXTURE_SETS = {
 # channel = channel index, volume = volume / 0.2, power = 0 off / 1 on. The display region is
 # found in the render (the lit LCD).
 
-# Volume knob: six positions 30 degrees apart, turning clockwise to go up. Modelled at
-# position 4, ACRE2's default volume (0.8).
+# Volume knob without a scale (MR3000P): six positions 30 degrees apart, turning clockwise to
+# go up. Modelled at position 4, ACRE2's default volume (0.8).
 VOLUME_ANGLES = [(4 - i) * 30 for i in range(6)]
 
 MODELS = {
@@ -119,14 +119,20 @@ MODELS = {
         "icon_view": [-0.6, 1, 2.2],
         "gui": {
             "parts": [["m3tr_radio", [0, 0, 0]]],
-            # The control panel on top, seen from the -Y side so its labels read upright
-            "view": [0, -0.35, 1],
-            # Channel selector (20 degrees per channel), power/mode switch and VOL knob. The
-            # switch is modelled at RX/TX; OFF is 75 degrees anticlockwise.
+            # The control panel on top, seen straight down. A slanted view shifts the tall
+            # pointer knobs' tops against the panel markings (parallax); the tiny -Y offset
+            # only orients the camera so the labels read upright.
+            "view": [0, -0.01, 1],
+            # Angles measured from the panel markings in a top-down render:
+            # - Channel selector: marks every 30 degrees clockwise MAN, 1-9, MORE, modelled at
+            #   1. Channels 1-9 use positions 1-9, channels 10-16 rest on MORE.
+            # - Power switch: modelled at RX/TX; RX is 28 and OFF 58 degrees anticlockwise.
+            # - VOL: the volume arc runs clockwise from 7 degrees anticlockwise of the modelled
+            #   pointer (quiet end) to 77 degrees clockwise of it (loud end).
             "knobs": {
-                "channel": {"objects": ["RadioMR300.160"], "angles": [-20 * i for i in range(16)]},
-                "power": {"objects": ["RadioMR300.194"], "angles": [75, 0]},
-                "volume": {"objects": ["RadioMR300.159"], "angles": VOLUME_ANGLES},
+                "channel": {"objects": ["RadioMR300.160"], "angles": [-30 * min(i, 9) for i in range(16)]},
+                "power": {"objects": ["RadioMR300.194"], "angles": [58, 0]},
+                "volume": {"objects": ["RadioMR300.159"], "angles": [round(7 - 16.8 * i, 1) for i in range(6)]},
             },
         },
     },
