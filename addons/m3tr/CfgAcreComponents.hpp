@@ -59,7 +59,7 @@ class CfgAcreComponents {
         };
     };
 
-    // Whip antenna (about 0.75 m). Gain: ACRE2's SEM-52 long antenna (0.9 m, 30-90 MHz).
+    // Antenna (about 0.75 m). Gain: ACRE2's SEM-52 long antenna (0.9 m, 30-90 MHz).
     // Same name as the inventory item. TNC like both radios' antenna connectors, so it fits either.
     class GVAR(antenna): ACRE_BaseAntenna {
         name = CSTRING(Antenna_DisplayName);

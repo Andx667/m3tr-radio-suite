@@ -2,10 +2,10 @@
 <Project name="trs">
     <Package name="m3tr">
         <Key ID="STR_trs_m3tr_Antenna_DescriptionShort">
-            <English>Long whip antenna for the M3TR</English>
+            <English>Antenna for the M3TR</English>
         </Key>
         <Key ID="STR_trs_m3tr_Antenna_DisplayName">
-            <English>M3TR Whip Antenna</English>
+            <English>M3TR Antenna</English>
         </Key>
         <Key ID="STR_trs_m3tr_Battery_DescriptionShort">
             <English>Battery for the M3TR</English>

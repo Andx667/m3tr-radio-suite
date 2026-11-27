@@ -1,6 +1,6 @@
 # M3TR
 
-A military manpack VHF transceiver on its battery, with a long whip antenna, working as an ACRE2 radio.
+A military manpack VHF transceiver on its battery, with a long antenna, working as an ACRE2 radio.
 
 !!! note "In development"
     The M3TR works as an ACRE2 radio with preset channels. Batteries and channel programming come later.
@@ -55,7 +55,7 @@ Presets are per radio type: change the MR3000P's too if both should stay in the 
 |---|---|---|
 | `ACRE_TRS_M3TR` | M3TR | 120 |
 | `trs_m3tr_battery` | M3TR Battery | 40 |
-| `trs_m3tr_antenna` | M3TR Whip Antenna | 5 |
+| `trs_m3tr_antenna` | M3TR Antenna | 5 |
 
 The radio's classname starts with `ACRE` because ACRE2 only recognises radios with that prefix.
 
@@ -66,7 +66,7 @@ player addItem "ACRE_TRS_M3TR";
 _crate addItemCargoGlobal ["trs_m3tr_battery", 4];
 ```
 
-The radio comes with its whip fitted; spare antennas can be swapped in with ACE3, see [Antennas](antennas.md). The battery is a separate item for now.
+The radio comes with its antenna fitted; spare antennas can be swapped in with ACE3, see [Antennas](antennas.md). The battery is a separate item for now.
 
 ## Placing it
 
