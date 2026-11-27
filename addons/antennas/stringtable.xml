@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="trs">
-    <Package name="compat_ace">
-        <Key ID="STR_trs_compat_ace_Antennas">
+    <Package name="antennas">
+        <Key ID="STR_trs_antennas_Antennas">
             <English>Radio Antennas</English>
         </Key>
-        <Key ID="STR_trs_compat_ace_AttachAntenna">
+        <Key ID="STR_trs_antennas_AttachAntenna">
             <English>Attach %1</English>
         </Key>
-        <Key ID="STR_trs_compat_ace_RemoveAntenna">
+        <Key ID="STR_trs_antennas_RemoveAntenna">
             <English>Remove %1</English>
         </Key>
-        <Key ID="STR_trs_compat_ace_SwapAntenna">
+        <Key ID="STR_trs_antennas_SwapAntenna">
             <English>Swap to %1</English>
         </Key>
     </Package>

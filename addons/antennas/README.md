@@ -1,6 +1,8 @@
-# trs_compat_ace
+# trs_antennas
 
-ACE3 interaction for the radios. Loaded only when ACE3 is (`skipWhenMissingDependencies`); everything else in the mod works without ACE3.
+Swapping radio antennas in game. The antenna logic itself (components, radio state, range without an antenna) is in `trs_common`; this addon is the player side, built on the ACE3 interaction menu.
+
+It needs ACE3 and is loaded only when ACE3 is (`skipWhenMissingDependencies`). Without ACE3, radios keep their own antenna and everything else works.
 
 ## How it works
 

@@ -47,7 +47,7 @@ Knobs turn by swapping pictures: each knob has a picture control (`IDC_CHANNEL_P
 ### Antennas
 
 - Each radio's own antenna (`trs_antenna`) is a class that is both the inventory item (`CfgWeapons`) and an ACRE2 antenna component (`CfgAcreComponents`, `trs_isAntenna = 1`), and its default component on connector 0. Gain data is ACRE2's, referenced by path. All TRS antennas are TNC like the radios' antenna connectors, so any fits any radio.
-- Radio data `antenna`: the fitted antenna, `""` when taken off. `fnc_attachAntenna` (item from inventory, force-attached to connector 0 with `attachSimpleComponent`) and `fnc_removeAntenna` (item back to the unit, or the ground via `fnc_giveItem`) change it. The swap actions live in `compat_ace`.
+- Radio data `antenna`: the fitted antenna, `""` when taken off. `fnc_attachAntenna` (item from inventory, force-attached to connector 0 with `attachSimpleComponent`) and `fnc_removeAntenna` (item back to the unit, or the ground via `fnc_giveItem`) change it. The swap actions live in the `antennas` addon.
 - Without an antenna the ACRE2 component stays on the connector, because ACRE2's signal code needs one. Instead the radio transmits with `NO_ANTENNA_POWER` (`fnc_applyTransmitPower`) and its receiver loses `NO_ANTENNA_RX_PENALTY` dB (`fnc_handleMultipleTransmissions`): a very short range radio. A racked radio uses the rack's antenna and power, so a missing antenna doesn't matter there.
 
 ### ACRE2 internals used

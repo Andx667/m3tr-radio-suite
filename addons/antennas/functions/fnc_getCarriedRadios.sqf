@@ -10,7 +10,7 @@
  * Radio IDs <ARRAY>
  *
  * Example:
- * call trs_compat_ace_fnc_getCarriedRadios
+ * call trs_antennas_fnc_getCarriedRadios
  *
  * Public: No
  */

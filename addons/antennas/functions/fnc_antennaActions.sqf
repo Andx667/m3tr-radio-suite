@@ -10,7 +10,7 @@
  * Child actions <ARRAY>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1"] call trs_compat_ace_fnc_antennaActions
+ * ["acre_trs_mr3000p_id_1"] call trs_antennas_fnc_antennaActions
  *
  * Public: No
  */

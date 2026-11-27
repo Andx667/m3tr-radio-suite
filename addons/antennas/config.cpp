@@ -7,7 +7,7 @@ class CfgPatches {
         url = "https://github.com/Andx667/tactical-radio-suite";
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"trs_common", "trs_mr3000p", "trs_m3tr", "ace_interact_menu"};
-        // ACE is optional: without it this addon isn't loaded
+        // Antenna swapping uses ACE3 interaction; without ACE3 this addon isn't loaded
         skipWhenMissingDependencies = 1;
         units[] = {};
         weapons[] = {};

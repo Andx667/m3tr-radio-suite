@@ -10,7 +10,7 @@
  * Child actions <ARRAY>
  *
  * Example:
- * call trs_compat_ace_fnc_radioActions
+ * call trs_antennas_fnc_radioActions
  *
  * Public: No
  */
