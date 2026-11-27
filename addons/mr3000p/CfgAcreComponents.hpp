@@ -32,6 +32,9 @@ class CfgAcreComponents {
         m3trs_batteryTransmitFactor = 5;
         m3trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         m3trs_transmitPower = 5000;
+        // VHF handheld
+        m3trs_frequencyMin = 30;
+        m3trs_frequencyMax = 146;
         // The MR3000P has no separate power switch: volume all the way down is off
         m3trs_volumeIsPower = 1;
     };

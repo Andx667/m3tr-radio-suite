@@ -19,9 +19,19 @@ GVAR(radioClasses) = (configProperties [configFile >> "CfgAcreComponents", "isCl
 if (hasInterface) then {
     GVAR(currentRadioId) = "";
     GVAR(lcdControls) = [];
-    // Radio menu pages, see fnc_menuHome
-    GVAR(menuPages) = createHashMapFromArray [["home", FUNC(menuHome)]];
+    // Radio menu pages, see fnc_menuHome; the order is the order of the pages on the radio
+    GVAR(menuOrder) = ["home", "channel", "frequency", "battery", "antenna", "link"];
+    GVAR(menuPages) = createHashMapFromArray [
+        ["home", FUNC(menuHome)],
+        ["channel", FUNC(menuChannel)],
+        ["frequency", FUNC(menuFrequency)],
+        ["battery", FUNC(menuBattery)],
+        ["antenna", FUNC(menuAntenna)],
+        ["link", FUNC(menuLink)]
+    ];
     GVAR(menuPage) = "home";
+    GVAR(menuInput) = "";
+    GVAR(menuMessage) = "";
 };
 
 ADDON = true;

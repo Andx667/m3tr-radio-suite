@@ -4,12 +4,14 @@ class RscProgress;
 
 // Base controls for the radio dialogs. Each radio's dialog places them from its gui_layout.hpp.
 
-// LCD: everything with m3trs_lcd = 1 is hidden while the radio is off. renderGui fills controls
+// LCD: everything with m3trs_lcd = 1 is hidden while the radio is off, and shown only on the pages
+// of its m3trs_page layout ("home": the home page, "menu": the other pages). renderGui fills controls
 // that name an m3trs_field from the current menu page (format with m3trs_format, default "%1"):
 // text controls show it, bars (LcdBar) take it as 0-1, segments (m3trs_segment = n) show while
 // it is at least n. Controls without a field are fixed labels.
 class GVAR(LcdText): RscText {
     m3trs_lcd = 1;
+    m3trs_page = "home";
     m3trs_field = "";
     m3trs_format = "";
     m3trs_segment = 0;
@@ -25,6 +27,7 @@ class GVAR(LcdSegment): GVAR(LcdText) {
 class GVAR(LcdBar): RscProgress {
     idc = -1; // RscProgress has none
     m3trs_lcd = 1;
+    m3trs_page = "home";
     m3trs_field = "";
     m3trs_format = "";
     m3trs_segment = 0;
@@ -68,6 +71,8 @@ class GVAR(RadioDialog) {
     idd = IDD_RADIO;
     movingEnable = 0;
     m3trs_keys[] = {};
+    // {key, menu action, digit it types}, see menuKey
+    m3trs_keyActions[] = {};
     onLoad = QUOTE(_this call FUNC(renderGui));
     onUnload = "['closeGui'] call acre_sys_data_fnc_guiInteractEvent";
 };

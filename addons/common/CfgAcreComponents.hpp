@@ -11,6 +11,7 @@ class CfgAcreComponents {
     // inherits this and sets its name, receiver, connectors, default antenna and:
     //   m3trs_dialog          - its dialog class (see RscRadioDialog.hpp)
     //   m3trs_transmitPower   - transmit power in mW, for its presets
+    //   m3trs_frequencyMin/Max - its band in MHz, for frequencies entered on the FREQ menu page
     //   m3trs_volumeIsPower   - 1 if turning the volume to zero switches the radio off
     //   m3trs_antenna         - its own antenna (item and ACRE2 antenna component of the same
     //                         name, also its default component on connector 0)
@@ -23,6 +24,8 @@ class CfgAcreComponents {
         m3trs_isRadio = 1;
         m3trs_dialog = "";
         m3trs_transmitPower = 5000;
+        m3trs_frequencyMin = 30;
+        m3trs_frequencyMax = 512;
         m3trs_volumeIsPower = 0;
         m3trs_knobImages = "";
         m3trs_antenna = "";

@@ -22,6 +22,15 @@ class EGVAR(common,RadioDialog);
 
 class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     m3trs_keys[] = GUI_KEYS;
+    // The keys double as digits (CAL 1 ... SET 0); SEL and the arrows turn the menu pages (the
+    // arrows step through the channels on the home page) and only type once something is typed,
+    // ESC clears or goes home (see common's menuKey)
+    m3trs_keyActions[] = {
+        {"cal", "", "1"}, {"syn", "", "2"}, {"up", "up", "3"},
+        {"aut", "", "4"}, {"sel", "next", "5"}, {"down", "down", "6"},
+        {"alr", "", "7"}, {"pwr", "", "8"}, {"spc", "", "9"},
+        {"esc", "clear", ""}, {"set", "", "0"}, {"ent", "enter", ""}
+    };
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
@@ -42,9 +51,10 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class LcdChannelLabel: LcdMode {LCD_POS(0.03,0.16,0.12,0.12); text = "CH";};
         class LcdFrequencyLabel: LcdMode {LCD_POS(0.3,0.16,0.45,0.12); text = "FREQUENCY";};
         class LcdUnit: LcdMode {LCD_POS(0.78,0.16,0.19,0.12); style = 1; text = "MHz";};
-        class LcdChannel: EGVAR(common,LcdText) {LCD_POS(0.02,0.29,0.13,0.32); m3trs_field = "channel";};
-        class LcdModulation: EGVAR(common,LcdText) {LCD_POS(0.15,0.29,0.12,0.15); m3trs_field = "modulation";};
-        class LcdFrequency: EGVAR(common,LcdText) {LCD_POS(0.27,0.29,0.71,0.32); style = 1; m3trs_field = "frequency";};
+        // Two digits wide: the original shows one (9 presets), the mod has 16 channels
+        class LcdChannel: EGVAR(common,LcdText) {LCD_POS(0.02,0.29,0.21,0.32); m3trs_field = "channel";};
+        class LcdModulation: EGVAR(common,LcdText) {LCD_POS(0.23,0.29,0.1,0.15); m3trs_field = "modulation";};
+        class LcdFrequency: EGVAR(common,LcdText) {LCD_POS(0.33,0.31,0.65,0.28); style = 1; m3trs_field = "frequency";};
         class LcdRule: LcdMode {LCD_POS(0.03,0.62,0.94,0.06); text = "-------------------------------";};
         class LcdBattery1: EGVAR(common,LcdSegment) {LCD_POS(0.04,0.72,0.035,0.11); m3trs_field = "batteryBars"; m3trs_segment = 1;};
         class LcdBattery2: LcdBattery1 {LCD_POS(0.085,0.72,0.035,0.11); m3trs_segment = 2;};
@@ -59,6 +69,14 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class LcdSecureLabel: LcdSignalLabel {LCD_POS(0.45,0.85,0.17,0.13); text = "SEC";};
         class LcdSquelchLabel: LcdSignalLabel {LCD_POS(0.62,0.85,0.15,0.13); text = "SQ";};
         class LcdPowerLabel: LcdSignalLabel {LCD_POS(0.78,0.85,0.19,0.13); style = 1; text = "PWR";};
+
+        // Menu pages (CHAN, FREQ, BAT, ANT, LINK): title and page number, a large line, a small
+        // line and a hint
+        class MenuTitle: EGVAR(common,LcdText) {LCD_POS(0.03,0.03,0.6,0.15); m3trs_page = "menu"; m3trs_field = "title";};
+        class MenuNumber: MenuTitle {LCD_POS(0.63,0.03,0.34,0.15); style = 1; m3trs_field = "number";};
+        class MenuLine1: MenuTitle {LCD_POS(0.03,0.24,0.94,0.3); m3trs_field = "line1";};
+        class MenuLine2: MenuTitle {LCD_POS(0.03,0.59,0.94,0.15); m3trs_field = "line2";};
+        class MenuHint: MenuTitle {LCD_POS(0.03,0.82,0.94,0.14); m3trs_field = "hint";};
 
         // Keys: the shade under the invisible key area over the keypad
         class KeyPressed: EGVAR(common,KeyPressed) {};

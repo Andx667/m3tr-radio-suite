@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Updates the radio dialog: LCD (fields from the current menu page, see menuHome), knob
+ * Updates the radio dialog: LCD (layout and fields of the current menu page, see menuHome), knob
  * positions and knob tooltips.
  *
  * Arguments:
@@ -32,15 +32,23 @@ if (GVAR(lcdControls) isEqualTo []) then {
         private _config = _dialog >> ctrlClassName _x;
         if (getNumber (_config >> "m3trs_lcd") == 1) then {
             private _format = getText (_config >> "m3trs_format");
-            GVAR(lcdControls) pushBack [_x, getText (_config >> "m3trs_field"), [_format, "%1"] select (_format == ""), getNumber (_config >> "m3trs_segment")];
+            GVAR(lcdControls) pushBack [_x, getText (_config >> "m3trs_page"), getText (_config >> "m3trs_field"), [_format, "%1"] select (_format == ""), getNumber (_config >> "m3trs_segment")];
         };
     } forEach allControls _display;
 };
-private _fields = if (_on) then {["render"] call (GVAR(menuPages) get GVAR(menuPage))} else {createHashMap};
+// The home page has its own layout; the other pages share the menu layout
+private _layout = ["menu", "home"] select (GVAR(menuPage) == "home");
+private _fields = createHashMap;
+if (_on) then {
+    _fields = ["render"] call (GVAR(menuPages) get GVAR(menuPage));
+    _fields set ["number", format ["%1/%2", (GVAR(menuOrder) find GVAR(menuPage)) + 1, count GVAR(menuOrder)]];
+    if (GVAR(menuMessage) != "") then {_fields set ["hint", GVAR(menuMessage)]};
+};
 {
-    _x params ["_ctrl", "_field", "_format", "_segment"];
-    _ctrl ctrlShow _on;
-    if (_on && {_field != ""}) then {
+    _x params ["_ctrl", "_page", "_field", "_format", "_segment"];
+    private _shown = _on && {_page == _layout};
+    _ctrl ctrlShow _shown;
+    if (_shown && {_field != ""}) then {
         private _value = _fields getOrDefault [_field, ""];
         switch (true) do {
             case (_segment > 0): {_ctrl ctrlShow (_value >= _segment)};

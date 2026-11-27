@@ -1,9 +1,11 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Returns a channel's data with the power the radio actually transmits with: the rack's power
- * while mounted, a few mW without an antenna, otherwise the channel's own. The channel hashes are
- * synced radio data and must not change, so the other cases get local copies, cached per channel.
+ * Returns a channel's data with the power the radio actually transmits with (the rack's power
+ * while mounted, a few mW without an antenna, otherwise the channel's own) and the frequency set
+ * on the radio's FREQ page (the "frequencies" state, [channel index, MHz] pairs). The channel
+ * hashes are synced radio data and can't be sent over the network, so they never change: changed
+ * channels get local copies, cached per channel, power and frequency.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -26,7 +28,8 @@ if (isNil "_channel") exitWith {nil};
 private _power = _radioData getVariable ["rackPower", 0];
 // A racked radio uses the rack's antenna, so a missing antenna only matters when carried
 if (_power <= 0 && {(_radioData getVariable ["antenna", "fitted"]) == ""}) then {_power = NO_ANTENNA_POWER};
-if (_power <= 0) exitWith {_channel};
+private _frequency = ((_radioData getVariable ["frequencies", []]) select {_x select 0 == _index}) param [0, [0, 0]] select 1;
+if (_power <= 0 && {_frequency <= 0}) exitWith {_channel};
 
 private _cache = [_radioId, "rackChannels"] call acre_sys_data_fnc_getScratchData;
 if (isNil "_cache") then {
@@ -34,12 +37,16 @@ if (isNil "_cache") then {
     [_radioId, "rackChannels", _cache] call acre_sys_data_fnc_setScratchData;
 };
 
-private _key = format ["%1:%2", _index, _power];
+private _key = format ["%1:%2:%3", _index, _power, _frequency];
 private _cached = _cache getOrDefault [_key, []];
 // The channel hashes are replaced when the radio is initialised again; don't reuse old copies
 if (_cached isNotEqualTo [] && {(_cached select 0) isEqualTo _channel}) exitWith {_cached select 1};
 
 private _copy = _channel call acre_main_fnc_fastHashCopy;
-_copy setVariable ["power", _power];
+if (_power > 0) then {_copy setVariable ["power", _power]};
+if (_frequency > 0) then {
+    _copy setVariable ["frequencyTX", _frequency];
+    _copy setVariable ["frequencyRX", _frequency];
+};
 _cache set [_key, [_channel, _copy]];
 _copy

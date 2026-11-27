@@ -19,9 +19,30 @@ In the radio window (the control panel seen from above):
 
 The channel selector points at 1 to 9 for channels 1 to 9 and at MORE for channels 10 to 16; the display always shows the exact channel.
 
-The display looks like the real radio's: the channel, a signal bar (full while receiving) and the battery, the frequency with RX or TX, the transmit power, and the mode. It is blank when the radio is off. The keys can be clicked: up and down on the four-way pad change the channel. The other keys don't do anything yet; menus follow in later versions.
+The display looks like the real radio's: the channel, a signal bar (full while receiving) and the battery, the frequency with RX or TX, the transmit power, and the mode. It is blank when the radio is off. All keys can be clicked; see *Menu* below.
 
 It transmits with 20 W, more than the MR3000P's 5 W.
+
+## Menu
+
+Besides the home screen, the radio has five menu pages. The page number shows top right (for example `2/6`).
+
+| Page | What it does |
+|---|---|
+| CHAN | Type a channel number and press ENT to switch to it. |
+| FREQ | Type a new frequency for the current channel as six digits (MHz with three decimals, for example `045500` for 45.500 MHz) and press ENT. The radio then sends and receives on it on that channel for the rest of the mission, for everyone who uses this radio. Other radios keep their frequency, so set it on every radio of the net. Only frequencies in the radio's band are accepted (30 to 512 MHz). |
+| BAT | Battery charge and how long it lasts, or vehicle power in a rack. |
+| ANT | The fitted antenna, or none (very short range only). |
+| LINK | The power the radio transmits with and the strength of the signal it receives (or last heard). |
+
+| Key | Action |
+|---|---|
+| ◀ ▶ (four-way pad) | Previous / next page |
+| ▲ | Home screen (first page) |
+| ▼ | Last page (LINK) |
+| CLR/ESC | Delete the last digit, or back to the home screen |
+| ENT | Confirm |
+| 0-9 | Type on CHAN and FREQ |
 
 ## Channels and presets
 

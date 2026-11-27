@@ -10,3 +10,13 @@
 // The vehicle rack, for both radios. It lives here because the M3TR has the vehicle mount
 // window; the MR3000P addon is a dependency already. Racks follow the radios' prefix rule.
 #define RACK_CLASS ACRE_M3TRS_VEHICLE
+
+// Keys of both M3TR windows, as on the real radio: the four-way pad turns the menu pages (left
+// and right previous and next, up the first, down the last), CLR/ESC clears or goes home, the
+// number keys type (see common's menuKey)
+#define KEY_ACTIONS { \
+    {"left", "prev", ""}, {"right", "next", ""}, {"up", "home", ""}, {"down", "last", ""}, \
+    {"esc", "clear", ""}, {"ent", "enter", ""}, \
+    {"1", "", "1"}, {"2", "", "2"}, {"3", "", "3"}, {"4", "", "4"}, {"5", "", "5"}, \
+    {"6", "", "6"}, {"7", "", "7"}, {"8", "", "8"}, {"9", "", "9"}, {"0", "", "0"} \
+}
