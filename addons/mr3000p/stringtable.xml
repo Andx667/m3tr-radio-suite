@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="trs">
+    <Package name="mr3000p">
+        <Key ID="STR_trs_mr3000p_DisplayName">
+            <English>MR3000P</English>
+        </Key>
+    </Package>
+</Project>

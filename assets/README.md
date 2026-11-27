@@ -66,3 +66,26 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `Telephone`, `HandRadio`, `Headphones`, `HeadphoneHolder` | matching textures (4096²) | Accessories |
 
 The `_ON`/`_OFF` materials are the powered and unpowered display variants. They're the obvious candidates for a hidden-selection texture swap when a radio is switched on.
+
+## Building the in-game models
+
+`tools/build_models.py` turns these sources into the P3D, PAA and rvmat files in `addons/<component>/data/`. Those generated files are committed, so building the mod doesn't need Blender. Run the script again after changing an entity or a texture:
+
+```sh
+python tools/build_models.py            # all models
+python tools/build_models.py mr3000p    # one model
+```
+
+Requirements:
+
+- Python 3 with Pillow and numpy
+- Arma 3 Tools (for `ImageToPAA`); set `A3_TOOLS` if it's not in the default Steam library path in the script
+- Blender with the [Arma 3 Object Builder](https://github.com/MrClock8163/Arma3ObjectBuilder) extension installed; set `BLENDER` to `blender.exe` if needed. The script enables the extension itself, so Blender's preferences aren't changed.
+
+What it does for each model in `MODELS`:
+
+1. Textures: `baseColor` becomes `_co`, `normal` becomes `_nohq` unchanged, and `metallicRoughness` (AO, roughness, metalness) becomes a 1024² `_smdi` and `_as`.
+2. Writes a Super shader rvmat.
+3. Runs `tools/build_models_blender.py` in background Blender. It appends the parts at their offsets, joins them into one mesh, adds decimated visual LODs and box shadow/geometry/PhysX/fire LODs, and exports an MLOD P3D.
+
+Part offsets are relative to the first part's origin, in Blender axes. HEMTT binarizes the P3D at build time, using `model.cfg` from the addon.
