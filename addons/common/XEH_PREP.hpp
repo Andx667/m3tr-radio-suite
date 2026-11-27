@@ -38,9 +38,16 @@ PREP(closeGui);
 // Internal
 PREP(applyTransmitPower);
 PREP(attachAntenna);
+PREP(checkBatteries);
+PREP(getBatteryCharge);
+PREP(getBatteryLife);
+PREP(getCarriedRadios);
 PREP(giveItem);
 PREP(initStation);
+PREP(insertBattery);
 PREP(removeAntenna);
+PREP(removeBattery);
+PREP(updateBattery);
 PREP(getRadioConfig);
 PREP(registerPresets);
 PREP(setReceiving);

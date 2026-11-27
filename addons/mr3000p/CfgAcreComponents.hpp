@@ -25,6 +25,11 @@ class CfgAcreComponents {
 
         trs_dialog = QGVAR(RadioDialog);
         trs_antenna = QGVAR(antenna);
+        trs_battery = QGVAR(battery);
+        // Battery life in hours while switched on (about 10 h in real life); transmitting
+        // drains this many times faster
+        trs_batteryLife = 10;
+        trs_batteryTransmitFactor = 5;
         trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         trs_transmitPower = 5000;
         // The MR3000P has no separate power switch: volume all the way down is off

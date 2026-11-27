@@ -15,6 +15,9 @@ class CfgAcreComponents {
     //   trs_antenna         - its own antenna (item and ACRE2 antenna component of the same
     //                         name, also its default component on connector 0)
     //   trs_knobImages      - format string for its knob pictures, %1 knob, %2 position
+    //   trs_battery         - its battery (CfgMagazines, round count = charge in percent)
+    //   trs_batteryLife     - battery life in hours while on, default of its CBA setting
+    //   trs_batteryTransmitFactor - how many times faster transmitting drains the battery
     class GVAR(radioBase): GVAR(radioBase0) {
         isAcre = 1;
         trs_isRadio = 1;
@@ -23,6 +26,9 @@ class CfgAcreComponents {
         trs_volumeIsPower = 0;
         trs_knobImages = "";
         trs_antenna = "";
+        trs_battery = "";
+        trs_batteryLife = 10;
+        trs_batteryTransmitFactor = 1;
 
         class InterfaceClasses {
             CfgAcreDataInterface = "DefaultRadioInterface";

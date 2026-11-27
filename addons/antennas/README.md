@@ -10,5 +10,5 @@ It needs ACE3 and is loaded only when ACE3 is (`skipWhenMissingDependencies`). W
 - `XEH_postInit` calls it on CBA's `loadout` (inventory changed, e.g. ACRE2 swapped in a radio's ID class) and `unit` (respawn, remote control) player events: no polling.
 - Entries are never removed, because ACE has no public function for that. Each is added once per unit and radio, and its condition hides it while the radio isn't carried, e.g. after it was dropped or mounted in a rack.
 - A modifier function shows the fitted antenna in the entry's name.
-- `fnc_getCarriedRadios`: the TRS radio IDs in a unit's inventory, in lower case like ACRE2's IDs.
+- `trs_common_fnc_getCarriedRadios`: the TRS radio IDs in a unit's inventory, in lower case like ACRE2's IDs (shared with the `batteries` addon).
 - `fnc_antennaActions`: per radio, *Remove* for the fitted antenna and *Attach* / *Swap to* for each kind of TRS antenna (`trs_isAntenna` in `CfgAcreComponents`) the player carries. The work is done by `trs_common_fnc_removeAntenna` and `trs_common_fnc_attachAntenna`.

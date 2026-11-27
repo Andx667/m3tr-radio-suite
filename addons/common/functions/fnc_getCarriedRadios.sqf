@@ -6,18 +6,18 @@
  * included: they use the rack's antenna.
  *
  * Arguments:
- * 0: Unit <OBJECT> (default: ACE_player)
+ * 0: Unit <OBJECT>
  *
  * Return Value:
  * Radio IDs <ARRAY>
  *
  * Example:
- * [player] call trs_antennas_fnc_getCarriedRadios
+ * [player] call trs_common_fnc_getCarriedRadios
  *
  * Public: No
  */
 
-params [["_unit", ACE_player, [objNull]]];
+params [["_unit", objNull, [objNull]]];
 
 ((items _unit) select {
     private _config = configFile >> "CfgWeapons" >> _x;

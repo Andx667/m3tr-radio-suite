@@ -1,0 +1,53 @@
+# Batteries
+
+Each radio comes with a full battery. With batteries enabled, the battery drains while the radio is switched on, and an empty radio switches off until its battery is swapped.
+
+!!! info "Requirements"
+    Batteries are off by default: enable them in the CBA settings. Swapping batteries is done through the [ACE3](https://github.com/acemod/ACE3) interaction menu; without ACE3, a radio's battery can't be changed.
+
+| Battery | Classname | Fits | Battery life (default) |
+|---|---|---|---|
+| MR3000P Battery | `trs_mr3000p_battery` | MR3000P | 10 hours |
+| M3TR Battery | `trs_m3tr_battery` | M3TR | 12 hours |
+
+Each radio only takes its own battery.
+
+## Settings
+
+*Options > Addon Options > Tactical Radio Suite > Batteries*:
+
+| Setting | Default | |
+|---|---|---|
+| Batteries | off | Turns batteries on. Changing it needs a mission restart. |
+| MR3000P battery life (hours) | 10 | How long a full battery lasts in a radio that is switched on and only receiving. |
+| M3TR battery life (hours) | 12 | The same for the M3TR. |
+
+The defaults are about the real radios'. Most missions are shorter: lower the battery life to make batteries matter.
+
+## How batteries drain
+
+- A battery drains while its radio is switched on.
+- Transmitting drains it faster: the MR3000P 5 times and the higher-power M3TR 8 times as fast as receiving.
+- A radio that is switched off doesn't drain.
+- A radio mounted in a [vehicle rack](racks.md) runs on vehicle power and doesn't drain either.
+
+The charge shows on the radio's display next to the channel (`CH 3 74%`, or `LOW` below 10%). When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
+
+## Swapping
+
+Open ACE3 self interaction (default <kbd>Ctrl</kbd>+<kbd>Win</kbd>) > *Radios* (ACRE2's radio menu) > your MR3000P or M3TR > *Battery: ...*. It shows the charge, and inside:
+
+- *Remove battery* takes the battery out and puts it in your inventory (on the ground if you have no room). Without a battery the radio is off.
+- *Insert battery* / *Swap to battery* puts in a battery you carry, one entry per charge level, fullest first. A battery already in the radio goes back to your inventory with its charge.
+
+## Spare batteries
+
+A battery is a magazine: its round count is its charge in percent, and it keeps its charge when it is taken out, handed over or put in a crate. The inventory shows it like a partly used magazine.
+
+```sqf
+player addMagazine "trs_mr3000p_battery";            // full
+player addMagazine ["trs_mr3000p_battery", 50];      // half charged
+_crate addMagazineCargoGlobal ["trs_m3tr_battery", 4];
+```
+
+Batteries can't be recharged yet.

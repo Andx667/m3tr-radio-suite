@@ -24,19 +24,6 @@ class CfgWeapons {
 
     TRS_RADIO_IDS(ACRE_TRS_M3TR)
 
-    class GVAR(battery): CBA_MiscItem {
-        author = AUTHOR;
-        scope = 2;
-        scopeCurator = 2;
-        displayName = CSTRING(Battery_DisplayName);
-        descriptionShort = CSTRING(Battery_DescriptionShort);
-        model = QPATHTOF(data\trs_m3tr_battery.p3d);
-        picture = QPATHTOF(data\ui\trs_m3tr_battery_ca.paa);
-        class ItemInfo: CBA_MiscItem_ItemInfo {
-            mass = 40;
-        };
-    };
-
     class GVAR(antenna): CBA_MiscItem {
         author = AUTHOR;
         scope = 2;
