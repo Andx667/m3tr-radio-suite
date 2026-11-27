@@ -22,8 +22,9 @@ class EGVAR(common,RadioDialog);
 
 class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     m3trs_keys[] = GUI_KEYS;
-    // The keys double as digits (CAL 1 ... SET 0); SEL turns the menu page, ESC clears or goes
-    // home, the arrows step through the channels (see common's menuKey)
+    // The keys double as digits (CAL 1 ... SET 0); SEL and the arrows turn the menu pages (the
+    // arrows step through the channels on the home page) and only type once something is typed,
+    // ESC clears or goes home (see common's menuKey)
     m3trs_keyActions[] = {
         {"cal", "", "1"}, {"syn", "", "2"}, {"up", "up", "3"},
         {"aut", "", "4"}, {"sel", "next", "5"}, {"down", "down", "6"},
