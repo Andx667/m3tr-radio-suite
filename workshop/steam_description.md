@@ -14,6 +14,12 @@
 - Usable batteries (in development)
 - Rack-mounted vehicle and station radio (in development)
 
+*The preview and gallery images are renders of the mod's models, not in-game footage.*
+
+# Credits
+
+Radio, antenna, battery and accessory models: [R&S Military radio](https://sketchfab.com/3d-models/rs-military-radio-e47a8919a7ae432eb91cc744a287e9f8) by ~D-Try~, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 # Source & Issues
 
 Fully open-source. Bug reports, feature requests, and contributions are all welcome.
