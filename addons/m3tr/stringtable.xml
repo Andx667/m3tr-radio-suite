@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="trs">
+    <Package name="m3tr">
+        <Key ID="STR_trs_m3tr_DisplayName">
+            <English>M3TR</English>
+        </Key>
+    </Package>
+</Project>

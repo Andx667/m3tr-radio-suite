@@ -6,12 +6,15 @@ after "--" (see build_p3d in build_models.py).
 """
 
 import json
+import math
 import os
+import re
 import sys
 
 import addon_utils
 import bmesh
 import bpy
+from mathutils import Matrix
 
 job = json.loads(sys.argv[sys.argv.index("--") + 1])
 
@@ -63,7 +66,8 @@ def boxes(name, extents, mass=0.0):
 
 def assemble():
     parts = []
-    for entity, offset in job["parts"]:
+    for entity, offset, *rotation in job["parts"]:
+        placement = Matrix.Translation(offset) @ Matrix.Rotation(math.radians(rotation[0] if rotation else 0), 4, "Z")
         path = os.path.join(job["entities"], f"{entity}.blend")
         with bpy.data.libraries.load(path, link=False) as (src, dst):
             dst.objects = list(src.objects)
@@ -73,8 +77,7 @@ def assemble():
         for obj in dst.objects:
             if obj.type != "MESH":
                 continue
-            matrix = obj.matrix_world.copy()
-            matrix.translation += type(matrix.translation)(offset)
+            matrix = placement @ obj.matrix_world
             obj.parent = None
             obj.data = obj.data.copy()
             obj.data.transform(matrix)
@@ -84,18 +87,39 @@ def assemble():
             if obj.type != "MESH":
                 bpy.data.objects.remove(obj)
 
-    material = bpy.data.materials.new(job["material_path"])
-    a3 = material.a3ob_properties_material
-    a3.texture_type = "CUSTOM"
-    a3.color_raw = job["texture_path"]
-    a3.material_path = job["material_path"]
-
     with bpy.context.temp_override(active_object=parts[0], selected_editable_objects=parts):
         bpy.ops.object.join()
     obj = parts[0]
     obj.name = "visual"
+
+    # Replace the source materials with one Arma material per texture/rvmat pair. Several
+    # source materials can share a pair (e.g. Radio_2 and Radio_2_ON), so faces are remapped
+    # to avoid splitting them into separate sections.
+    targets = []
+    remap = []
+    for slot in obj.material_slots:
+        # Appending from several files renames repeated materials to "<name>.001".
+        source = re.sub(r"\.\d{3}$", "", slot.material.name) if slot.material else ""
+        pair = job["materials"].get(source)
+        if pair is None:
+            raise RuntimeError(f"No texture set for source material {slot.material}")
+        if pair not in targets:
+            targets.append(pair)
+        remap.append(targets.index(pair))
+    indices = [0] * len(obj.data.polygons)
+    obj.data.polygons.foreach_get("material_index", indices)
+    # clear() resets every face's material index, so the remapped indices are set afterwards.
     obj.data.materials.clear()
-    obj.data.materials.append(material)
+    for texture, rvmat in targets:
+        material = bpy.data.materials.new(rvmat)
+        a3 = material.a3ob_properties_material
+        a3.texture_type = "CUSTOM"
+        a3.color_raw = texture
+        a3.material_path = rvmat
+        obj.data.materials.append(material)
+    indices = [remap[i] for i in indices]
+    obj.data.polygons.foreach_set("material_index", indices)
+    log("materials", [(rvmat, indices.count(i)) for i, (_, rvmat) in enumerate(targets)])
     return obj
 
 
@@ -115,7 +139,7 @@ def main():
             mod.ratio = ratio
         make_lod(obj, LOD_VISUAL, resolution)
 
-    hull = [job["hull"]]
+    hull = job["hull"]
     make_lod(boxes("shadow", hull + [job["antenna"]]), LOD_SHADOW, 0)
     make_lod(boxes("geometry", hull, job["mass"]), LOD_GEOMETRY, props=(("autocenter", "0"),))
     make_lod(boxes("physx", hull), LOD_PHYSX)
