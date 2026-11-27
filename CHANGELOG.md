@@ -24,6 +24,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * MR3000P, M3TR - Add a vehicle rack for both radios: the M3TR at 50 W with its own vehicle mount window, the MR3000P at 10 W (#10) by Andx
 * MR3000P, M3TR - Add swappable antennas through ACE3 interaction; radios without an antenna only work at very short range (#11) by Andx
 
+### Changed
+
+* Change the license from MIT to GPL-3.0, like ACRE2 (#14) by Andx
+
 ## [0.1.0] - 2026-09-14
 
 ### Added
