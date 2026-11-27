@@ -1,0 +1,16 @@
+#define COMPONENT common
+#define COMPONENT_BEAUTIFIED Common
+#include "\z\trs\addons\main\script_mod.hpp"
+#include "\z\trs\addons\main\script_macros.hpp"
+#include "script_radio.hpp"
+
+// Channel plan shared by all radios, so they are in the same net by default: 16 VHF FM
+// channels per preset, 0.5 MHz apart. The four presets are 8 MHz apart so they don't share
+// frequencies: default 40.000-47.500, default2 48.000-55.500 and so on.
+#define CHANNEL_COUNT 16
+#define PRESET_BASE_FREQUENCY 40
+#define PRESET_SPACING 8
+#define CHANNEL_SPACING 0.5
+
+// Volume knob step; five steps from off to full
+#define VOLUME_STEP 0.2

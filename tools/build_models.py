@@ -103,6 +103,17 @@ MODELS = {
         ],
         "antenna": [[-0.1555, -0.0162, 0.4559], [-0.1305, 0.0088, 1.1955]],
         "icon_view": [-0.6, 1, 2.2],
+        "gui": {
+            "parts": [["m3tr_radio", [0, 0, 0]]],
+            # The control panel on top, seen from the -Y side so its labels read upright
+            "view": [0, -0.35, 1],
+            # Channel selector, power/mode switch (OFF, RX, RX/TX) and VOL knob
+            "regions": {
+                "channel": ["RadioMR300.160"],
+                "power": ["RadioMR300.194"],
+                "volume": ["RadioMR300.159"],
+            },
+        },
     },
     "mr3000p_battery": {
         "component": "mr3000p",

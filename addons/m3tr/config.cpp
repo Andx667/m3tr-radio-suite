@@ -1,4 +1,5 @@
 #include "script_component.hpp"
+#include "\z\trs\addons\main\script_radio_ids.hpp"
 
 class CfgPatches {
     class ADDON {
@@ -7,12 +8,14 @@ class CfgPatches {
         url = "https://github.com/Andx667/tactical-radio-suite";
         requiredVersion = REQUIRED_VERSION;
         // trs_mr3000p provides the whip antenna textures
-        requiredAddons[] = {"trs_main", "trs_mr3000p"};
+        requiredAddons[] = {"trs_common", "trs_mr3000p"};
         units[] = {QGVAR(prop)};
-        weapons[] = {QUOTE(ADDON), QGVAR(battery), QGVAR(antenna)};
+        weapons[] = {QUOTE(RADIO_CLASS), QGVAR(battery), QGVAR(antenna)};
         VERSION_CONFIG;
     };
 };
 
+#include "CfgAcreComponents.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgWeapons.hpp"
+#include "RscRadioDialog.hpp"

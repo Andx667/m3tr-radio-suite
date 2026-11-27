@@ -19,6 +19,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * M3TR - Add the M3TR manpack radio as a placeable object in Eden and Zeus (#4) by Andx
 * MR3000P, M3TR - Add the radios, their batteries and antennas as inventory items (#6) by Andx
 * MR3000P - Add ACRE2 radio functionality: presets, channels, volume, power and a radio window (#7) by Andx
+* M3TR - Add ACRE2 radio functionality: same channels as the MR3000P, 20 W, power switch and a radio window by Andx
 
 ## [0.1.0] - 2026-09-14
 

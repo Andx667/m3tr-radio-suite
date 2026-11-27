@@ -1,0 +1,49 @@
+# trs_common
+
+The ACRE2 radio implementation shared by all TRS radios (MR3000P, M3TR). A radio addon only adds its config, model and radio window picture.
+
+## How it works
+
+### Adding a radio
+
+1. Item (`CfgWeapons`): a class inheriting `ACRE_BaseRadio`, plus `TRS_RADIO_IDS(<class>)` from `main/script_radio_ids.hpp` for the 512 unique ID classes ACRE2 swaps in when a radio is handed out. ACRE2 builds the ID names with `format ["%1_id_%2", ...]`, so that naming is fixed.
+2. The classname has to start with `ACRE` (we use `ACRE_TRS_<RADIO>`): ACRE2 ignores every other inventory item when looking for radios (`acre_sys_core_fnc_getGear`, `acre_sys_server_fnc_masterIdTracker`). A radio without the prefix never gets an ID, and nothing errors.
+3. ACRE2 component (`CfgAcreComponents`): a class of the same name inheriting `trs_common_radioBase`, which wires every interface to the functions here. The radio sets `name`, `isPackRadio`, receiver (`sinadRating`, `sensitivityMin/Max`), `connectors[]`, `defaultComponents[]` and:
+   - `trs_dialog`: its dialog class
+   - `trs_transmitPower`: transmit power in mW for its presets
+   - `trs_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
+4. Dialog: inherits `trs_common_RadioDialog`, with a picture and `trs_common_DisplayLine` / `trs_common_Knob` controls placed from the radio's generated `gui_layout.hpp`. All radio dialogs share the IDD and IDCs in `script_radio.hpp` (`IDC_CHANNEL`, `IDC_VOLUME`, `IDC_POWER`, ...); a radio only adds the controls it has.
+
+`XEH_preInit` registers the presets of every `CfgAcreComponents` class with `trs_isRadio = 1`, so radio addons need no scripts.
+
+### Radio data and presets
+
+- ACRE2 calls the interface functions with `[radioId, event, eventData, radioData]` and syncs `radioData` between machines itself; the functions only read and write that hash.
+- Radio data: `channels` (array of channel hashes copied from the preset), `currentChannel` (from 0), `volume` (knob position 0-1; `getVolume` returns its cube as the gain), `radioOn` (0/1) and ACRE2's own `ACRE_INTERNAL_RADIOSPATIALIZATION`, which ACRE2 reads by name.
+- Presets (`fnc_registerPresets`): all radios share one channel plan (`script_component.hpp`), so a handheld and a manpack are in the same net by default. Each channel hash holds every key ACRE2's signal code reads (`mode`, `frequencyTX/RX`, `power`, `modulation`, `encryption`, `TEK`, `trafficRate`, `syncLength`, `CTCSSTx/Rx`, `squelch`), so `getChannelData` returns the stored hash without copying.
+- `setChannelData` is a no-op: programming a radio in play isn't supported yet. Presets can be changed with ACRE2's `acre_api_fnc_setPresetChannelField` before radios are created, because `initializeRadio` copies the channels from the preset and the channel keys are ACRE2's standard field names.
+- `fnc_getRadioConfig` maps a radio ID to its `CfgAcreComponents` class and caches it, because reception reads the receiver sensitivity many times a second.
+
+### Reception
+
+`fnc_handleMultipleTransmissions`: the strongest compatible transmission wins (same modulation, same encryption and key, matching CTCSS tone if set). With ACRE2's interference setting on, it keeps `best / (best + others)` of its strength. Anything below the radio's `sensitivityMin` (plus the channel squelch) is dropped. `fnc_setReceiving` plays the squelch clicks when reception starts or stops.
+
+### Radio window
+
+`fnc_openGui` opens the radio's `trs_dialog`; `fnc_renderGui` fills the LCD overlay (channel and frequency, blank when off) and the tooltips; `fnc_onKnob` handles `channel`, `volume` and `power` clicks (left click up or on, right click down or off).
+
+### ACRE2 internals used
+
+ACRE2 has no public API for implementing radios; its own guide ("Creating New Radio") builds radios on these functions, all marked `Public: No`. This is a deliberate exception to the "public functions only" rule. Check them when updating ACRE2:
+
+- `acre_sys_data_fnc_dataEvent`, `guiDataEvent`, `guiInteractEvent`, `getPresetData`, `registerRadioPreset`, `getScratchData`, `setScratchData`
+- `acre_sys_radio_fnc_canOpenRadio`, `setRadioOpenState`, `canUnitTransmit`, `canUnitReceive`, `playRadioSound`, `getRadioObject`
+- `acre_sys_sounds_fnc_loadSound`, `playSound`; `acre_main_fnc_fastHashCreate`, `fastHashCopy`
+- Settings `acre_sys_core_defaultRadioVolume`, `fullDuplex`, `interference`
+
+The code is our own implementation of that interface. ACRE2 is GPL-3.0 and this mod is MIT, so don't copy code from ACRE2's radios or include ACRE2's headers.
+
+## Known limits
+
+- No channel programming on a radio in play; channels come from the preset.
+- No loudspeaker mode, no encryption.

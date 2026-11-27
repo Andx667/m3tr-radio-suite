@@ -1,14 +1,8 @@
 class CfgAcreComponents {
-    class ACRE_BaseRadio;
+    class EGVAR(common,radioBase);
 
-    // Intermediate class so Interfaces below can inherit ACRE_BaseRadio's fallback entries
-    class GVAR(base): ACRE_BaseRadio {
-        class Interfaces;
-    };
-
-    class RADIO_CLASS: GVAR(base) {
+    class RADIO_CLASS: EGVAR(common,radioBase) {
         name = CSTRING(DisplayName);
-        isAcre = 1;
         isPackRadio = 0;
         isDeployable = 0;
 
@@ -26,59 +20,9 @@ class CfgAcreComponents {
             {0, "ACRE_100CM_VHF_TNC"}
         };
 
-        class InterfaceClasses {
-            CfgAcreDataInterface = "DefaultRadioInterface";
-            CfgAcreInteractInterface = "DefaultRadioInterface";
-            CfgAcreTransmissionInterface = "DefaultRadioInterface";
-            CfgAcrePhysicalInterface = "DefaultRadioInterface";
-        };
-
-        class Interfaces: Interfaces {
-            class CfgAcreDataInterface {
-                initializeComponent = QFUNC(initializeRadio);
-
-                getState = QFUNC(getState);
-                setState = QFUNC(setState);
-                setStateCritical = QFUNC(setState);
-                getStates = QFUNC(getStates);
-
-                getVolume = QFUNC(getVolume);
-                setVolume = QFUNC(setVolume);
-                getSpatial = QFUNC(getSpatial);
-                setSpatial = QFUNC(setSpatial);
-                getOnOffState = QFUNC(getOnOffState);
-                setOnOffState = QFUNC(setOnOffState);
-
-                getCurrentChannel = QFUNC(getCurrentChannel);
-                setCurrentChannel = QFUNC(setCurrentChannel);
-                getChannelData = QFUNC(getChannelData);
-                getCurrentChannelData = QFUNC(getCurrentChannelData);
-                setChannelData = QFUNC(setChannelData);
-
-                getChannelDescription = QFUNC(getChannelDescription);
-                getListInfo = QFUNC(getChannelDescription);
-
-                isExternalAudio = QFUNC(isExternalAudio);
-                getExternalAudioPosition = QFUNC(getExternalAudioPosition);
-            };
-
-            class CfgAcrePhysicalInterface {
-                getExternalAudioPosition = QFUNC(getExternalAudioPosition);
-            };
-
-            class CfgAcreTransmissionInterface {
-                handleBeginTransmission = QFUNC(handleBeginTransmission);
-                handleEndTransmission = QFUNC(handleEndTransmission);
-                handleSignalData = QFUNC(handleSignalData);
-                handleMultipleTransmissions = QFUNC(handleMultipleTransmissions);
-                handlePTTDown = QFUNC(handlePTTDown);
-                handlePTTUp = QFUNC(handlePTTUp);
-            };
-
-            class CfgAcreInteractInterface {
-                openGui = QFUNC(openGui);
-                closeGui = QFUNC(closeGui);
-            };
-        };
+        trs_dialog = QGVAR(RadioDialog);
+        trs_transmitPower = 5000;
+        // The MR3000P has no separate power switch: volume all the way down is off
+        trs_volumeIsPower = 1;
     };
 };
