@@ -269,7 +269,9 @@ def render(obj, path, view, roll=0, size=512):
     world.use_nodes = True
     background = next(n for n in world.node_tree.nodes if n.type == "BACKGROUND")
     background.inputs[0].default_value = (1, 1, 1, 1)
-    background.inputs[1].default_value = 0.8
+    # Weak white fill: a stronger one flattens the shading and washes the colours out against
+    # the in-game model
+    background.inputs[1].default_value = 0.3
     scene.world = world
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
     sun.data.energy = 3
