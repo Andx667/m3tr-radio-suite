@@ -14,7 +14,7 @@
  * None
  *
  * Example:
- * ["acre_trs_m3tr_id_1", 12] call trs_common_fnc_updateBattery
+ * ["acre_m3trs_m3tr_id_1", 12] call m3trs_common_fnc_updateBattery
  *
  * Public: No
  */

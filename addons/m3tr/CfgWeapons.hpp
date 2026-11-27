@@ -11,8 +11,8 @@ class CfgWeapons {
         displayName = CSTRING(DisplayName);
         useActionTitle = CSTRING(DisplayName);
         descriptionShort = CSTRING(DescriptionShort);
-        model = QPATHTOF(data\trs_m3tr.p3d);
-        picture = QPATHTOF(data\ui\trs_m3tr_ca.paa);
+        model = QPATHTOF(data\m3trs_m3tr.p3d);
+        picture = QPATHTOF(data\ui\m3trs_m3tr_ca.paa);
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 120;
             scope = 0;
@@ -22,7 +22,7 @@ class CfgWeapons {
         };
     };
 
-    TRS_RADIO_IDS(ACRE_TRS_M3TR)
+    M3TRS_RADIO_IDS(ACRE_M3TRS_M3TR)
 
     class GVAR(antenna): CBA_MiscItem {
         author = AUTHOR;
@@ -30,8 +30,8 @@ class CfgWeapons {
         scopeCurator = 2;
         displayName = CSTRING(Antenna_DisplayName);
         descriptionShort = CSTRING(Antenna_DescriptionShort);
-        model = QPATHTOF(data\trs_m3tr_antenna.p3d);
-        picture = QPATHTOF(data\ui\trs_m3tr_antenna_ca.paa);
+        model = QPATHTOF(data\m3trs_m3tr_antenna.p3d);
+        picture = QPATHTOF(data\ui\m3trs_m3tr_antenna_ca.paa);
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 5;
         };

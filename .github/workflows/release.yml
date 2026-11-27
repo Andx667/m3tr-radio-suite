@@ -32,7 +32,7 @@ jobs:
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: releases/trs-latest.zip
-          asset_name: trs-${{ github.ref_name }}.zip
+          file: releases/m3trs-latest.zip
+          asset_name: m3trs-${{ github.ref_name }}.zip
           tag: ${{ github.ref }}
           overwrite: true

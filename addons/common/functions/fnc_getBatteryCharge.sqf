@@ -14,7 +14,7 @@
  * Charge 0-1, -1 without a battery <NUMBER>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", _radioData] call trs_common_fnc_getBatteryCharge
+ * ["acre_m3trs_mr3000p_id_1", _radioData] call m3trs_common_fnc_getBatteryCharge
  *
  * Public: No
  */

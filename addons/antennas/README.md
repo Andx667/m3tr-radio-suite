@@ -1,14 +1,14 @@
-# trs_antennas
+# m3trs_antennas
 
-Swapping radio antennas in game. The antenna logic itself (components, radio state, range without an antenna) is in `trs_common`; this addon is the player side, built on the ACE3 interaction menu.
+Swapping radio antennas in game. The antenna logic itself (components, radio state, range without an antenna) is in `m3trs_common`; this addon is the player side, built on the ACE3 interaction menu.
 
 It needs ACE3 and is loaded only when ACE3 is (`skipWhenMissingDependencies`). Without ACE3, radios keep their own antenna and everything else works.
 
 ## How it works
 
-- The entries sit in ACRE2's radio menu: self interaction > *Radios* > <radio> > *Antenna: <fitted antenna>*. ACRE2 builds that menu dynamically (`acre_ace_interact_fnc_radioListChildrenActions`) and names each radio's entry after its radio ID, and ACE also shows object actions registered at a matching path. So `fnc_addRadioActions` adds an object action on the player at `["ACE_SelfActions", "ACRE_Interact", <radio ID>]` for each carried TRS radio.
+- The entries sit in ACRE2's radio menu: self interaction > *Radios* > <radio> > *Antenna: <fitted antenna>*. ACRE2 builds that menu dynamically (`acre_ace_interact_fnc_radioListChildrenActions`) and names each radio's entry after its radio ID, and ACE also shows object actions registered at a matching path. So `fnc_addRadioActions` adds an object action on the player at `["ACE_SelfActions", "ACRE_Interact", <radio ID>]` for each carried M3TRS radio.
 - `XEH_postInit` calls it on CBA's `loadout` (inventory changed, e.g. ACRE2 swapped in a radio's ID class) and `unit` (respawn, remote control) player events: no polling.
 - Entries are never removed, because ACE has no public function for that. Each is added once per unit and radio, and its condition hides it while the radio isn't carried, e.g. after it was dropped or mounted in a rack.
 - A modifier function shows the fitted antenna in the entry's name.
-- `trs_common_fnc_getCarriedRadios`: the TRS radio IDs in a unit's inventory, in lower case like ACRE2's IDs (shared with the `batteries` addon).
-- `fnc_antennaActions`: per radio, *Remove* for the fitted antenna and *Attach* / *Swap to* for each kind of TRS antenna (`trs_isAntenna` in `CfgAcreComponents`) the player carries. The work is done by `trs_common_fnc_removeAntenna` and `trs_common_fnc_attachAntenna`.
+- `m3trs_common_fnc_getCarriedRadios`: the M3TRS radio IDs in a unit's inventory, in lower case like ACRE2's IDs (shared with the `batteries` addon).
+- `fnc_antennaActions`: per radio, *Remove* for the fitted antenna and *Attach* / *Swap to* for each kind of M3TRS antenna (`m3trs_isAntenna` in `CfgAcreComponents`) the player carries. The work is done by `m3trs_common_fnc_removeAntenna` and `m3trs_common_fnc_attachAntenna`.

@@ -7,28 +7,28 @@ class CfgAcreComponents {
         class Interfaces;
     };
 
-    // Base of every TRS radio: wires ACRE2's interfaces to the common functions. A radio
+    // Base of every M3TRS radio: wires ACRE2's interfaces to the common functions. A radio
     // inherits this and sets its name, receiver, connectors, default antenna and:
-    //   trs_dialog          - its dialog class (see RscRadioDialog.hpp)
-    //   trs_transmitPower   - transmit power in mW, for its presets
-    //   trs_volumeIsPower   - 1 if turning the volume to zero switches the radio off
-    //   trs_antenna         - its own antenna (item and ACRE2 antenna component of the same
+    //   m3trs_dialog          - its dialog class (see RscRadioDialog.hpp)
+    //   m3trs_transmitPower   - transmit power in mW, for its presets
+    //   m3trs_volumeIsPower   - 1 if turning the volume to zero switches the radio off
+    //   m3trs_antenna         - its own antenna (item and ACRE2 antenna component of the same
     //                         name, also its default component on connector 0)
-    //   trs_knobImages      - format string for its knob pictures, %1 knob, %2 position
-    //   trs_battery         - its battery (CfgMagazines, round count = charge in percent)
-    //   trs_batteryLife     - battery life in hours while on, default of its CBA setting
-    //   trs_batteryTransmitFactor - how many times faster transmitting drains the battery
+    //   m3trs_knobImages      - format string for its knob pictures, %1 knob, %2 position
+    //   m3trs_battery         - its battery (CfgMagazines, round count = charge in percent)
+    //   m3trs_batteryLife     - battery life in hours while on, default of its CBA setting
+    //   m3trs_batteryTransmitFactor - how many times faster transmitting drains the battery
     class GVAR(radioBase): GVAR(radioBase0) {
         isAcre = 1;
-        trs_isRadio = 1;
-        trs_dialog = "";
-        trs_transmitPower = 5000;
-        trs_volumeIsPower = 0;
-        trs_knobImages = "";
-        trs_antenna = "";
-        trs_battery = "";
-        trs_batteryLife = 10;
-        trs_batteryTransmitFactor = 1;
+        m3trs_isRadio = 1;
+        m3trs_dialog = "";
+        m3trs_transmitPower = 5000;
+        m3trs_volumeIsPower = 0;
+        m3trs_knobImages = "";
+        m3trs_antenna = "";
+        m3trs_battery = "";
+        m3trs_batteryLife = 10;
+        m3trs_batteryTransmitFactor = 1;
 
         class InterfaceClasses {
             CfgAcreDataInterface = "DefaultRadioInterface";
@@ -86,20 +86,20 @@ class CfgAcreComponents {
         };
     };
 
-    // Base of every TRS vehicle rack. State, initialisation and antenna handling are ACRE2's own
+    // Base of every M3TRS vehicle rack. State, initialisation and antenna handling are ACRE2's own
     // rack functions (as its VRC racks use them); mounting is ours. A rack inherits this and sets
-    // its name, connectors[] ({"Antenna", ...}, {"Radio", CONNECTOR_TRS_RACK}), default antenna and
-    // a class trs_radios with one class per radio it takes, named after the radio, holding:
+    // its name, connectors[] ({"Antenna", ...}, {"Radio", CONNECTOR_M3TRS_RACK}), default antenna and
+    // a class m3trs_radios with one class per radio it takes, named after the radio, holding:
     //   transmitPower   - transmit power in mW of that radio while mounted
-    //   trs_dialog      - optional window for that radio while mounted (default: its own)
-    //   trs_knobImages  - knob pictures of that window, like the radios'
+    //   m3trs_dialog      - optional window for that radio while mounted (default: its own)
+    //   m3trs_knobImages  - knob pictures of that window, like the radios'
     class GVAR(rackBase0): ACRE_BaseRack {
         class Interfaces;
     };
 
     class GVAR(rackBase): GVAR(rackBase0) {
-        trs_isRack = 1;
-        class trs_radios {};
+        m3trs_isRack = 1;
+        class m3trs_radios {};
 
         class InterfaceClasses {
             CfgAcreDataInterface = "DefaultRackInterface";

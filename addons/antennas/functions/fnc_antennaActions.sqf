@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Children of a radio in the Radio Antennas action: remove the fitted antenna, and fit each kind of TRS antenna the player carries (swapping out the fitted one).
+ * Children of a radio in the Radio Antennas action: remove the fitted antenna, and fit each kind of M3TRS antenna the player carries (swapping out the fitted one).
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -10,7 +10,7 @@
  * Child actions <ARRAY>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1"] call trs_antennas_fnc_antennaActions
+ * ["acre_m3trs_mr3000p_id_1"] call m3trs_antennas_fnc_antennaActions
  *
  * Public: No
  */
@@ -40,6 +40,6 @@ private _carried = (items ACE_player) arrayIntersect (items ACE_player);
         [_radioId, ACE_player, _antenna] call EFUNC(common,attachAntenna);
     }, {true}, {}, [_radioId, _x]] call ace_interact_menu_fnc_createAction;
     _actions pushBack [_action, [], ACE_player];
-} forEach (_carried select {getNumber (configFile >> "CfgAcreComponents" >> _x >> "trs_isAntenna") == 1});
+} forEach (_carried select {getNumber (configFile >> "CfgAcreComponents" >> _x >> "m3trs_isAntenna") == 1});
 
 _actions

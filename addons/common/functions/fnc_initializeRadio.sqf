@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "initializeComponent", ["ACRE_TRS_MR3000P", "default"], _radioData] call trs_common_fnc_initializeRadio
+ * ["acre_m3trs_mr3000p_id_1", "initializeComponent", ["ACRE_M3TRS_MR3000P", "default"], _radioData] call m3trs_common_fnc_initializeRadio
  *
  * Public: No
  */
@@ -29,10 +29,10 @@ _radioData setVariable ["currentChannel", 0];
 _radioData setVariable ["volume", acre_sys_core_defaultRadioVolume];
 _radioData setVariable ["radioOn", 1];
 // The fitted antenna, "" when it was taken off (see attachAntenna, removeAntenna)
-_radioData setVariable ["antenna", getText (configFile >> "CfgAcreComponents" >> _baseName >> "trs_antenna")];
+_radioData setVariable ["antenna", getText (configFile >> "CfgAcreComponents" >> _baseName >> "m3trs_antenna")];
 // The battery in it: [item ("" when taken out), charge 0-1, CBA_missionTime of that charge] (see
-// getBatteryCharge). Radios without trs_battery don't use batteries and get no battery state.
-private _battery = getText (configFile >> "CfgAcreComponents" >> _baseName >> "trs_battery");
+// getBatteryCharge). Radios without m3trs_battery don't use batteries and get no battery state.
+private _battery = getText (configFile >> "CfgAcreComponents" >> _baseName >> "m3trs_battery");
 if (_battery != "") then {
     _radioData setVariable ["battery", [_battery, 1, CBA_missionTime]];
 };

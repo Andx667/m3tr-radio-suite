@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Puts a battery from a unit's inventory into one of its TRS radios. A battery already in the radio goes back to the unit with its charge. Only the radio's own kind of battery (trs_battery) fits. Run where the unit is local.
+ * Puts a battery from a unit's inventory into one of its M3TRS radios. A battery already in the radio goes back to the unit with its charge. Only the radio's own kind of battery (m3trs_battery) fits. Run where the unit is local.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -12,14 +12,14 @@
  * Inserted <BOOL>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", player, 100] call trs_common_fnc_insertBattery
+ * ["acre_m3trs_mr3000p_id_1", player, 100] call m3trs_common_fnc_insertBattery
  *
  * Public: No
  */
 
 params ["_radioId", "_unit", "_count"];
 
-private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "trs_battery");
+private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "m3trs_battery");
 // Remove exactly that battery: the engine removes a magazine with a given round count when
 // adding -1 of it to the container holding it
 private _container = [uniformContainer _unit, vestContainer _unit, backpackContainer _unit] findIf {

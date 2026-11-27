@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * TRS radios have no loudspeaker mode yet. ACRE2 radio interface.
+ * M3TRS radios have no loudspeaker mode yet. ACRE2 radio interface.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -13,7 +13,7 @@
  * false <BOOL>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "isExternalAudio", nil, _radioData] call trs_common_fnc_isExternalAudio
+ * ["acre_m3trs_mr3000p_id_1", "isExternalAudio", nil, _radioData] call m3trs_common_fnc_isExternalAudio
  *
  * Public: No
  */

@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project name="trs">
+<Project name="m3trs">
     <Package name="m3tr">
-        <Key ID="STR_trs_m3tr_Antenna_DescriptionShort">
+        <Key ID="STR_m3trs_m3tr_Antenna_DescriptionShort">
             <English>Antenna for the M3TR</English>
         </Key>
-        <Key ID="STR_trs_m3tr_Antenna_DisplayName">
+        <Key ID="STR_m3trs_m3tr_Antenna_DisplayName">
             <English>M3TR Antenna</English>
         </Key>
-        <Key ID="STR_trs_m3tr_Battery_DescriptionShort">
+        <Key ID="STR_m3trs_m3tr_Battery_DescriptionShort">
             <English>Battery for the M3TR</English>
         </Key>
-        <Key ID="STR_trs_m3tr_Battery_DisplayName">
+        <Key ID="STR_m3trs_m3tr_Battery_DisplayName">
             <English>M3TR Battery</English>
         </Key>
-        <Key ID="STR_trs_m3tr_DescriptionShort">
+        <Key ID="STR_m3trs_m3tr_DescriptionShort">
             <English>Manpack radio</English>
         </Key>
-        <Key ID="STR_trs_m3tr_DisplayName">
+        <Key ID="STR_m3trs_m3tr_DisplayName">
             <English>M3TR</English>
         </Key>
-        <Key ID="STR_trs_m3tr_Station_DisplayName">
+        <Key ID="STR_m3trs_m3tr_Station_DisplayName">
             <English>M3TR Radio Station</English>
         </Key>
-        <Key ID="STR_trs_m3tr_Vehicle_DisplayName">
+        <Key ID="STR_m3trs_m3tr_Vehicle_DisplayName">
             <English>Vehicle Radio Rack</English>
         </Key>
     </Package>

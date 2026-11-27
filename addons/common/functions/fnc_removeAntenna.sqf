@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Takes the antenna off a unit's TRS radio and gives it to the unit (or drops it if there is no room). The radio then only works at very short range. Run where the unit is local.
+ * Takes the antenna off a unit's M3TRS radio and gives it to the unit (or drops it if there is no room). The radio then only works at very short range. Run where the unit is local.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -11,7 +11,7 @@
  * Removed <BOOL>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", player] call trs_common_fnc_removeAntenna
+ * ["acre_m3trs_mr3000p_id_1", player] call m3trs_common_fnc_removeAntenna
  *
  * Public: No
  */

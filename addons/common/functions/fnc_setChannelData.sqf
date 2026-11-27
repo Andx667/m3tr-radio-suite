@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Channel programming isn't supported: TRS radios use their preset channels. ACRE2 radio interface.
+ * Channel programming isn't supported: M3TRS radios use their preset channels. ACRE2 radio interface.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "setChannelData", nil, _radioData] call trs_common_fnc_setChannelData
+ * ["acre_m3trs_mr3000p_id_1", "setChannelData", nil, _radioData] call m3trs_common_fnc_setChannelData
  *
  * Public: No
  */

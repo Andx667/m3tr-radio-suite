@@ -1,7 +1,7 @@
 #define COMPONENT common
 #define COMPONENT_BEAUTIFIED Common
-#include "\z\trs\addons\main\script_mod.hpp"
-#include "\z\trs\addons\main\script_macros.hpp"
+#include "\z\m3trs\addons\main\script_mod.hpp"
+#include "\z\m3trs\addons\main\script_macros.hpp"
 #include "script_radio.hpp"
 
 // Channel plan shared by all radios, so they are in the same net by default: 16 VHF FM

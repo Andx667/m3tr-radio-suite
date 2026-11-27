@@ -12,7 +12,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
-            text = QPATHTOF(data\ui\trs_m3tr_gui_ca.paa);
+            text = QPATHTOF(data\ui\m3trs_m3tr_gui_ca.paa);
             x = QUOTE(BOX_X);
             y = QUOTE(BOX_Y);
             w = QUOTE(BOX_W);

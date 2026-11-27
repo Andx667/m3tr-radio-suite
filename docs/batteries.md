@@ -7,14 +7,14 @@ Each radio comes with a full battery. With batteries enabled, the battery drains
 
 | Battery | Classname | Fits | Battery life (default) |
 |---|---|---|---|
-| MR3000P Battery | `trs_mr3000p_battery` | MR3000P | 10 hours |
-| M3TR Battery | `trs_m3tr_battery` | M3TR | 12 hours |
+| MR3000P Battery | `m3trs_mr3000p_battery` | MR3000P | 10 hours |
+| M3TR Battery | `m3trs_m3tr_battery` | M3TR | 12 hours |
 
 Each radio only takes its own battery.
 
 ## Settings
 
-*Options > Addon Options > Tactical Radio Suite > Batteries*:
+*Options > Addon Options > M3TR Radio Suite > Batteries*:
 
 | Setting | Default | |
 |---|---|---|
@@ -45,9 +45,9 @@ Open ACE3 self interaction (default <kbd>Ctrl</kbd>+<kbd>Win</kbd>) > *Radios* (
 A battery is a magazine: its round count is its charge in percent, and it keeps its charge when it is taken out, handed over or put in a crate. The inventory shows it like a partly used magazine.
 
 ```sqf
-player addMagazine "trs_mr3000p_battery";            // full
-player addMagazine ["trs_mr3000p_battery", 50];      // half charged
-_crate addMagazineCargoGlobal ["trs_m3tr_battery", 4];
+player addMagazine "m3trs_mr3000p_battery";            // full
+player addMagazine ["m3trs_mr3000p_battery", 50];      // half charged
+_crate addMagazineCargoGlobal ["m3trs_m3tr_battery", 4];
 ```
 
 Batteries can't be recharged yet.

@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project name="trs">
+<Project name="m3trs">
     <Package name="batteries">
-        <Key ID="STR_trs_batteries_Battery">
+        <Key ID="STR_m3trs_batteries_Battery">
             <English>Battery: %1</English>
         </Key>
-        <Key ID="STR_trs_batteries_InsertBattery">
+        <Key ID="STR_m3trs_batteries_InsertBattery">
             <English>Insert battery (%1%2)</English>
         </Key>
-        <Key ID="STR_trs_batteries_NoBattery">
+        <Key ID="STR_m3trs_batteries_NoBattery">
             <English>none</English>
         </Key>
-        <Key ID="STR_trs_batteries_RemoveBattery">
+        <Key ID="STR_m3trs_batteries_RemoveBattery">
             <English>Remove battery (%1%2)</English>
         </Key>
-        <Key ID="STR_trs_batteries_SwapBattery">
+        <Key ID="STR_m3trs_batteries_SwapBattery">
             <English>Swap to battery (%1%2)</English>
         </Key>
     </Package>

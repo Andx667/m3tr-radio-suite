@@ -5,7 +5,7 @@
 
 ## Important
 
-- [ ] [Development Guidelines](https://github.com/Andx667/tactical-radio-suite/blob/main/.github/CONTRIBUTING.md) are read, understood and applied.
+- [ ] [Development Guidelines](https://github.com/Andx667/m3tr-radio-suite/blob/main/.github/CONTRIBUTING.md) are read, understood and applied.
 - [ ] Title of this PR uses our standard template `Component - Add|Fix|Improve|Change|Remove {changes}`.
 
 <!-- Known issues that need to be addressed -->

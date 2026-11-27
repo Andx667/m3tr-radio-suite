@@ -17,26 +17,26 @@ class CfgAcreComponents {
         connectors[] = {
             {"Antenna", CONNECTOR_TNC},
             {"Audio/Data", CONNECTOR_U_283},
-            // Connects to a TRS vehicle rack (RADIO_CONNECTOR_RACK)
-            {"Vehicle", CONNECTOR_TRS_RACK}
+            // Connects to a M3TRS vehicle rack (RADIO_CONNECTOR_RACK)
+            {"Vehicle", CONNECTOR_M3TRS_RACK}
         };
-        // Its own antenna, which can be swapped (trs_antenna)
+        // Its own antenna, which can be swapped (m3trs_antenna)
         defaultComponents[] = {
             {0, QGVAR(antenna)}
         };
 
-        trs_dialog = QGVAR(RadioDialog);
-        trs_antenna = QGVAR(antenna);
-        trs_battery = QGVAR(battery);
+        m3trs_dialog = QGVAR(RadioDialog);
+        m3trs_antenna = QGVAR(antenna);
+        m3trs_battery = QGVAR(battery);
         // Battery life in hours while switched on (about 12 h in real life); transmitting
         // drains this many times faster
-        trs_batteryLife = 12;
-        trs_batteryTransmitFactor = 8;
+        m3trs_batteryLife = 12;
+        m3trs_batteryTransmitFactor = 8;
         // 20 W, like ACRE2's AN/PRC-117F
-        trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
-        trs_transmitPower = 20000;
+        m3trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
+        m3trs_transmitPower = 20000;
         // The M3TR has its own power switch
-        trs_volumeIsPower = 0;
+        m3trs_volumeIsPower = 0;
     };
 
     // Vehicle rack for both radios, with the vehicle antenna. The M3TR goes in the rack's VT3050C
@@ -46,19 +46,19 @@ class CfgAcreComponents {
         name = CSTRING(Vehicle_DisplayName);
         connectors[] = {
             {"Antenna", CONNECTOR_BNC},
-            {"Radio", CONNECTOR_TRS_RACK}
+            {"Radio", CONNECTOR_M3TRS_RACK}
         };
         // ACRE2's vehicle whip, as on its VRC-110
         defaultComponents[] = {
             {0, "ACRE_270CM_VEH_BNC"}
         };
-        class trs_radios {
+        class m3trs_radios {
             class RADIO_CLASS {
                 transmitPower = 50000;
-                trs_dialog = QGVAR(VehicleDialog);
-                trs_knobImages = QPATHTOF(data\ui\knobs_vehicle\%1_%2_ca.paa);
+                m3trs_dialog = QGVAR(VehicleDialog);
+                m3trs_knobImages = QPATHTOF(data\ui\knobs_vehicle\%1_%2_ca.paa);
             };
-            class ACRE_TRS_MR3000P {
+            class ACRE_M3TRS_MR3000P {
                 transmitPower = 10000;
             };
         };
@@ -72,7 +72,7 @@ class CfgAcreComponents {
         connector = CONNECTOR_TNC;
         height = 0.75;
         binaryGainFile = "\idi\acre\addons\sys_antenna\binary\sem52_long_gain.aba";
-        compatibleRadios[] = {"ACRE_TRS_MR3000P", "ACRE_TRS_M3TR"};
-        trs_isAntenna = 1;
+        compatibleRadios[] = {"ACRE_M3TRS_MR3000P", "ACRE_M3TRS_M3TR"};
+        m3trs_isAntenna = 1;
     };
 };

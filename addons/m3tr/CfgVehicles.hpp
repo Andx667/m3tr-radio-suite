@@ -6,7 +6,7 @@ class CfgVehicles {
         scope = 2;
         scopeCurator = 2;
         displayName = CSTRING(DisplayName);
-        model = QPATHTOF(data\trs_m3tr.p3d);
+        model = QPATHTOF(data\m3trs_m3tr.p3d);
         icon = "iconObject_1x2";
         editorSubcategory = "EdSubcat_Electronics";
         mapSize = 0.4;
@@ -20,7 +20,7 @@ class CfgVehicles {
         scope = 2;
         scopeCurator = 2;
         displayName = CSTRING(Station_DisplayName);
-        model = QPATHTOF(data\trs_m3tr_station.p3d);
+        model = QPATHTOF(data\m3trs_m3tr_station.p3d);
         icon = "iconObject_1x1";
         editorSubcategory = "EdSubcat_Electronics";
         mapSize = 0.6;
@@ -46,5 +46,5 @@ class CfgVehicles {
         displayName = CSTRING(Vehicle_DisplayName);
     };
 
-    TRS_RADIO_IDS(ACRE_TRS_VEHICLE)
+    M3TRS_RADIO_IDS(ACRE_M3TRS_VEHICLE)
 };

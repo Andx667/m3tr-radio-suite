@@ -3,7 +3,7 @@
  * Author: Andx
  * Returns whether the radio is on. ACRE2 radio interface. With batteries enabled, a radio that is
  * switched on is still off while its battery is empty or taken out, unless it is in a rack
- * (vehicle power). Radios without trs_battery have no "battery" state and ignore batteries.
+ * (vehicle power). Radios without m3trs_battery have no "battery" state and ignore batteries.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -15,7 +15,7 @@
  * 1 if on, 0 if off <NUMBER>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "getOnOffState", nil, _radioData] call trs_common_fnc_getOnOffState
+ * ["acre_m3trs_mr3000p_id_1", "getOnOffState", nil, _radioData] call m3trs_common_fnc_getOnOffState
  *
  * Public: No
  */

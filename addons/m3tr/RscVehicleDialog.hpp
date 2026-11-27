@@ -1,6 +1,6 @@
 #include "gui_layout_vehicle.hpp"
 
-// Window of an M3TR mounted in the vehicle rack (ACRE_TRS_VEHICLE): the radio in the
+// Window of an M3TR mounted in the vehicle rack (ACRE_M3TRS_VEHICLE): the radio in the
 // VT3050C mount with the amplifier, seen from the front. The picture is twice as wide as high;
 // the box is as large as fits 85 % of the screen height and 95 % of its width.
 #define VBOX_H ((0.85 * safeZoneH) min (0.95 * safeZoneW * pixelH / pixelW / 2))
@@ -12,7 +12,7 @@ class GVAR(VehicleDialog): EGVAR(common,RadioDialog) {
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
-            text = QPATHTOF(data\ui\trs_m3tr_vehicle_gui_ca.paa);
+            text = QPATHTOF(data\ui\m3trs_m3tr_vehicle_gui_ca.paa);
             x = QUOTE(VBOX_X);
             y = QUOTE(VBOX_Y);
             w = QUOTE(VBOX_W);

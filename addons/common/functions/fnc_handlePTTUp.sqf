@@ -13,7 +13,7 @@
  * true <BOOL>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "handlePTTUp", nil, _radioData] call trs_common_fnc_handlePTTUp
+ * ["acre_m3trs_mr3000p_id_1", "handlePTTUp", nil, _radioData] call m3trs_common_fnc_handlePTTUp
  *
  * Public: No
  */
@@ -24,12 +24,12 @@ private _volume = [_radioId, "getVolume"] call acre_sys_data_fnc_dataEvent;
 [_radioId, "Acre_GenericClickOff", [0, 0, 0], [0, 1, 0], _volume] call acre_sys_radio_fnc_playRadioSound;
 [_radioId, "PTTDown", false] call acre_sys_data_fnc_setScratchData;
 
-// Transmitting drains trs_batteryTransmitFactor times as fast: add the difference for this
+// Transmitting drains m3trs_batteryTransmitFactor times as fast: add the difference for this
 // transmission. Cleared afterwards, so a refused PTT (no PTTDown) doesn't count an old one.
 private _start = [_radioId, "PTTDownTime"] call acre_sys_data_fnc_getScratchData;
 if (!isNil "_start") then {
     [_radioId, "PTTDownTime", nil] call acre_sys_data_fnc_setScratchData;
-    private _factor = getNumber (([_radioId] call FUNC(getRadioConfig)) >> "trs_batteryTransmitFactor");
+    private _factor = getNumber (([_radioId] call FUNC(getRadioConfig)) >> "m3trs_batteryTransmitFactor");
     [_radioId, (CBA_missionTime - _start) * (_factor - 1)] call FUNC(updateBattery);
 };
 true

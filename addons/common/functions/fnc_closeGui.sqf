@@ -13,7 +13,7 @@
  * true <BOOL>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "closeGui", nil, _radioData] call trs_common_fnc_closeGui
+ * ["acre_m3trs_mr3000p_id_1", "closeGui", nil, _radioData] call m3trs_common_fnc_closeGui
  *
  * Public: No
  */
