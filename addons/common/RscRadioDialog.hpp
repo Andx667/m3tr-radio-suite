@@ -23,6 +23,7 @@ class GVAR(LcdSegment): GVAR(LcdText) {
     colorBackground[] = {0.19, 0.2, 0.36, 1};
 };
 class GVAR(LcdBar): RscProgress {
+    idc = -1; // RscProgress has none
     m3trs_lcd = 1;
     m3trs_field = "";
     m3trs_format = "";
