@@ -27,7 +27,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 - Real-world scale in metres, object scale applied (all objects at scale 1).
 - Origin at the bottom centre of the entity, resting on Z = 0.
 - Front faces **+Y**, which is Arma's forward axis with Arma 3 Object Builder. In Blender, look at the front with *Back* view (Ctrl+Numpad 1).
-- Each entity file has one scene and one collection named `trs_<entity>`, holding an empty `trs_<entity>` that all parts are parented to.
+- Each entity file has one scene and one collection named `m3trs_<entity>`, holding an empty `m3trs_<entity>` that all parts are parented to.
 - Parts keep their original object names (for example `HandheltRadio.010_low.004_HandheltRadio`), so knobs and switches can be traced back to the download and animated later.
 
 ## Entities
@@ -85,11 +85,11 @@ Requirements:
 
 What it does for each model in `MODELS`:
 
-1. Textures, for each texture set in `TEXTURE_SETS` that the model's component owns: `baseColor` becomes `_co`, `normal` becomes `_nohq` (both scaled down to 2048² if larger), and `metallicRoughness` (AO, roughness, metalness) becomes a 1024² `_smdi` and `_as`. A model can also use a set owned by another component; the M3TR whip uses `trs_mr3000p`.
+1. Textures, for each texture set in `TEXTURE_SETS` that the model's component owns: `baseColor` becomes `_co`, `normal` becomes `_nohq` (both scaled down to 2048² if larger), and `metallicRoughness` (AO, roughness, metalness) becomes a 1024² `_smdi` and `_as`. A model can also use a set owned by another component; the M3TR whip uses `m3trs_mr3000p`.
 2. Writes a Super shader rvmat per texture set.
 3. Runs `tools/build_models_blender.py` in background Blender. It appends the parts at their offsets and rotations (optionally only some objects of an entity), joins them into one mesh and, for item models, moves it to rest on the ground. It renders the inventory picture with EEVEE from the source PBR materials, maps each source material to its texture set, adds decimated visual LODs 2, 4 and 8 and box shadow/geometry/PhysX/fire LODs, and exports an MLOD P3D. Each part is decimated on its own and keeps at least 100 faces, so small parts don't fall apart; from LOD 4 down, the objects listed in the model's `cylinders` (thin antennas, which decimation would remove) become a simple 8-sided cylinder. LODs under 300 faces are left out, and corners the decimation leaves with a zero normal get their face's normal. Arma casts shadows from the lowest visual LOD and refuses one with too many faces (about 2000), which LOD 8 keeps well below. A model can set its own `lods` (the M3TR radio station, about 37k faces, decimates harder).
-4. Crops the rendered picture, scales it to 256² and converts it to `data/ui/trs_<model>_ca.paa`.
-5. For radios with a `gui` entry: renders the radio window background (1024², without the antenna) to `data/ui/trs_<model>_gui_ca.paa` and writes `addons/<component>/gui_layout.hpp`. That header holds the knob regions and the display region, found as the largest lit, low-saturation area of the render.
+4. Crops the rendered picture, scales it to 256² and converts it to `data/ui/m3trs_<model>_ca.paa`.
+5. For radios with a `gui` entry: renders the radio window background (1024², without the antenna) to `data/ui/m3trs_<model>_gui_ca.paa` and writes `addons/<component>/gui_layout.hpp`. That header holds the knob regions and the display region, found as the largest lit, low-saturation area of the render.
 6. Knobs: each knob in `gui.knobs` lists its source objects and one angle per position. The knob objects are kept out of the joined mesh, and for every position the whole radio is rendered again with that knob turned about its vertical axis. The knob's region (covering all its positions) is cut out of each frame to `data/ui/knobs/<knob>_<position>_ca.paa` (128²). Because the rest of the frame is identical to the background, the dialog can draw that rectangle over it; knobs cast no shadow in these renders so nothing changes outside their region, and the script stops if two knob regions overlap.
 7. Options for other windows: `size` (e.g. `[2048, 1024]` for a wide picture), `layout`, `prefix` and `knob_dir` so one addon can hold several windows, `knob_axis` when the radio is turned (the M3TR in its vehicle mount has its knobs pointing forward), and `knobs` naming another model to reuse its knob definitions. `gui_only` entries (like `m3tr_vehicle`) only build a window.
 

@@ -1,22 +1,22 @@
-# trs_common
+# m3trs_common
 
-The ACRE2 radio implementation shared by all TRS radios (MR3000P, M3TR). A radio addon only adds its config, model and radio window picture.
+The ACRE2 radio implementation shared by all M3TRS radios (MR3000P, M3TR). A radio addon only adds its config, model and radio window picture.
 
 ## How it works
 
 ### Adding a radio
 
-1. Item (`CfgWeapons`): a class inheriting `ACRE_BaseRadio` with the `{"Vehicle", CONNECTOR_TRS_RACK}` connector third if it can go in a rack, plus `TRS_RADIO_IDS(<class>)` from `main/script_radio_ids.hpp` for the 512 unique ID classes ACRE2 swaps in when a radio is handed out. ACRE2 builds the ID names with `format ["%1_id_%2", ...]`, so that naming is fixed.
-2. The classname has to start with `ACRE` (we use `ACRE_TRS_<RADIO>`): ACRE2 ignores every other inventory item when looking for radios (`acre_sys_core_fnc_getGear`, `acre_sys_server_fnc_masterIdTracker`). A radio without the prefix never gets an ID, and nothing errors.
-3. ACRE2 component (`CfgAcreComponents`): a class of the same name inheriting `trs_common_radioBase`, which wires every interface to the functions here. The radio sets `name`, `isPackRadio`, receiver (`sinadRating`, `sensitivityMin/Max`), `connectors[]`, `defaultComponents[]` and:
-   - `trs_dialog`: its dialog class
-   - `trs_transmitPower`: transmit power in mW for its presets
-   - `trs_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
-   - `trs_knobImages`: format string for its knob pictures (`%1` knob, `%2` position), usually `QPATHTOF(data\ui\knobs\%1_%2_ca.paa)`
-   - `trs_battery`, `trs_batteryLife`, `trs_batteryTransmitFactor`: its battery, see *Batteries*
-4. Dialog: inherits `trs_common_RadioDialog`, with a picture and `trs_common_DisplayLine` / `trs_common_Knob` controls placed from the radio's generated `gui_layout.hpp`. All radio dialogs share the IDD and IDCs in `script_radio.hpp` (`IDC_CHANNEL`, `IDC_VOLUME`, `IDC_POWER`, ...); a radio only adds the controls it has.
+1. Item (`CfgWeapons`): a class inheriting `ACRE_BaseRadio` with the `{"Vehicle", CONNECTOR_M3TRS_RACK}` connector third if it can go in a rack, plus `M3TRS_RADIO_IDS(<class>)` from `main/script_radio_ids.hpp` for the 512 unique ID classes ACRE2 swaps in when a radio is handed out. ACRE2 builds the ID names with `format ["%1_id_%2", ...]`, so that naming is fixed.
+2. The classname has to start with `ACRE` (we use `ACRE_M3TRS_<RADIO>`): ACRE2 ignores every other inventory item when looking for radios (`acre_sys_core_fnc_getGear`, `acre_sys_server_fnc_masterIdTracker`). A radio without the prefix never gets an ID, and nothing errors.
+3. ACRE2 component (`CfgAcreComponents`): a class of the same name inheriting `m3trs_common_radioBase`, which wires every interface to the functions here. The radio sets `name`, `isPackRadio`, receiver (`sinadRating`, `sensitivityMin/Max`), `connectors[]`, `defaultComponents[]` and:
+   - `m3trs_dialog`: its dialog class
+   - `m3trs_transmitPower`: transmit power in mW for its presets
+   - `m3trs_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
+   - `m3trs_knobImages`: format string for its knob pictures (`%1` knob, `%2` position), usually `QPATHTOF(data\ui\knobs\%1_%2_ca.paa)`
+   - `m3trs_battery`, `m3trs_batteryLife`, `m3trs_batteryTransmitFactor`: its battery, see *Batteries*
+4. Dialog: inherits `m3trs_common_RadioDialog`, with a picture and `m3trs_common_DisplayLine` / `m3trs_common_Knob` controls placed from the radio's generated `gui_layout.hpp`. All radio dialogs share the IDD and IDCs in `script_radio.hpp` (`IDC_CHANNEL`, `IDC_VOLUME`, `IDC_POWER`, ...); a radio only adds the controls it has.
 
-`XEH_preInit` registers the presets of every `CfgAcreComponents` class with `trs_isRadio = 1` and adds its battery life setting, so radio addons need no scripts.
+`XEH_preInit` registers the presets of every `CfgAcreComponents` class with `m3trs_isRadio = 1` and adds its battery life setting, so radio addons need no scripts.
 
 ### Radio data and presets
 
@@ -32,22 +32,22 @@ The ACRE2 radio implementation shared by all TRS radios (MR3000P, M3TR). A radio
 
 ### Radio window
 
-`fnc_openGui` opens the radio's `trs_dialog`; `fnc_renderGui` fills the LCD overlay (channel and frequency, blank when off), turns the knobs and sets the tooltips; `fnc_onKnob` handles `channel`, `volume` and `power` clicks (left click up or on, right click down or off).
+`fnc_openGui` opens the radio's `m3trs_dialog`; `fnc_renderGui` fills the LCD overlay (channel and frequency, blank when off), turns the knobs and sets the tooltips; `fnc_onKnob` handles `channel`, `volume` and `power` clicks (left click up or on, right click down or off).
 
 Knobs turn by swapping pictures: each knob has a picture control (`IDC_CHANNEL_PICTURE`, `IDC_VOLUME_PICTURE`, `IDC_POWER_PICTURE`) under its invisible button, and `renderGui` shows the frame for the current state: channel index, `round (volume / 0.2)` and on/off. The frames come from the `gui` step of `tools/build_models.py`, which also fixes the positions' angles. `renderGui` runs on every change from the window; changes made elsewhere (keybinds, API) show the next time the window opens.
 
 ### Vehicle racks
 
-- A rack is a `CfgAcreComponents` class inheriting `trs_common_rackBase` plus a `CfgVehicles` class (base `ACRE_BaseRack`) with `TRS_RADIO_IDS`, named `ACRE_TRS_<RADIO>_VEHICLE`. It sets `connectors[]` (`{"Antenna", ...}`, `{"Radio", CONNECTOR_TRS_RACK}` at index 1), a default antenna and a `trs_radios` class with one class per radio it takes (named after the radio): `transmitPower` and optionally `trs_dialog` / `trs_knobImages` for that radio's window while mounted.
-- Radios have a `{"Vehicle", CONNECTOR_TRS_RACK}` connector at index 2. `CONNECTOR_TRS_RACK` (100) is our own type: ACRE2 only connects equal types, so our radios and ACRE2's racks never mix.
-- State, initialisation and antenna handling are ACRE2's rack functions, wired in `trs_common_rackBase` like ACRE2's VRC racks. `fnc_rackMountableRadio`, `fnc_rackMountRadio` and `fnc_rackUnmountRadio` are ours: mounting connects the rack's radio connector to the radio (so it transmits through the rack's antenna) and sets the radio's synced `rackPower` state; unmounting clears it.
+- A rack is a `CfgAcreComponents` class inheriting `m3trs_common_rackBase` plus a `CfgVehicles` class (base `ACRE_BaseRack`) with `M3TRS_RADIO_IDS`, named `ACRE_M3TRS_<RADIO>_VEHICLE`. It sets `connectors[]` (`{"Antenna", ...}`, `{"Radio", CONNECTOR_M3TRS_RACK}` at index 1), a default antenna and a `m3trs_radios` class with one class per radio it takes (named after the radio): `transmitPower` and optionally `m3trs_dialog` / `m3trs_knobImages` for that radio's window while mounted.
+- Radios have a `{"Vehicle", CONNECTOR_M3TRS_RACK}` connector at index 2. `CONNECTOR_M3TRS_RACK` (100) is our own type: ACRE2 only connects equal types, so our radios and ACRE2's racks never mix.
+- State, initialisation and antenna handling are ACRE2's rack functions, wired in `m3trs_common_rackBase` like ACRE2's VRC racks. `fnc_rackMountableRadio`, `fnc_rackMountRadio` and `fnc_rackUnmountRadio` are ours: mounting connects the rack's radio connector to the radio (so it transmits through the rack's antenna) and sets the radio's synced `rackPower` state; unmounting clears it.
 - Power: ACRE2's signal code reads `power` from the channel data. The channel hashes are synced radio data and must stay as they are, so `fnc_applyTransmitPower` gives a mounted radio (and one without an antenna) local copies with the right power, cached per channel in scratch data.
-- Window: `fnc_openGui` opens the `trs_dialog` of the rack's entry for the mounted radio if it has one, otherwise the radio's own. So one rack can show the M3TR in its vehicle mount and the MR3000P in its normal window. `GVAR(currentGuiConfig)` remembers which, for the knob pictures.
+- Window: `fnc_openGui` opens the `m3trs_dialog` of the rack's entry for the mounted radio if it has one, otherwise the radio's own. So one rack can show the M3TR in its vehicle mount and the MR3000P in its normal window. `GVAR(currentGuiConfig)` remembers which, for the knob pictures.
 - No rack is added to any vehicle by default; vehicle configs (`AcreRacks`) and missions (`acre_api_fnc_addRackToVehicle`) add them. ACRE2's rack interaction needs ACE3's interaction menu; that's ACRE2's requirement, our code doesn't use ACE.
 
 ### Antennas
 
-- Each radio's own antenna (`trs_antenna`) is a class that is both the inventory item (`CfgWeapons`) and an ACRE2 antenna component (`CfgAcreComponents`, `trs_isAntenna = 1`), and its default component on connector 0. Gain data is ACRE2's, referenced by path. All TRS antennas are TNC like the radios' antenna connectors, so any fits any radio.
+- Each radio's own antenna (`m3trs_antenna`) is a class that is both the inventory item (`CfgWeapons`) and an ACRE2 antenna component (`CfgAcreComponents`, `m3trs_isAntenna = 1`), and its default component on connector 0. Gain data is ACRE2's, referenced by path. All M3TRS antennas are TNC like the radios' antenna connectors, so any fits any radio.
 - Radio data `antenna`: the fitted antenna, `""` when taken off. `fnc_attachAntenna` (item from inventory, force-attached to connector 0 with `attachSimpleComponent`) and `fnc_removeAntenna` (item back to the unit, or the ground via `fnc_giveItem`) change it. The swap actions live in the `antennas` addon.
 - Without an antenna the ACRE2 component stays on the connector, because ACRE2's signal code needs one. Instead the radio transmits with `NO_ANTENNA_POWER` (`fnc_applyTransmitPower`) and its receiver loses `NO_ANTENNA_RX_PENALTY` dB (`fnc_handleMultipleTransmissions`): a very short range radio. A racked radio uses the rack's antenna and power, so a missing antenna doesn't matter there.
 
@@ -67,9 +67,9 @@ The code is our own implementation of that interface. ACRE2 and this mod are bot
 ### Batteries
 
 - **Settings:** batteries are opt-in.
-  - `trs_common_batteries` turns them on. It's global and needs a mission restart.
-  - Each radio gets its own battery life setting, `trs_common_batteryLife_<radio class>`, in hours. They're added in `initSettings.inc.sqf`, with the radio's `trs_batteryLife` as the default.
-- **Radio config:** `trs_battery` (its battery item), `trs_batteryLife` (hours) and `trs_batteryTransmitFactor` (how many times faster transmitting drains).
+  - `m3trs_common_batteries` turns them on. It's global and needs a mission restart.
+  - Each radio gets its own battery life setting, `m3trs_common_batteryLife_<radio class>`, in hours. They're added in `initSettings.inc.sqf`, with the radio's `m3trs_batteryLife` as the default.
+- **Radio config:** `m3trs_battery` (its battery item), `m3trs_batteryLife` (hours) and `m3trs_batteryTransmitFactor` (how many times faster transmitting drains).
 - **Battery items:** a battery item is a magazine (`CfgMagazines`, `count = 100`) whose round count is its charge in percent. So each battery keeps its own charge in inventories and containers, and Arma syncs it.
 - **Charge, without ticking:**
   - Radio data `battery` holds `[item, charge 0-1, CBA_missionTime]`, with the item `""` when the battery is taken out. The charge is the one at that time.
@@ -77,9 +77,9 @@ The code is our own implementation of that interface. ACRE2 and this mod are bot
   - `getState "batteryCharge"` returns that charge (-1 without a battery), so other code doesn't need the radio data.
 - **Keeping machines in step:** ACRE2 replays data events on every machine, so the battery state is one `setState` value computed on the machine that changes it.
   - `fnc_updateBattery` stores the charge up to now before anything that changes whether the battery drains (mounting, unmounting).
-  - It also runs at PTT up, where it subtracts the transmission's extra drain: `trs_batteryTransmitFactor - 1` times its length.
+  - It also runs at PTT up, where it subtracts the transmission's extra drain: `m3trs_batteryTransmitFactor - 1` times its length.
   - `setOnOffState` is itself an event that runs on every machine, so it updates the radio data directly.
-- **Empty radios:** `getOnOffState` reports a switched-on radio as off while its charge is 0 or it has no battery, except in a rack (vehicle power). A radio class without `trs_battery` gets no `battery` state and no battery life setting, and ignores batteries.
+- **Empty radios:** `getOnOffState` reports a switched-on radio as off while its charge is 0 or it has no battery, except in a rack (vehicle power). A radio class without `m3trs_battery` gets no `battery` state and no battery life setting, and ignores batteries.
   - So an empty radio goes off on every machine at the same time, without any network message.
   - Switching it on again does nothing until it gets a battery with charge left.
   - The LCD (`renderGui`) shows the charge next to the channel.

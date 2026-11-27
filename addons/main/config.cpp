@@ -4,7 +4,7 @@ class CfgPatches {
     class ADDON {
         name = COMPONENT_NAME;
         author = AUTHOR;
-        url = "https://github.com/Andx667/tactical-radio-suite";
+        url = "https://github.com/Andx667/m3tr-radio-suite";
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"cba_main", "acre_main"};
         units[] = {};

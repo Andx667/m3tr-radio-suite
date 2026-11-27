@@ -39,12 +39,12 @@ PART_MIN_FACES = 100
 CYLINDER_RATIO = 0.12
 CYLINDER_SIDES = 8
 # Face attribute with the index of the source part (job "parts") each face came from
-PART_ATTRIBUTE = "trs_part"
+PART_ATTRIBUTE = "m3trs_part"
 LOD_VISUAL, LOD_SHADOW, LOD_GEOMETRY, LOD_PHYSX, LOD_FIRE = "0", "4", "6", "8", "15"
 
 
 def log(*args):
-    print("TRS", *args)
+    print("M3TRS", *args)
 
 
 def make_lod(obj, lod, resolution=0, props=()):

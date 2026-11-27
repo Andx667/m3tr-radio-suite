@@ -1,10 +1,10 @@
 # Read by Zensical (https://zensical.org), which builds the docs. MkDocs reads it as well.
-site_name: Tactical Radio Suite Documentation
-site_description: Documentation for the Tactical Radio Suite mod for Arma 3
-site_url: https://andx667.github.io/tactical-radio-suite/
+site_name: M3TR Radio Suite Documentation
+site_description: Documentation for the M3TR Radio Suite mod for Arma 3
+site_url: https://andx667.github.io/m3tr-radio-suite/
 
-repo_url: https://github.com/Andx667/tactical-radio-suite
-repo_name: Andx667/tactical-radio-suite
+repo_url: https://github.com/Andx667/m3tr-radio-suite
+repo_name: Andx667/m3tr-radio-suite
 edit_uri: edit/main/docs/
 
 theme:

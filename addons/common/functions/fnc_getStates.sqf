@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Returns all named states. TRS radios keep no extra states. ACRE2 radio interface.
+ * Returns all named states. M3TRS radios keep no extra states. ACRE2 radio interface.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -13,7 +13,7 @@
  * States <ARRAY>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "getStates", nil, _radioData] call trs_common_fnc_getStates
+ * ["acre_m3trs_mr3000p_id_1", "getStates", nil, _radioData] call m3trs_common_fnc_getStates
  *
  * Public: No
  */

@@ -14,7 +14,7 @@
  * Value <ANY>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "getState", nil, _radioData] call trs_common_fnc_getState
+ * ["acre_m3trs_mr3000p_id_1", "getState", nil, _radioData] call m3trs_common_fnc_getState
  *
  * Public: No
  */

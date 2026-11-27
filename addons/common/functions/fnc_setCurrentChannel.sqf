@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "setCurrentChannel", nil, _radioData] call trs_common_fnc_setCurrentChannel
+ * ["acre_m3trs_mr3000p_id_1", "setCurrentChannel", nil, _radioData] call m3trs_common_fnc_setCurrentChannel
  *
  * Public: No
  */

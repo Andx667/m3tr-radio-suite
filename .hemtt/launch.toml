@@ -1,5 +1,5 @@
 [default]
-mission = "trs_test.VR"
+mission = "m3trs_test.VR"
 workshop = [
     "450814997",  # CBA_A3
     "751965892",  # ACRE2

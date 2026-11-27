@@ -10,12 +10,12 @@ Vehicle racks let crews use an MR3000P or M3TR mounted in a vehicle: more transm
 
 ## Racks
 
-One rack, `ACRE_TRS_VEHICLE` ("Vehicle Radio Rack"), takes either radio:
+One rack, `ACRE_M3TRS_VEHICLE` ("Vehicle Radio Rack"), takes either radio:
 
 | Mounted radio | Transmit power | Radio window |
 |---|---|---|
-| M3TR (`ACRE_TRS_M3TR`), in the rack's mount with amplifier | 50 W | The M3TR in its vehicle mount, next to the amplifier |
-| MR3000P (`ACRE_TRS_MR3000P`), in a vehicle adapter | 10 W | The MR3000P's normal window |
+| M3TR (`ACRE_M3TRS_M3TR`), in the rack's mount with amplifier | 50 W | The M3TR in its vehicle mount, next to the amplifier |
+| MR3000P (`ACRE_M3TRS_MR3000P`), in a vehicle adapter | 10 W | The MR3000P's normal window |
 
 The rack uses ACRE2's vehicle antenna. A radio taken out of the rack goes back to its own power (M3TR 20 W, MR3000P 5 W) and antenna.
 
@@ -37,9 +37,9 @@ class CfgVehicles {
             class Rack_1 {
                 displayName = "Dash";                      // Shown in the interaction menu
                 shortName = "Dash";                        // Shown on the HUD, max. 5 characters
-                componentName = "ACRE_TRS_VEHICLE";
+                componentName = "ACRE_M3TRS_VEHICLE";
                 allowedPositions[] = {"driver", "commander"};
-                mountedRadio = "ACRE_TRS_M3TR";            // Mounted from the start; "" for an empty rack
+                mountedRadio = "ACRE_M3TRS_M3TR";            // Mounted from the start; "" for an empty rack
                 isRadioRemovable = 1;
                 intercom[] = {"intercom_1"};
             };
@@ -48,7 +48,7 @@ class CfgVehicles {
 };
 ```
 
-Add `"trs_m3tr"` (the addon with the rack) to your `requiredAddons[]`. Use a compat addon if this mod is optional for yours.
+Add `"m3trs_m3tr"` (the addon with the rack) to your `requiredAddons[]`. Use a compat addon if this mod is optional for yours.
 
 ### In a mission
 
@@ -56,7 +56,7 @@ ACRE2's API adds racks at mission time. Run it on the server. The third argument
 
 ```sqf
 // A rack with an M3TR mounted, for driver and commander
-[_vehicle, ["ACRE_TRS_VEHICLE", "Radio", "Rad", false, ["driver", "commander"], [], "ACRE_TRS_M3TR", [], ["intercom_1"]], true] call acre_api_fnc_addRackToVehicle;
+[_vehicle, ["ACRE_M3TRS_VEHICLE", "Radio", "Rad", false, ["driver", "commander"], [], "ACRE_M3TRS_M3TR", [], ["intercom_1"]], true] call acre_api_fnc_addRackToVehicle;
 ```
 
 The initialisation isn't finished right away. To add more racks to the same vehicle, wait for it instead of forcing it again; a rack added before it is finished is refused:
@@ -66,7 +66,7 @@ The initialisation isn't finished right away. To add more racks to the same vehi
 [{
     [_this] call acre_api_fnc_areVehicleRacksInitialized
 }, {
-    [_this, ["ACRE_TRS_VEHICLE", "Dash", "Dash", true, ["driver", ["cargo", 0]], [], "", [], []], false] call acre_api_fnc_addRackToVehicle;
+    [_this, ["ACRE_M3TRS_VEHICLE", "Dash", "Dash", true, ["driver", ["cargo", 0]], [], "", [], []], false] call acre_api_fnc_addRackToVehicle;
 }, _vehicle] call CBA_fnc_waitUntilAndExecute;
 ```
 
@@ -74,10 +74,10 @@ The rack arguments are ACRE2's: rack class, name, short name, radio removable, a
 
 ## Radio station
 
-`trs_m3tr_station` ("M3TR Radio Station") is a placeable M3TR in its vehicle mount, for a command post, a base or a checkpoint. Find it in Eden and Zeus under *Things > Electronics*, or create it by script:
+`m3trs_m3tr_station` ("M3TR Radio Station") is a placeable M3TR in its vehicle mount, for a command post, a base or a checkpoint. Find it in Eden and Zeus under *Things > Electronics*, or create it by script:
 
 ```sqf
-private _station = createVehicle ["trs_m3tr_station", getPosATL player, [], 0, "CAN_COLLIDE"];
+private _station = createVehicle ["m3trs_m3tr_station", getPosATL player, [], 0, "CAN_COLLIDE"];
 ```
 
 - It has one vehicle rack with an M3TR mounted: 50 W and the vehicle antenna, like in a vehicle.

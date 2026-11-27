@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Lets the radio change incoming signal data. TRS radios keep it unchanged. ACRE2 radio interface.
+ * Lets the radio change incoming signal data. M3TRS radios keep it unchanged. ACRE2 radio interface.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -13,7 +13,7 @@
  * Signal data <ARRAY>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "handleSignalData", nil, _radioData] call trs_common_fnc_handleSignalData
+ * ["acre_m3trs_mr3000p_id_1", "handleSignalData", nil, _radioData] call m3trs_common_fnc_handleSignalData
  *
  * Public: No
  */

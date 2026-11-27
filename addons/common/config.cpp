@@ -4,9 +4,9 @@ class CfgPatches {
     class ADDON {
         name = COMPONENT_NAME;
         author = AUTHOR;
-        url = "https://github.com/Andx667/tactical-radio-suite";
+        url = "https://github.com/Andx667/m3tr-radio-suite";
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"trs_main", "acre_sys_antenna", "acre_sys_components", "acre_sys_data", "acre_sys_rack", "acre_sys_radio", "acre_sys_sounds"};
+        requiredAddons[] = {"m3trs_main", "acre_sys_antenna", "acre_sys_components", "acre_sys_data", "acre_sys_rack", "acre_sys_radio", "acre_sys_sounds"};
         units[] = {};
         weapons[] = {};
         VERSION_CONFIG;

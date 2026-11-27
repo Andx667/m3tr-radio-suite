@@ -11,7 +11,7 @@
  * Child actions <ARRAY>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1"] call trs_batteries_fnc_batteryActions
+ * ["acre_m3trs_mr3000p_id_1"] call m3trs_batteries_fnc_batteryActions
  *
  * Public: No
  */
@@ -19,7 +19,7 @@
 params ["_radioId"];
 
 private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent;
-private _battery = getText (([_radioId] call EFUNC(common,getRadioConfig)) >> "trs_battery");
+private _battery = getText (([_radioId] call EFUNC(common,getRadioConfig)) >> "m3trs_battery");
 private _picture = getText (configFile >> "CfgMagazines" >> _battery >> "picture");
 private _actions = [];
 

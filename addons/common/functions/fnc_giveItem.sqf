@@ -12,8 +12,8 @@
  * None
  *
  * Example:
- * [player, "trs_mr3000p_antenna"] call trs_common_fnc_giveItem
- * [player, "trs_mr3000p_battery", 74] call trs_common_fnc_giveItem
+ * [player, "m3trs_mr3000p_antenna"] call m3trs_common_fnc_giveItem
+ * [player, "m3trs_mr3000p_battery", 74] call m3trs_common_fnc_giveItem
  *
  * Public: No
  */

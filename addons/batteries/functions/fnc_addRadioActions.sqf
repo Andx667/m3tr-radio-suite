@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Adds the battery entry to ACRE2's radio menu for each TRS radio a unit carries and doesn't
+ * Adds the battery entry to ACRE2's radio menu for each M3TRS radio a unit carries and doesn't
  * have one yet. Entries are never removed (ACE has no public function for that); an entry only
  * shows while its radio is carried, so a radio that was dropped or mounted in a rack hides it.
  *
@@ -12,7 +12,7 @@
  * None
  *
  * Example:
- * [player] call trs_batteries_fnc_addRadioActions
+ * [player] call m3trs_batteries_fnc_addRadioActions
  *
  * Public: No
  */

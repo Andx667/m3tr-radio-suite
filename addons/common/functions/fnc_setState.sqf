@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "setState", nil, _radioData] call trs_common_fnc_setState
+ * ["acre_m3trs_mr3000p_id_1", "setState", nil, _radioData] call m3trs_common_fnc_setState
  *
  * Public: No
  */

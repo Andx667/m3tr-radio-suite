@@ -1,27 +1,27 @@
-# Tactical Radio Suite
+# M3TR Radio Suite
 
 <p align="center">
-    <img src="https://github.com/Andx667/tactical-radio-suite/blob/main/img/icon.png" alt="Tactical Radio Suite Logo">
+    <img src="./img/banner.jpg" alt="M3TR Radio Suite">
 </p>
 
 <p align="center">
-    <a href="https://github.com/Andx667/tactical-radio-suite/issues">
-        <img src="https://img.shields.io/github/issues-raw/Andx667/tactical-radio-suite.svg?style=flat-square&label=Issues" alt="Tactical Radio Suite Issues">
+    <a href="https://github.com/Andx667/m3tr-radio-suite/issues">
+        <img src="https://img.shields.io/github/issues-raw/Andx667/m3tr-radio-suite.svg?style=flat-square&label=Issues" alt="M3TR Radio Suite Issues">
     </a>
     <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=0">
-        <img src="https://img.shields.io/steam/downloads/0.svg?style=flat-square&label=Downloads" alt="Tactical Radio Suite Downloads">
+        <img src="https://img.shields.io/steam/downloads/0.svg?style=flat-square&label=Downloads" alt="M3TR Radio Suite Downloads">
     </a>
-    <a href="https://github.com/Andx667/tactical-radio-suite/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Tactical Radio Suite License">
+    <a href="https://github.com/Andx667/m3tr-radio-suite/blob/main/LICENSE">
+        <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="M3TR Radio Suite License">
     </a>
     <br>
-    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/tactical-radio-suite/check.yml?style=flat-square&label=Check" alt="Check">
-    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/tactical-radio-suite/validate.yml?style=flat-square&label=Validate" alt="Validate">
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/m3tr-radio-suite/check.yml?style=flat-square&label=Check" alt="Check">
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/m3tr-radio-suite/validate.yml?style=flat-square&label=Validate" alt="Validate">
 </p>
 
 __Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2).
 
-__Tactical Radio Suite__ (TRS) an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
+__M3TR Radio Suite__ (M3TRS) an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
 
 The project is entirely __open-source__ and any contributions are welcome.
 
@@ -45,4 +45,4 @@ Radio, antenna, battery and accessory models: [R&S Military radio](https://sketc
 
 ## License
 
-Tactical Radio Suite is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The models and textures are based on assets licensed CC BY 4.0, see [Credits](#credits).
+M3TR Radio Suite is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The models and textures are based on assets licensed CC BY 4.0, see [Credits](#credits).

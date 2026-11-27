@@ -15,7 +15,7 @@
  * Channel data <HASH>
  *
  * Example:
- * ["acre_trs_m3tr_id_1", _radioData, 0, _channel] call trs_common_fnc_applyTransmitPower
+ * ["acre_m3trs_m3tr_id_1", _radioData, 0, _channel] call m3trs_common_fnc_applyTransmitPower
  *
  * Public: No
  */

@@ -36,15 +36,15 @@ Missions use ACRE2's own functions, for example:
 
 ```sqf
 // Give the BLUFOR preset to every M3TR (run on all machines, before radios are handed out)
-["ACRE_TRS_M3TR", "default3"] call acre_api_fnc_setPreset;
+["ACRE_M3TRS_M3TR", "default3"] call acre_api_fnc_setPreset;
 
 // Select channel 5 on the player's M3TR
-private _radio = ["ACRE_TRS_M3TR"] call acre_api_fnc_getRadioByType;
+private _radio = ["ACRE_M3TRS_M3TR"] call acre_api_fnc_getRadioByType;
 [_radio, 5] call acre_api_fnc_setRadioChannel;
 
 // Channel 1 of the default preset on 45.125 MHz (before radios are handed out)
-["ACRE_TRS_M3TR", "default", 1, "frequencyTX", 45.125] call acre_api_fnc_setPresetChannelField;
-["ACRE_TRS_M3TR", "default", 1, "frequencyRX", 45.125] call acre_api_fnc_setPresetChannelField;
+["ACRE_M3TRS_M3TR", "default", 1, "frequencyTX", 45.125] call acre_api_fnc_setPresetChannelField;
+["ACRE_M3TRS_M3TR", "default", 1, "frequencyRX", 45.125] call acre_api_fnc_setPresetChannelField;
 ```
 
 Presets are per radio type: change the MR3000P's too if both should stay in the same net. Changing the channels of a radio that is already in play isn't supported yet.
@@ -53,18 +53,18 @@ Presets are per radio type: change the MR3000P's too if both should stay in the 
 
 | Classname | Name | Mass |
 |---|---|---|
-| `ACRE_TRS_M3TR` | M3TR | 120 |
-| `trs_m3tr_battery` | M3TR Battery | 40 |
-| `trs_m3tr_antenna` | M3TR Antenna | 5 |
+| `ACRE_M3TRS_M3TR` | M3TR | 120 |
+| `m3trs_m3tr_battery` | M3TR Battery | 40 |
+| `m3trs_m3tr_antenna` | M3TR Antenna | 5 |
 
 The radio's classname starts with `ACRE` because ACRE2 only recognises radios with that prefix.
 
 They are available in the Arsenal and can be added to units and containers by script:
 
 ```sqf
-player addItem "ACRE_TRS_M3TR";
-_crate addMagazineCargoGlobal ["trs_m3tr_battery", 4];
-player addMagazine ["trs_m3tr_battery", 50]; // a half-charged battery
+player addItem "ACRE_M3TRS_M3TR";
+_crate addMagazineCargoGlobal ["m3trs_m3tr_battery", 4];
+player addMagazine ["m3trs_m3tr_battery", 50]; // a half-charged battery
 ```
 
 The radio comes with its antenna fitted; spare antennas can be swapped in with ACE3, see [Antennas](antennas.md). It also comes with a full battery; batteries only drain when enabled in the settings, see [Batteries](batteries.md). A battery is a magazine whose round count is its charge in percent.
@@ -73,13 +73,13 @@ The radio comes with its antenna fitted; spare antennas can be swapped in with A
 
 | Classname | Where to find it |
 |---|---|
-| `trs_m3tr_prop` | Eden and Zeus: *Things > Electronics > M3TR* |
-| `trs_m3tr_station` | Eden and Zeus: *Things > Electronics > M3TR Radio Station*, a usable radio, see [Radio station](racks.md#radio-station) |
+| `m3trs_m3tr_prop` | Eden and Zeus: *Things > Electronics > M3TR* |
+| `m3trs_m3tr_station` | Eden and Zeus: *Things > Electronics > M3TR Radio Station*, a usable radio, see [Radio station](racks.md#radio-station) |
 
 It can also be created by script:
 
 ```sqf
-private _radio = createVehicle ["trs_m3tr_prop", getPosATL player, [], 0, "CAN_COLLIDE"];
+private _radio = createVehicle ["m3trs_m3tr_prop", getPosATL player, [], 0, "CAN_COLLIDE"];
 ```
 
 The object is a physics item. It falls and tumbles like other small vanilla items. It is a decoration only, not a working radio.

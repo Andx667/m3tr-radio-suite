@@ -23,7 +23,7 @@
             LLSTRING(BatteryLife_Description)
         ],
         [LSTRING(SettingsCategory), LSTRING(BatteriesCategory)],
-        [0.1, 48, getNumber (_x >> "trs_batteryLife"), 1],
+        [0.1, 48, getNumber (_x >> "m3trs_batteryLife"), 1],
         1
     ] call CBA_fnc_addSetting;
-} forEach (GVAR(radioClasses) select {getText (_x >> "trs_battery") != ""});
+} forEach (GVAR(radioClasses) select {getText (_x >> "m3trs_battery") != ""});

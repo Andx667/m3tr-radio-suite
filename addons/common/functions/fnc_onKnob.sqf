@@ -2,7 +2,7 @@
 /*
  * Author: Andx
  * Turns a knob on the radio dialog: left click turns it up, right click down. The power knob
- * switches on with left click and off with right click. On radios with trs_volumeIsPower,
+ * switches on with left click and off with right click. On radios with m3trs_volumeIsPower,
  * volume all the way down switches the radio off.
  *
  * Arguments:
@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["volume", 0] call trs_common_fnc_onKnob
+ * ["volume", 0] call m3trs_common_fnc_onKnob
  *
  * Public: No
  */
@@ -30,7 +30,7 @@ switch (_knob) do {
         private _new = (((round (_volume / VOLUME_STEP) + _step) * VOLUME_STEP) max 0) min 1;
         if (_new == _volume) exitWith {};
         ["setVolume", _new] call acre_sys_data_fnc_guiDataEvent;
-        if (getNumber (([_radioId] call FUNC(getRadioConfig)) >> "trs_volumeIsPower") == 1) then {
+        if (getNumber (([_radioId] call FUNC(getRadioConfig)) >> "m3trs_volumeIsPower") == 1) then {
             // Allow for float rounding: anything below half a step is the off position
             ["setOnOffState", parseNumber (_new > VOLUME_STEP / 2)] call acre_sys_data_fnc_guiDataEvent;
         };

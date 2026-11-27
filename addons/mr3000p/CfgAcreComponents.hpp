@@ -15,25 +15,25 @@ class CfgAcreComponents {
         connectors[] = {
             {"Antenna", CONNECTOR_TNC},
             {"Audio/Data", CONNECTOR_U_283},
-            // Connects to a TRS vehicle rack (RADIO_CONNECTOR_RACK)
-            {"Vehicle", CONNECTOR_TRS_RACK}
+            // Connects to a M3TRS vehicle rack (RADIO_CONNECTOR_RACK)
+            {"Vehicle", CONNECTOR_M3TRS_RACK}
         };
-        // Its own antenna, which can be swapped (trs_antenna)
+        // Its own antenna, which can be swapped (m3trs_antenna)
         defaultComponents[] = {
             {0, QGVAR(antenna)}
         };
 
-        trs_dialog = QGVAR(RadioDialog);
-        trs_antenna = QGVAR(antenna);
-        trs_battery = QGVAR(battery);
+        m3trs_dialog = QGVAR(RadioDialog);
+        m3trs_antenna = QGVAR(antenna);
+        m3trs_battery = QGVAR(battery);
         // Battery life in hours while switched on (about 10 h in real life); transmitting
         // drains this many times faster
-        trs_batteryLife = 10;
-        trs_batteryTransmitFactor = 5;
-        trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
-        trs_transmitPower = 5000;
+        m3trs_batteryLife = 10;
+        m3trs_batteryTransmitFactor = 5;
+        m3trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
+        m3trs_transmitPower = 5000;
         // The MR3000P has no separate power switch: volume all the way down is off
-        trs_volumeIsPower = 1;
+        m3trs_volumeIsPower = 1;
     };
 
     // Short flexible antenna (about 0.42 m). Gain: ACRE2's SEM-52 short antenna (0.4 m, 30-90 MHz).
@@ -44,7 +44,7 @@ class CfgAcreComponents {
         connector = CONNECTOR_TNC;
         height = 0.42;
         binaryGainFile = "\idi\acre\addons\sys_antenna\binary\sem52_short_gain.aba";
-        compatibleRadios[] = {"ACRE_TRS_MR3000P", "ACRE_TRS_M3TR"};
-        trs_isAntenna = 1;
+        compatibleRadios[] = {"ACRE_M3TRS_MR3000P", "ACRE_M3TRS_M3TR"};
+        m3trs_isAntenna = 1;
     };
 };

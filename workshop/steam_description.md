@@ -1,6 +1,6 @@
-# Tactical Radio Suite
+# M3TR Radio Suite
 
-**Tactical Radio Suite** (TRS) an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
+**M3TR Radio Suite** (M3TRS) an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
 
 # Requirements
 
@@ -24,11 +24,11 @@ Radio, antenna, battery and accessory models: [R&S Military radio](https://sketc
 
 Fully open-source. Bug reports, feature requests, and contributions are all welcome.
 
-[GitHub Repository](https://github.com/Andx667/tactical-radio-suite)
-[Report an Issue](https://github.com/Andx667/tactical-radio-suite/issues)
+[GitHub Repository](https://github.com/Andx667/m3tr-radio-suite)
+[Report an Issue](https://github.com/Andx667/m3tr-radio-suite/issues)
 [Discord](https://discord.gg/ag4v6kxYAa)
 
-Licensed under the [GNU General Public License v3.0](https://github.com/Andx667/tactical-radio-suite/blob/main/LICENSE).
+Licensed under the [GNU General Public License v3.0](https://github.com/Andx667/m3tr-radio-suite/blob/main/LICENSE).
 
 ---
 

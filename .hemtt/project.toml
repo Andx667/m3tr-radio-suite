@@ -1,6 +1,6 @@
-name = "Tactical Radio Suite"
+name = "M3TR Radio Suite"
 author = "Andx"
-prefix = "trs"
+prefix = "m3trs"
 mainprefix = "z"
 
 [version]

@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["ACRE_TRS_MR3000P", 5000] call trs_common_fnc_registerPresets
+ * ["ACRE_M3TRS_MR3000P", 5000] call m3trs_common_fnc_registerPresets
  *
  * Public: No
  */

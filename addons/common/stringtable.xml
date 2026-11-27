@@ -1,50 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project name="trs">
+<Project name="m3trs">
     <Package name="common">
-        <Key ID="STR_trs_common_Batteries">
+        <Key ID="STR_m3trs_common_Batteries">
             <English>Batteries</English>
         </Key>
-        <Key ID="STR_trs_common_BatteriesCategory">
+        <Key ID="STR_m3trs_common_BatteriesCategory">
             <English>Batteries</English>
         </Key>
-        <Key ID="STR_trs_common_Batteries_Description">
+        <Key ID="STR_m3trs_common_Batteries_Description">
             <English>Radios run on batteries that drain while switched on, faster while transmitting. An empty radio switches off until its battery is swapped (ACE3 self interaction &gt; Radios). Radios in a vehicle rack run on vehicle power.</English>
         </Key>
-        <Key ID="STR_trs_common_BatteryEmpty">
+        <Key ID="STR_m3trs_common_BatteryEmpty">
             <English>%1 battery empty</English>
         </Key>
-        <Key ID="STR_trs_common_BatteryLife">
+        <Key ID="STR_m3trs_common_BatteryLife">
             <English>%1 battery life (hours)</English>
         </Key>
-        <Key ID="STR_trs_common_BatteryLife_Description">
+        <Key ID="STR_m3trs_common_BatteryLife_Description">
             <English>How long a full battery lasts in a radio that is switched on and only receiving. The default is about the real radio's.</English>
         </Key>
-        <Key ID="STR_trs_common_ChangeChannel">
+        <Key ID="STR_m3trs_common_ChangeChannel">
             <English>Channel</English>
         </Key>
-        <Key ID="STR_trs_common_ChangeVolume">
+        <Key ID="STR_m3trs_common_ChangeVolume">
             <English>Volume</English>
         </Key>
-        <Key ID="STR_trs_common_ChannelDescription">
+        <Key ID="STR_m3trs_common_ChannelDescription">
             <English>Channel %1</English>
         </Key>
-        <Key ID="STR_trs_common_DisplayBatteryLow">
+        <Key ID="STR_m3trs_common_DisplayBatteryLow">
             <English>LOW</English>
         </Key>
-        <Key ID="STR_trs_common_DisplayChannel">
+        <Key ID="STR_m3trs_common_DisplayChannel">
             <English>CH %1</English>
         </Key>
-        <Key ID="STR_trs_common_Off">
+        <Key ID="STR_m3trs_common_Off">
             <English>Off</English>
         </Key>
-        <Key ID="STR_trs_common_On">
+        <Key ID="STR_m3trs_common_On">
             <English>On</English>
         </Key>
-        <Key ID="STR_trs_common_Power">
+        <Key ID="STR_m3trs_common_Power">
             <English>Power</English>
         </Key>
-        <Key ID="STR_trs_common_SettingsCategory">
-            <English>Tactical Radio Suite</English>
+        <Key ID="STR_m3trs_common_SettingsCategory">
+            <English>M3TR Radio Suite</English>
         </Key>
     </Package>
 </Project>

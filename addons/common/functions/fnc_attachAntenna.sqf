@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Fits an antenna from a unit's inventory to one of its TRS radios. An antenna already fitted goes back to the unit. Any TRS antenna fits any TRS radio. Run where the unit is local.
+ * Fits an antenna from a unit's inventory to one of its M3TRS radios. An antenna already fitted goes back to the unit. Any M3TRS antenna fits any M3TRS radio. Run where the unit is local.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -12,7 +12,7 @@
  * Fitted <BOOL>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", player, "trs_m3tr_antenna"] call trs_common_fnc_attachAntenna
+ * ["acre_m3trs_mr3000p_id_1", player, "m3trs_m3tr_antenna"] call m3trs_common_fnc_attachAntenna
  *
  * Public: No
  */

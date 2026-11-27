@@ -9,20 +9,20 @@ _prowler setDir 180;
 // The third argument forces the rack initialisation: ACRE2 otherwise initialises a vehicle's
 // racks only when someone gets in, and refuses to add racks before that. The initialisation
 // isn't finished right away, so further racks wait for it instead of forcing it again.
-[_prowler, ["ACRE_TRS_VEHICLE", "Rack 1", "R1", true, ["driver", ["cargo", 0]], [], "ACRE_TRS_M3TR", [], []], true] call acre_api_fnc_addRackToVehicle;
+[_prowler, ["ACRE_M3TRS_VEHICLE", "Rack 1", "R1", true, ["driver", ["cargo", 0]], [], "ACRE_M3TRS_M3TR", [], []], true] call acre_api_fnc_addRackToVehicle;
 [{
     [_this] call acre_api_fnc_areVehicleRacksInitialized
 }, {
-    [_this, ["ACRE_TRS_VEHICLE", "Rack 2", "R2", true, ["driver", ["cargo", 0]], [], "", [], []], false] call acre_api_fnc_addRackToVehicle;
+    [_this, ["ACRE_M3TRS_VEHICLE", "Rack 2", "R2", true, ["driver", ["cargo", 0]], [], "", [], []], false] call acre_api_fnc_addRackToVehicle;
 }, _prowler] call CBA_fnc_waitUntilAndExecute;
 
 // Hunter: has ACRE2's default racks (AN/VRC-110 and AN/VRC-103). An empty vehicle rack is added
 // next to them, to check ACRE2's racks refuse our radios and ours refuses ACRE2's.
 private _hunter = createVehicle ["B_MRAP_01_F", [4010, 4020, 0], [], 0, "NONE"];
 _hunter setDir 180;
-[_hunter, ["ACRE_TRS_VEHICLE", "TRS", "TRS", true, ["driver", ["cargo", 0]], [], "", [], []], true] call acre_api_fnc_addRackToVehicle;
+[_hunter, ["ACRE_M3TRS_VEHICLE", "M3TRS", "M3TRS", true, ["driver", ["cargo", 0]], [], "", [], []], true] call acre_api_fnc_addRackToVehicle;
 
-// Radio station between the two vehicles: its rack sets itself up (trs_common_fnc_initStation),
+// Radio station between the two vehicles: its rack sets itself up (m3trs_common_fnc_initStation),
 // usable on foot with ACE3 interaction on the station > Racks
-private _station = createVehicle ["trs_m3tr_station", [4000, 4012, 0], [], 0, "CAN_COLLIDE"];
+private _station = createVehicle ["m3trs_m3tr_station", [4000, 4012, 0], [], 0, "CAN_COLLIDE"];
 _station setDir 180;

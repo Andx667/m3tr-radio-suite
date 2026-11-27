@@ -26,7 +26,7 @@ import xml.etree.ElementTree as ET
 
 
 ######## GLOBALS #########
-PROJECT_NAME = "trs"
+PROJECT_NAME = "m3trs"
 ##########################
 
 

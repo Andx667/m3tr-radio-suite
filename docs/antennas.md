@@ -7,8 +7,8 @@ Each radio comes with its own antenna fitted. Antennas can be taken off and swap
 
 | Antenna | Classname | Length | Fitted to |
 |---|---|---|---|
-| MR3000P Antenna | `trs_mr3000p_antenna` | about 0.4 m | MR3000P |
-| M3TR Antenna | `trs_m3tr_antenna` | about 0.75 m | M3TR |
+| MR3000P Antenna | `m3trs_mr3000p_antenna` | about 0.4 m | MR3000P |
+| M3TR Antenna | `m3trs_m3tr_antenna` | about 0.75 m | M3TR |
 
 Both antennas fit both radios. The longer M3TR antenna gives an MR3000P more range; the short antenna gives an M3TR less.
 

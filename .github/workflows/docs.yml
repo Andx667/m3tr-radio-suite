@@ -23,7 +23,7 @@ jobs:
   build:
     # TEMPLATE: skipped on the template itself and on forks. Needs GitHub Pages enabled
     # with "GitHub Actions" as source, see SETUP.md.
-    if: github.repository == 'Andx667/tactical-radio-suite'
+    if: github.repository == 'Andx667/m3tr-radio-suite'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout the source code

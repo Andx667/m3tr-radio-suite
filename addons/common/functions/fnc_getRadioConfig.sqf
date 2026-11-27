@@ -12,7 +12,7 @@
  * Radio or rack component config <CONFIG>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1"] call trs_common_fnc_getRadioConfig
+ * ["acre_m3trs_mr3000p_id_1"] call m3trs_common_fnc_getRadioConfig
  *
  * Public: No
  */

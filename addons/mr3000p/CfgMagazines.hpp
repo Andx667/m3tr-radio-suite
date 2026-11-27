@@ -9,8 +9,8 @@ class CfgMagazines {
         scopeCurator = 2;
         displayName = CSTRING(Battery_DisplayName);
         descriptionShort = CSTRING(Battery_DescriptionShort);
-        model = QPATHTOF(data\trs_mr3000p_battery.p3d);
-        picture = QPATHTOF(data\ui\trs_mr3000p_battery_ca.paa);
+        model = QPATHTOF(data\m3trs_mr3000p_battery.p3d);
+        picture = QPATHTOF(data\ui\m3trs_mr3000p_battery_ca.paa);
         count = 100;
         mass = 2;
         // ACE3: listed with the misc items in its Arsenal, never repacked like ammunition

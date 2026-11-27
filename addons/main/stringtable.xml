@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project name="trs">
+<Project name="m3trs">
     <Package name="main">
-        <Key ID="STR_trs_main_displayName">
-            <English>Tactical Radio Suite</English>
+        <Key ID="STR_m3trs_main_displayName">
+            <English>M3TR Radio Suite</English>
         </Key>
     </Package>
 </Project>

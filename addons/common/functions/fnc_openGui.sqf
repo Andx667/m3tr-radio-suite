@@ -13,7 +13,7 @@
  * Whether the dialog opened <BOOL>
  *
  * Example:
- * ["acre_trs_mr3000p_id_1", "openGui", nil, _radioData] call trs_common_fnc_openGui
+ * ["acre_m3trs_mr3000p_id_1", "openGui", nil, _radioData] call m3trs_common_fnc_openGui
  *
  * Public: No
  */
@@ -27,13 +27,13 @@ if !([_radioId] call acre_sys_radio_fnc_canOpenRadio) exitWith {false};
 private _guiConfig = [_radioId] call FUNC(getRadioConfig);
 private _rackId = [_radioId] call acre_sys_rack_fnc_getRackFromRadio;
 if (_rackId != "") then {
-    private _entry = ([_rackId] call FUNC(getRadioConfig)) >> "trs_radios" >> configName _guiConfig;
-    if (getText (_entry >> "trs_dialog") != "") then {_guiConfig = _entry};
+    private _entry = ([_rackId] call FUNC(getRadioConfig)) >> "m3trs_radios" >> configName _guiConfig;
+    if (getText (_entry >> "m3trs_dialog") != "") then {_guiConfig = _entry};
 };
 
 GVAR(currentRadioId) = _radioId;
 GVAR(currentGuiConfig) = _guiConfig;
-createDialog getText (_guiConfig >> "trs_dialog");
+createDialog getText (_guiConfig >> "m3trs_dialog");
 // Keep CBA keybinds (e.g. PTT) working while the dialog is open
 (findDisplay IDD_RADIO) call (uiNamespace getVariable "CBA_events_fnc_initDisplayCurator");
 [_radioId, true] call acre_sys_radio_fnc_setRadioOpenState;

@@ -7,9 +7,9 @@ Run from the repository root:
 For each model it writes into addons/<component>/data/:
 - <set>_co/_nohq/_smdi/_as.paa and <set>.rvmat for each texture set the component owns,
   from the PBR textures in assets/textures ("textures")
-- trs_<model>.p3d (MLOD, built by tools/build_models_blender.py inside Blender) ("model")
-- ui/trs_<model>_ca.paa, the inventory picture rendered in Blender ("icon")
-- ui/trs_<model>_gui_ca.paa and ../gui_layout.hpp, the radio GUI background and its click
+- m3trs_<model>.p3d (MLOD, built by tools/build_models_blender.py inside Blender) ("model")
+- ui/m3trs_<model>_ca.paa, the inventory picture rendered in Blender ("icon")
+- ui/m3trs_<model>_gui_ca.paa and ../gui_layout.hpp, the radio GUI background and its click
   regions, for models with a "gui" entry ("gui")
 
 Needs Pillow and numpy, Arma 3 Tools (ImageToPAA) and Blender with the
@@ -37,11 +37,11 @@ BLENDER = os.environ.get("BLENDER", r"C:\Program Files\Blender Foundation\Blende
 # Texture set name -> (owning component, source texture prefix in assets/textures).
 # A set is built with its owning component; other models can still use it.
 TEXTURE_SETS = {
-    "trs_mr3000p": ("mr3000p", "HandheltRadio"),
-    "trs_m3tr_body": ("m3tr", "Corpus_high"),
-    "trs_m3tr_panel": ("m3tr", "Radio_2"),
-    "trs_m3tr_ampfilter1": ("m3tr", "Ampfilter_First"),
-    "trs_m3tr_ampfilter2": ("m3tr", "Ampfilter_Second"),
+    "m3trs_mr3000p": ("mr3000p", "HandheltRadio"),
+    "m3trs_m3tr_body": ("m3tr", "Corpus_high"),
+    "m3trs_m3tr_panel": ("m3tr", "Radio_2"),
+    "m3trs_m3tr_ampfilter1": ("m3tr", "Ampfilter_First"),
+    "m3trs_m3tr_ampfilter2": ("m3tr", "Ampfilter_Second"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -80,7 +80,7 @@ VOLUME_ANGLES = [(4 - i) * 30 for i in range(6)]
 MODELS = {
     "mr3000p": {
         "component": "mr3000p",
-        "materials": {"HandheltRadio": "trs_mr3000p"},
+        "materials": {"HandheltRadio": "m3trs_mr3000p"},
         "mass": 1.0,
         # The battery slides into the body shell, the antenna sits on the TNC connector at
         # the top left (seen from the front).
@@ -112,10 +112,10 @@ MODELS = {
     "m3tr": {
         "component": "m3tr",
         "materials": {
-            "Corpus_high": "trs_m3tr_body",
-            "Radio_2": "trs_m3tr_panel",
-            "Radio_2_ON": "trs_m3tr_panel",
-            "HandheltRadio": "trs_mr3000p",
+            "Corpus_high": "m3trs_m3tr_body",
+            "Radio_2": "m3trs_m3tr_panel",
+            "Radio_2_ON": "m3trs_m3tr_panel",
+            "HandheltRadio": "m3trs_mr3000p",
         },
         "mass": 6.0,
         # The radio stands on the battery. The antenna file holds the whip and a capped
@@ -178,14 +178,14 @@ MODELS = {
     },
     "mr3000p_battery": {
         "component": "mr3000p",
-        "materials": {"HandheltRadio": "trs_mr3000p"},
+        "materials": {"HandheltRadio": "m3trs_mr3000p"},
         "mass": 0.3,
         "parts": [["mr3000p_battery", [0, 0, 0]]],
         "recenter": True,
     },
     "mr3000p_antenna": {
         "component": "mr3000p",
-        "materials": {"HandheltRadio": "trs_mr3000p"},
+        "materials": {"HandheltRadio": "m3trs_mr3000p"},
         "mass": 0.05,
         # Lying on its side
         "parts": [["mr3000p_antenna_short", [0, 0, 0], [0, 90, 0]]],
@@ -195,14 +195,14 @@ MODELS = {
     },
     "m3tr_battery": {
         "component": "m3tr",
-        "materials": {"Radio_2": "trs_m3tr_panel"},
+        "materials": {"Radio_2": "m3trs_m3tr_panel"},
         "mass": 1.5,
         "parts": [["m3tr_battery", [0, 0, 0]]],
         "recenter": True,
     },
     "m3tr_antenna": {
         "component": "m3tr",
-        "materials": {"HandheltRadio": "trs_mr3000p"},
+        "materials": {"HandheltRadio": "m3trs_mr3000p"},
         "mass": 0.3,
         # Only the whip, lying on its side. The capped connector in the same entity belongs on
         # the radio.
@@ -214,12 +214,12 @@ MODELS = {
     "m3tr_station": {
         "component": "m3tr",
         "materials": {
-            "Ampfilter_First": "trs_m3tr_ampfilter1",
-            "Ampfilter_Second": "trs_m3tr_ampfilter2",
-            "Corpus_high": "trs_m3tr_body",
-            "Radio_2": "trs_m3tr_panel",
-            "Radio_2_ON": "trs_m3tr_panel",
-            "HandheltRadio": "trs_mr3000p",
+            "Ampfilter_First": "m3trs_m3tr_ampfilter1",
+            "Ampfilter_Second": "m3trs_m3tr_ampfilter2",
+            "Corpus_high": "m3trs_m3tr_body",
+            "Radio_2": "m3trs_m3tr_panel",
+            "Radio_2_ON": "m3trs_m3tr_panel",
+            "HandheltRadio": "m3trs_mr3000p",
         },
         "mass": 15.0,
         # The M3TR in the vehicle mount, as in the vehicle mount window (m3tr_vehicle): on the
@@ -251,7 +251,7 @@ STAGE = """class Stage{n} {{
 
 
 def pbo_path(component, *parts):
-    return "\\".join(["z", "trs", "addons", component, *parts])
+    return "\\".join(["z", "m3trs", "addons", component, *parts])
 
 
 def to_paa(src, dst):
@@ -324,7 +324,7 @@ def run_blender(name, spec, data, steps, tmp):
         [BLENDER, "--background", "--python-exit-code", "1", "--python", script, "--", json.dumps(job)],
         capture_output=True, text=True, timeout=600,
     )
-    log = [line for line in result.stdout.splitlines() if line.startswith("TRS ")]
+    log = [line for line in result.stdout.splitlines() if line.startswith("M3TRS ")]
     print("\n".join(log))
     expected = [path for path in (job["output"], job["icon"]) if path]
     if result.returncode != 0 or not all(os.path.isfile(path) for path in expected):
@@ -448,7 +448,7 @@ def main(names, steps):
         if spec.get("gui_only"):
             if "gui" in steps:
                 with tempfile.TemporaryDirectory() as tmp:
-                    run_gui(f"trs_{name}", spec, data, tmp)
+                    run_gui(f"m3trs_{name}", spec, data, tmp)
             continue
         owned = sorted({s for s in spec["materials"].values() if TEXTURE_SETS[s][0] == component})
         with tempfile.TemporaryDirectory() as tmp:
@@ -457,9 +457,9 @@ def main(names, steps):
                     build_textures(texture_set, TEXTURE_SETS[texture_set][1], data, tmp)
                     build_rvmat(texture_set, component, data)
             if "model" in steps or "icon" in steps:
-                run_blender(f"trs_{name}", spec, data, steps, tmp)
+                run_blender(f"m3trs_{name}", spec, data, steps, tmp)
             if "gui" in steps and "gui" in spec:
-                run_gui(f"trs_{name}", spec, data, tmp)
+                run_gui(f"m3trs_{name}", spec, data, tmp)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 #define MAINPREFIX z
-#define PREFIX trs
-#define MOD_NAME Tactical Radio Suite
+#define PREFIX m3trs
+#define MOD_NAME M3TR Radio Suite
 #define AUTHOR "Andx"
 
 #define REQUIRED_VERSION 2.18

@@ -12,7 +12,7 @@
  * None
  *
  * Example:
- * [_station] call trs_common_fnc_initStation
+ * [_station] call m3trs_common_fnc_initStation
  *
  * Public: No
  */

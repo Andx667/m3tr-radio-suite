@@ -10,7 +10,7 @@
  * None
  *
  * Example:
- * [findDisplay 17300] call trs_common_fnc_renderGui
+ * [findDisplay 17300] call m3trs_common_fnc_renderGui
  *
  * Public: No
  */
@@ -35,7 +35,7 @@ if (GVAR(batteries)) then {
 (_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", LLSTRING(ChangeVolume), round (_volume * 100), "%"];
 // Knob pictures, one per position (tools/build_models.py gui step). Only radios with a
 // separate power switch have the power controls; displayCtrl returns null otherwise.
-private _knobImages = getText (GVAR(currentGuiConfig) >> "trs_knobImages");
+private _knobImages = getText (GVAR(currentGuiConfig) >> "m3trs_knobImages");
 if (_knobImages != "") then {
     {
         _x params ["_idc", "_knob", "_position"];

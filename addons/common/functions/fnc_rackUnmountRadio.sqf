@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Unmounts a radio from a TRS rack: the radio goes back to its own transmit power. ACRE2 rack interface.
+ * Unmounts a radio from a M3TRS rack: the radio goes back to its own transmit power. ACRE2 rack interface.
  *
  * Arguments:
  * 0: Rack ID <STRING>
@@ -12,7 +12,7 @@
  * None
  *
  * Example:
- * ["acre_trs_m3tr_vehicle_id_1", "unmountRadio", "acre_trs_m3tr_id_1"] call trs_common_fnc_rackUnmountRadio
+ * ["acre_m3trs_m3tr_vehicle_id_1", "unmountRadio", "acre_m3trs_m3tr_id_1"] call m3trs_common_fnc_rackUnmountRadio
  *
  * Public: No
  */
