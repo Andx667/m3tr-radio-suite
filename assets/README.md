@@ -84,8 +84,10 @@ Requirements:
 
 What it does for each model in `MODELS`:
 
-1. Textures: `baseColor` becomes `_co`, `normal` becomes `_nohq` unchanged, and `metallicRoughness` (AO, roughness, metalness) becomes a 1024² `_smdi` and `_as`.
-2. Writes a Super shader rvmat.
-3. Runs `tools/build_models_blender.py` in background Blender. It appends the parts at their offsets, joins them into one mesh, adds decimated visual LODs and box shadow/geometry/PhysX/fire LODs, and exports an MLOD P3D.
+1. Textures, for each texture set in `TEXTURE_SETS` that the model's component owns: `baseColor` becomes `_co`, `normal` becomes `_nohq` unchanged, and `metallicRoughness` (AO, roughness, metalness) becomes a 1024² `_smdi` and `_as`. A model can also use a set owned by another component; the M3TR whip uses `trs_mr3000p`.
+2. Writes a Super shader rvmat per texture set.
+3. Runs `tools/build_models_blender.py` in background Blender. It appends the parts at their offsets (and optional rotation about Z), joins them into one mesh, maps each source material to its texture set, adds decimated visual LODs and box shadow/geometry/PhysX/fire LODs, and exports an MLOD P3D.
 
 Part offsets are relative to the first part's origin, in Blender axes. HEMTT binarizes the P3D at build time, using `model.cfg` from the addon.
+
+Rebuilding a model always changes its P3D slightly, even when nothing else changed: the exporter writes the box LODs' sharp edges in a different order each run. The geometry is the same, so only rebuild and commit the models you actually changed.

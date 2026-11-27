@@ -79,3 +79,4 @@ markdown_extensions:
 nav:
   - Home: index.md
   - MR3000P: mr3000p.md
+  - M3TR: m3tr.md
