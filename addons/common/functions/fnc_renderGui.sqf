@@ -23,7 +23,13 @@ private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEv
 private _volume = [_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent;
 private _frequency = ([_radioId, "getCurrentChannelData"] call acre_sys_data_fnc_dataEvent) getVariable ["frequencyRX", 0];
 
-(_display displayCtrl IDC_DISPLAY_CHANNEL) ctrlSetText (["", format [LLSTRING(DisplayChannel), _channel + 1]] select _on);
+private _reading = format [LLSTRING(DisplayChannel), _channel + 1];
+if (GVAR(batteries)) then {
+    // Battery level next to the channel: "CH 3 74%", "CH 3 LOW" below 10 %
+    private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent;
+    _reading = format ["%1 %2", _reading, [format ["%1%2", round (_charge * 100), "%"], LLSTRING(DisplayBatteryLow)] select (_charge < BATTERY_LOW)];
+};
+(_display displayCtrl IDC_DISPLAY_CHANNEL) ctrlSetText (["", _reading] select _on);
 (_display displayCtrl IDC_DISPLAY_FREQUENCY) ctrlSetText (["", format ["%1 MHz", _frequency toFixed 3]] select _on);
 (_display displayCtrl IDC_CHANNEL) ctrlSetTooltip format ["%1: %2", LLSTRING(ChangeChannel), _channel + 1];
 (_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", LLSTRING(ChangeVolume), round (_volume * 100), "%"];

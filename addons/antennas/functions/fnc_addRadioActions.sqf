@@ -28,7 +28,7 @@ private _added = _unit getVariable [QGVAR(radios), []];
         LLSTRING(Antenna),
         "",
         {},
-        {(_this select 2) in ([_this select 1] call FUNC(getCarriedRadios))},
+        {(_this select 2) in ([_this select 1] call EFUNC(common,getCarriedRadios))},
         {[_this select 2] call FUNC(antennaActions)},
         _x,
         {[0, 0, 0]},
@@ -44,5 +44,5 @@ private _added = _unit getVariable [QGVAR(radios), []];
     ] call ace_interact_menu_fnc_createAction;
     [_unit, 1, ["ACE_SelfActions", "ACRE_Interact", _x], _action] call ace_interact_menu_fnc_addActionToObject;
     _added pushBack _x;
-} forEach (([_unit] call FUNC(getCarriedRadios)) - _added);
+} forEach (([_unit] call EFUNC(common,getCarriedRadios)) - _added);
 _unit setVariable [QGVAR(radios), _added];
