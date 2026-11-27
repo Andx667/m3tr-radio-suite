@@ -72,6 +72,19 @@ The initialisation isn't finished right away. To add more racks to the same vehi
 
 The rack arguments are ACRE2's: rack class, name, short name, radio removable, allowed positions, disabled positions, mounted radio, components, intercoms.
 
+## Radio station
+
+`trs_m3tr_station` ("M3TR Radio Station") is a placeable M3TR in its vehicle mount, for a command post, a base or a checkpoint. Find it in Eden and Zeus under *Things > Electronics*, or create it by script:
+
+```sqf
+private _station = createVehicle ["trs_m3tr_station", getPosATL player, [], 0, "CAN_COLLIDE"];
+```
+
+- It has one vehicle rack with an M3TR mounted: 50 W and the vehicle antenna, like in a vehicle.
+- Anyone on foot within 10 m can use it: ACE3 interaction on the station > *Racks*, then use the radio like a vehicle's.
+- The radio can't be taken out.
+- Its rack sets itself up once the first player is in the mission. Its channels come from that player's preset, like a vehicle's racks.
+
 ## Using a rack
 
 - Mount and unmount radios through ACE3's interaction menu, as with ACRE2's racks.

@@ -39,6 +39,7 @@ PREP(closeGui);
 PREP(applyTransmitPower);
 PREP(attachAntenna);
 PREP(giveItem);
+PREP(initStation);
 PREP(removeAntenna);
 PREP(getRadioConfig);
 PREP(registerPresets);
