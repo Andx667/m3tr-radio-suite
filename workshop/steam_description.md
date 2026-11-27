@@ -22,7 +22,7 @@ Fully open-source. Bug reports, feature requests, and contributions are all welc
 [Report an Issue](https://github.com/Andx667/tactical-radio-suite/issues)
 [Discord](https://discord.gg/ag4v6kxYAa)
 
-Licensed under [MIT](https://github.com/Andx667/tactical-radio-suite/blob/main/LICENSE).
+Licensed under the [GNU General Public License v3.0](https://github.com/Andx667/tactical-radio-suite/blob/main/LICENSE).
 
 ---
 
