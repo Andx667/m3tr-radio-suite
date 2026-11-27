@@ -28,8 +28,18 @@ knob_objects = {}
 A3OB = "bl_ext.user_default.Arma3ObjectBuilder"
 
 # Visual LOD resolution -> decimate ratio. Decimated LODs below MIN_LOD_FACES are left out.
-VISUAL_LODS = ((1, 1.0), (2, 0.4), (4, 0.12))
+# Arma casts shadows from the lowest visual LOD and refuses one with too many faces ("Too
+# detailed shadow lod ... shadows disabled": refused at 2018 faces, fine at 1014); resolution 8
+# keeps the lowest LOD of the larger models well below that.
+VISUAL_LODS = ((1, 1.0), (2, 0.4), (4, 0.12), (8, 0.04))
 MIN_LOD_FACES = 300
+# Decimated parts keep at least this many faces (small parts like a battery fall apart below it)
+PART_MIN_FACES = 100
+# From this ratio down, the job's "cylinders" objects become simple cylinders with this many sides
+CYLINDER_RATIO = 0.12
+CYLINDER_SIDES = 8
+# Face attribute with the index of the source part (job "parts") each face came from
+PART_ATTRIBUTE = "trs_part"
 LOD_VISUAL, LOD_SHADOW, LOD_GEOMETRY, LOD_PHYSX, LOD_FIRE = "0", "4", "6", "8", "15"
 
 
@@ -81,7 +91,7 @@ def placement(offset, rotation):
 
 def assemble():
     parts = []
-    for entity, offset, *extra in job["parts"]:
+    for part_index, (entity, offset, *extra) in enumerate(job["parts"]):
         matrix_part = placement(offset, extra[0] if extra else 0)
         keep = extra[1] if len(extra) > 1 else None
         path = os.path.join(job["entities"], f"{entity}.blend")
@@ -109,6 +119,12 @@ def assemble():
                 knob_objects.setdefault(knob, []).append(obj)
             else:
                 used.append(obj)
+                # Tag the faces with the part's index, so lower LODs can be decimated per part
+                tag = obj.data.attributes.new(PART_ATTRIBUTE, "INT", "FACE")
+                cylinder = obj.name.startswith(tuple(job.get("cylinders", [])))
+                # Cylinder objects get their own negative tag; everything else its part's index
+                value = -1 - len(parts) - len(used) if cylinder else part_index
+                tag.data.foreach_set("value", [value] * len(obj.data.polygons))
         kept = [o for objects in knob_objects.values() for o in objects]
         for obj in loaded:
             if obj not in used and obj not in kept:
@@ -130,13 +146,86 @@ def assemble():
     return obj
 
 
+def make_cylinder(bm):
+    # Replaces a thin part with a simple closed cylinder along its longest side, the same length,
+    # material and colour (all corners take the UV of one of its corners). Centre and radius are
+    # medians, so a wider base or foot doesn't make the whole rod thicker.
+    points = [v.co.copy() for v in bm.verts]
+    lo = Vector([min(p[i] for p in points) for i in range(3)])
+    hi = Vector([max(p[i] for p in points) for i in range(3)])
+    size = hi - lo
+    axis = max(range(3), key=lambda i: size[i])
+    across = [i for i in range(3) if i != axis]
+    centre = (lo + hi) / 2
+    for i in across:
+        centre[i] = sorted(p[i] for p in points)[len(points) // 2]
+    radius = sorted(math.hypot(p[across[0]] - centre[across[0]], p[across[1]] - centre[across[1]]) for p in points)[len(points) // 2]
+    first = next(iter(bm.faces))
+    material = first.material_index
+    uv_layer = bm.loops.layers.uv.active
+    uv = first.loops[0][uv_layer].uv.copy() if uv_layer else None
+    bmesh.ops.delete(bm, geom=list(bm.verts), context="VERTS")
+    rings = []
+    for end in (lo[axis], hi[axis]):
+        ring = []
+        for k in range(CYLINDER_SIDES):
+            angle = 2 * math.pi * k / CYLINDER_SIDES
+            co = Vector(centre)
+            co[axis] = end
+            co[across[0]] += radius * math.cos(angle)
+            co[across[1]] += radius * math.sin(angle)
+            ring.append(bm.verts.new(co))
+        rings.append(ring)
+    for k in range(CYLINDER_SIDES):
+        n = (k + 1) % CYLINDER_SIDES
+        bm.faces.new((rings[0][k], rings[0][n], rings[1][n], rings[1][k]))
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    for face in bm.faces:
+        face.material_index = material
+        face.smooth = True
+        if uv is not None:
+            for loop in face.loops:
+                loop[uv_layer].uv = uv
+
+
 def decimate(obj, ratio):
-    # Decimate here instead of leaving it to the exporter, so the result can be checked: collapsing
-    # can leave corners with a zero custom normal, which Arma reports when loading the model
-    # ("very small normal -0,-0,-0"). Those corners get their face's normal.
-    obj.modifiers.new("decimate", "DECIMATE").ratio = ratio
-    with bpy.context.temp_override(object=obj, active_object=obj, selected_objects=[obj]):
-        bpy.ops.object.modifier_apply(modifier="decimate")
+    # Decimate each source part (e.g. radio, battery, antenna) on its own: on the joined mesh,
+    # slender parts like the antenna collapse first and vanish from the low LODs. Done here
+    # instead of by the exporter so the result can be checked: collapsing can leave corners with
+    # a zero custom normal, which Arma reports when loading the model ("very small normal
+    # -0,-0,-0"); those corners get their face's normal.
+    mesh = obj.data
+    tags = [0] * len(mesh.polygons)
+    mesh.attributes[PART_ATTRIBUTE].data.foreach_get("value", tags)
+    pieces = []
+    for part in sorted(set(tags)):
+        piece = link(f"{obj.name}_part{part}", mesh.copy())
+        bm = bmesh.new()
+        bm.from_mesh(piece.data)
+        layer = bm.faces.layers.int[PART_ATTRIBUTE]
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f[layer] != part], context="FACES")
+        if part < 0 and ratio <= CYLINDER_RATIO:
+            make_cylinder(bm)
+            bm.to_mesh(piece.data)
+            bm.free()
+        else:
+            faces = len(bm.faces)
+            bm.to_mesh(piece.data)
+            bm.free()
+            piece.modifiers.new("decimate", "DECIMATE").ratio = min(1, max(ratio, PART_MIN_FACES / max(faces, 1)))
+            with bpy.context.temp_override(object=piece, active_object=piece, selected_objects=[piece]):
+                bpy.ops.object.modifier_apply(modifier="decimate")
+        pieces.append(piece)
+    with bpy.context.temp_override(active_object=pieces[0], selected_editable_objects=pieces):
+        bpy.ops.object.join()
+    old = obj.data
+    obj.data = pieces[0].data
+    bpy.data.objects.remove(pieces[0])
+    bpy.data.meshes.remove(old)
+
     mesh = obj.data
     normals = [corner.vector.copy() for corner in mesh.corner_normals]
     fixed = 0
@@ -147,7 +236,7 @@ def decimate(obj, ratio):
                 fixed += 1
     if fixed:
         mesh.normals_split_custom_set(normals)
-    log(obj.name, "zero normals fixed", fixed)
+    log(obj.name, "faces", len(mesh.polygons), "zero normals fixed", fixed)
 
 
 def bounds(obj):
@@ -321,16 +410,13 @@ def main():
 
     hull = job.get("hull") or [bounds(visual)]
     make_lod(boxes("shadow", hull + ([job["antenna"]] if job.get("antenna") else [])), LOD_SHADOW, 0)
-    # sbsource: cast the (shadow buffer) shadow from the Shadow Volume LOD, not from the visual
-    # LODs, which Arma refuses when they have too many faces ("Too detailed shadow lod"). As in
-    # BI's sample models (e.g. the body bag in ACE3's apl).
-    make_lod(boxes("geometry", hull, job["mass"]), LOD_GEOMETRY, props=(
-        ("autocenter", "0"),
-        ("sbsource", "shadowvolume"),
-        ("prefershadowvolume", "0"),
-    ))
+    make_lod(boxes("geometry", hull, job["mass"]), LOD_GEOMETRY, props=(("autocenter", "0"),))
     make_lod(boxes("physx", hull), LOD_PHYSX)
     make_lod(boxes("fire", hull), LOD_FIRE)
+
+    for obj in bpy.context.scene.objects:
+        if obj.type == "MESH" and PART_ATTRIBUTE in obj.data.attributes:
+            obj.data.attributes.remove(obj.data.attributes[PART_ATTRIBUTE])
 
     for obj in bpy.context.scene.objects:
         log(obj.name, "lod", obj.a3ob_properties_object.lod, "res", obj.a3ob_properties_object.resolution,
