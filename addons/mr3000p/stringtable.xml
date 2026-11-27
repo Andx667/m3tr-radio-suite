@@ -19,5 +19,8 @@
         <Key ID="STR_trs_mr3000p_DisplayName">
             <English>MR3000P</English>
         </Key>
+        <Key ID="STR_trs_mr3000p_Vehicle_DisplayName">
+            <English>MR3000P Vehicle Adapter</English>
+        </Key>
     </Package>
 </Project>

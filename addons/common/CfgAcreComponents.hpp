@@ -1,5 +1,6 @@
 class CfgAcreComponents {
     class ACRE_BaseRadio;
+    class ACRE_BaseRack;
 
     // Intermediate class so Interfaces below can inherit ACRE_BaseRadio's fallback entries
     class GVAR(radioBase0): ACRE_BaseRadio {
@@ -72,6 +73,48 @@ class CfgAcreComponents {
             class CfgAcreInteractInterface {
                 openGui = QFUNC(openGui);
                 closeGui = QFUNC(closeGui);
+            };
+        };
+    };
+
+    // Base of every TRS vehicle rack. State, initialisation and antenna handling are ACRE2's own
+    // rack functions (as its VRC racks use them); mounting is ours. A rack inherits this and sets
+    // its name, connectors[] ({"Antenna", ...}, {"Radio", CONNECTOR_TRS_RACK}), default antenna and:
+    //   trs_mountableRadios[] - radio classes it takes
+    //   trs_transmitPower     - transmit power in mW of a radio mounted in it
+    //   trs_dialog            - optional window for the mounted radio (default: the radio's own)
+    //   trs_knobImages        - knob pictures of that window, like the radios'
+    class GVAR(rackBase0): ACRE_BaseRack {
+        class Interfaces;
+    };
+
+    class GVAR(rackBase): GVAR(rackBase0) {
+        trs_isRack = 1;
+        trs_mountableRadios[] = {};
+        trs_transmitPower = 0;
+        trs_dialog = "";
+        trs_knobImages = "";
+
+        class InterfaceClasses {
+            CfgAcreDataInterface = "DefaultRackInterface";
+            CfgAcreInteractInterface = "DefaultRadioInterface";
+            CfgAcreTransmissionInterface = "DefaultRadioInterface";
+            CfgAcrePhysicalInterface = "DefaultRadioInterface";
+        };
+
+        class Interfaces: Interfaces {
+            class CfgAcreDataInterface {
+                getState = "acre_sys_rack_fnc_getState";
+                setState = "acre_sys_rack_fnc_setState";
+                handleComponentMessage = "acre_sys_data_fnc_noApiSystemFunction";
+
+                initializeComponent = "acre_sys_rack_fnc_initializeRack";
+
+                attachComponent = "acre_sys_rack_fnc_attachComponent";
+                detachComponent = "acre_sys_data_fnc_noApiSystemFunction";
+                mountableRadio = QFUNC(rackMountableRadio);
+                mountRadio = QFUNC(rackMountRadio);
+                unmountRadio = QFUNC(rackUnmountRadio);
             };
         };
     };

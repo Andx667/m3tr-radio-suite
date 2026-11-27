@@ -1,14 +1,15 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Returns the CfgAcreComponents class of a radio, from its unique radio ID. Cached per ID,
- * because reception asks for it many times a second.
+ * Returns the CfgAcreComponents class of a radio or rack, from its unique ID (radio IDs are
+ * CfgWeapons classes, rack IDs CfgVehicles classes). Cached per ID, because reception asks for
+ * it many times a second.
  *
  * Arguments:
- * 0: Radio ID <STRING>
+ * 0: Radio or rack ID <STRING>
  *
  * Return Value:
- * Radio component config <CONFIG>
+ * Radio or rack component config <CONFIG>
  *
  * Example:
  * ["acre_trs_mr3000p_id_1"] call trs_common_fnc_getRadioConfig
@@ -19,5 +20,7 @@
 params ["_radioId"];
 
 GVAR(radioConfigs) getOrDefaultCall [_radioId, {
-    configFile >> "CfgAcreComponents" >> getText (configFile >> "CfgWeapons" >> _radioId >> "acre_baseClass")
+    private _class = configFile >> "CfgWeapons" >> _radioId;
+    if (!isClass _class) then {_class = configFile >> "CfgVehicles" >> _radioId};
+    configFile >> "CfgAcreComponents" >> getText (_class >> "acre_baseClass")
 }, true]

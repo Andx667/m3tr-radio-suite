@@ -136,6 +136,7 @@ def bounds(obj):
 
 
 def render(obj, path, view, roll=0, size=512):
+    # size: one number for a square picture, or [width, height]
     # Orthographic render with the source PBR materials on a transparent background, framed
     # to the model. Returns a function mapping world points to image coordinates (0-1, origin
     # top left) while the camera still exists.
@@ -147,7 +148,8 @@ def render(obj, path, view, roll=0, size=512):
         except TypeError:
             continue
     scene.render.film_transparent = True
-    scene.render.resolution_x = scene.render.resolution_y = size
+    width, height = size if isinstance(size, list) else (size, size)
+    scene.render.resolution_x, scene.render.resolution_y = width, height
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     try:
@@ -178,7 +180,13 @@ def render(obj, path, view, roll=0, size=512):
     bpy.context.view_layer.update()
     inverse = camera.matrix_world.inverted()
     corners = [inverse @ Vector((x, y, z)) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
-    camera.data.ortho_scale = 1.05 * max(max(c[i] for c in corners) - min(c[i] for c in corners) for i in (0, 1))
+    # ortho_scale is the picture's wider side; fit both extents into the picture's aspect
+    extent = [max(c[i] for c in corners) - min(c[i] for c in corners) for i in (0, 1)]
+    aspect = max(width, height) / min(width, height)
+    if width >= height:
+        camera.data.ortho_scale = 1.05 * max(extent[0], extent[1] * aspect)
+    else:
+        camera.data.ortho_scale = 1.05 * max(extent[0] * aspect, extent[1])
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
     log("render", path)
@@ -190,10 +198,12 @@ def render(obj, path, view, roll=0, size=512):
 
 
 def knob_turn(objects, angle):
-    # Turning a knob about its own vertical axis (through the centre of its footprint)
+    # Turning a knob about its own axis through its centre. gui_knob_axis is the axis in world
+    # space (default up); the angle is anticlockwise looking down that axis.
     points = [v.co for obj in objects for v in obj.data.vertices]
-    centre = Vector(((min(p.x for p in points) + max(p.x for p in points)) / 2, (min(p.y for p in points) + max(p.y for p in points)) / 2, 0))
-    return Matrix.Translation(centre) @ Matrix.Rotation(math.radians(angle), 4, "Z") @ Matrix.Translation(-centre)
+    centre = Vector([(min(p[i] for p in points) + max(p[i] for p in points)) / 2 for i in range(3)])
+    axis = Vector(job.get("gui_knob_axis", (0, 0, 1)))
+    return Matrix.Translation(centre) @ Matrix.Rotation(math.radians(angle), 4, axis) @ Matrix.Translation(-centre)
 
 
 def render_gui(obj, path):
@@ -206,7 +216,7 @@ def render_gui(obj, path):
     for objects in knob_objects.values():
         for part in objects:
             part.visible_shadow = False
-    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=1024)
+    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=job.get("gui_size", 1024))
     # A knob's region covers every position it can turn to
     for knob, spec in job.get("gui_knobs", {}).items():
         points = list(region_points.get(knob, []))

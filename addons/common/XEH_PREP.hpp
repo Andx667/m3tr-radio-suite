@@ -26,11 +26,17 @@ PREP(handleMultipleTransmissions);
 PREP(handlePTTDown);
 PREP(handlePTTUp);
 
+// ACRE2 rack interface
+PREP(rackMountableRadio);
+PREP(rackMountRadio);
+PREP(rackUnmountRadio);
+
 // ACRE2 interact interface
 PREP(openGui);
 PREP(closeGui);
 
 // Internal
+PREP(applyRackPower);
 PREP(getRadioConfig);
 PREP(registerPresets);
 PREP(setReceiving);

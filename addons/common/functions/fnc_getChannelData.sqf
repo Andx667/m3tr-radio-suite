@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Returns the data of one channel. Channels already hold every key ACRE2 reads, so the stored hash is returned as is. ACRE2 radio interface.
+ * Returns the data of one channel. Channels already hold every key ACRE2 reads, so the stored hash is returned as is, except for a mounted radio (see applyRackPower). ACRE2 radio interface.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -18,6 +18,7 @@
  * Public: No
  */
 
-params ["", "", "_eventData", "_radioData"];
+params ["_radioId", "", "_eventData", "_radioData"];
 
-(_radioData getVariable ["channels", []]) param [_eventData]
+private _channel = (_radioData getVariable ["channels", []]) param [_eventData];
+[_radioId, _radioData, _eventData, _channel] call FUNC(applyRackPower)

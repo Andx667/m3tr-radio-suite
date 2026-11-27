@@ -1,0 +1,22 @@
+#include "..\script_component.hpp"
+/*
+ * Author: Andx
+ * Unmounts a radio from a TRS rack: the radio goes back to its own transmit power. ACRE2 rack interface.
+ *
+ * Arguments:
+ * 0: Rack ID <STRING>
+ * 1: Event name <STRING>
+ * 2: Radio ID <STRING>
+ *
+ * Return Value:
+ * None
+ *
+ * Example:
+ * ["acre_trs_m3tr_vehicle_id_1", "unmountRadio", "acre_trs_m3tr_id_1"] call trs_common_fnc_rackUnmountRadio
+ *
+ * Public: No
+ */
+
+params ["", "", "_radioId"];
+
+[_radioId, "setState", ["rackPower", 0]] call acre_sys_data_fnc_dataEvent;
