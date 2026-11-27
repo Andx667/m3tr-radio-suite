@@ -14,7 +14,7 @@ Both antennas fit both radios. The longer whip gives an MR3000P more range; the 
 
 ## Swapping
 
-ACE3 self interaction (default <kbd>Ctrl</kbd>+<kbd>Win</kbd>) > *Equipment* > *Radio Antennas* lists your MR3000Ps and M3TRs. For each radio:
+Open ACE3 self interaction (default <kbd>Ctrl</kbd>+<kbd>Win</kbd>) > *Radios* (ACRE2's radio menu) > your MR3000P or M3TR > *Antenna: ...*. It shows the fitted antenna, and inside:
 
 - *Remove ...* takes the fitted antenna off and puts it in your inventory (on the ground if you have no room).
 - *Attach ...* / *Swap to ...* fits an antenna you carry. A fitted antenna goes back to your inventory.

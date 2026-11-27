@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="trs">
     <Package name="antennas">
-        <Key ID="STR_trs_antennas_Antennas">
-            <English>Radio Antennas</English>
+        <Key ID="STR_trs_antennas_Antenna">
+            <English>Antenna: %1</English>
         </Key>
         <Key ID="STR_trs_antennas_AttachAntenna">
             <English>Attach %1</English>
+        </Key>
+        <Key ID="STR_trs_antennas_NoAntenna">
+            <English>none</English>
         </Key>
         <Key ID="STR_trs_antennas_RemoveAntenna">
             <English>Remove %1</English>

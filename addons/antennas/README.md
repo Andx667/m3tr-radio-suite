@@ -6,7 +6,9 @@ It needs ACE3 and is loaded only when ACE3 is (`skipWhenMissingDependencies`). W
 
 ## How it works
 
-- `XEH_postInit` adds *Radio Antennas* to the self interaction's *Equipment* menu (`ace_interact_menu_fnc_addActionToClass` on `CAManBase`).
-- `fnc_getCarriedRadios`: the TRS radios in the player's inventory (from `acre_api_fnc_getCurrentRadioList`, limited to items the player carries; racked radios use the rack's antenna, so they're left out).
-- `fnc_radioActions`: one entry per radio, named with its ACRE2 unique ID number so two of the same radio can be told apart.
+- The entries sit in ACRE2's radio menu: self interaction > *Radios* > <radio> > *Antenna: <fitted antenna>*. ACRE2 builds that menu dynamically (`acre_ace_interact_fnc_radioListChildrenActions`) and names each radio's entry after its radio ID, and ACE also shows object actions registered at a matching path. So `fnc_addRadioActions` adds an object action on the player at `["ACE_SelfActions", "ACRE_Interact", <radio ID>]` for each carried TRS radio.
+- `XEH_postInit` calls it on CBA's `loadout` (inventory changed, e.g. ACRE2 swapped in a radio's ID class) and `unit` (respawn, remote control) player events: no polling.
+- Entries are never removed, because ACE has no public function for that. Each is added once per unit and radio, and its condition hides it while the radio isn't carried, e.g. after it was dropped or mounted in a rack.
+- A modifier function shows the fitted antenna in the entry's name.
+- `fnc_getCarriedRadios`: the TRS radio IDs in a unit's inventory, in lower case like ACRE2's IDs.
 - `fnc_antennaActions`: per radio, *Remove* for the fitted antenna and *Attach* / *Swap to* for each kind of TRS antenna (`trs_isAntenna` in `CfgAcreComponents`) the player carries. The work is done by `trs_common_fnc_removeAntenna` and `trs_common_fnc_attachAntenna`.

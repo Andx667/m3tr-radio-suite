@@ -2,13 +2,15 @@
 
 if (!hasInterface) exitWith {};
 
-// Self interaction > Equipment > Radio Antennas > <radio> > remove / attach
-private _action = [
-    QGVAR(antennas),
-    LLSTRING(Antennas),
-    "",
-    {},
-    {(call FUNC(getCarriedRadios)) isNotEqualTo []},
-    {call FUNC(radioActions)}
-] call ace_interact_menu_fnc_createAction;
-["CAManBase", 1, ["ACE_SelfActions", "ACE_Equipment"], _action, true] call ace_interact_menu_fnc_addActionToClass;
+// The antenna entries sit in ACRE2's radio menu (self interaction > Radios > <radio>). ACRE2 builds
+// that menu dynamically and names each radio's entry after its ID, so each carried radio gets an
+// object action on the player at that path. Added when the inventory or the player unit changes.
+["loadout", {
+    params ["_unit"];
+    [_unit] call FUNC(addRadioActions);
+}] call CBA_fnc_addPlayerEventHandler;
+
+["unit", {
+    params ["_unit"];
+    [_unit] call FUNC(addRadioActions);
+}, true] call CBA_fnc_addPlayerEventHandler;

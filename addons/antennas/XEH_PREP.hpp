@@ -1,3 +1,3 @@
-PREP(getCarriedRadios);
-PREP(radioActions);
+PREP(addRadioActions);
 PREP(antennaActions);
+PREP(getCarriedRadios);
