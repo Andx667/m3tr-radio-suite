@@ -12,6 +12,33 @@ class CfgVehicles {
         mapSize = 0.4;
     };
 
+    // Radio station: the M3TR in its vehicle mount, usable on foot. Its rack is set up by
+    // common's initStation (Extended_Init_EventHandlers below): ACRE2 only does that by itself
+    // for vehicles. The radio can't be taken out because the model always shows it.
+    class GVAR(station): Items_base_F {
+        author = AUTHOR;
+        scope = 2;
+        scopeCurator = 2;
+        displayName = CSTRING(Station_DisplayName);
+        model = QPATHTOF(data\trs_m3tr_station.p3d);
+        icon = "iconObject_1x1";
+        editorSubcategory = "EdSubcat_Electronics";
+        mapSize = 0.6;
+
+        class AcreRacks {
+            class Rack_1 {
+                displayName = CSTRING(DisplayName);
+                shortName = "M3TR";
+                componentName = QUOTE(RACK_CLASS);
+                // Anyone on foot within ACRE2's external rack distance (10 m)
+                allowedPositions[] = {"external"};
+                mountedRadio = QUOTE(RADIO_CLASS);
+                isRadioRemovable = 0;
+                intercom[] = {};
+            };
+        };
+    };
+
     // Vehicle rack (see CfgAcreComponents.hpp). Vehicles get racks through their AcreRacks
     // config or ACRE2's API; this mod adds none by default.
     class RACK_CLASS: ACRE_BaseRack {

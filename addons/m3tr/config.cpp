@@ -9,13 +9,14 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         // trs_mr3000p provides the whip antenna textures
         requiredAddons[] = {"trs_common", "trs_mr3000p"};
-        units[] = {QGVAR(prop)};
+        units[] = {QGVAR(prop), QGVAR(station)};
         weapons[] = {QUOTE(RADIO_CLASS), QGVAR(battery), QGVAR(antenna)};
         VERSION_CONFIG;
     };
 };
 
 #include "CfgAcreComponents.hpp"
+#include "CfgEventHandlers.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgWeapons.hpp"
 #include "RscRadioDialog.hpp"

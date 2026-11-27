@@ -73,6 +73,7 @@ The radio comes with its antenna fitted; spare antennas can be swapped in with A
 | Classname | Where to find it |
 |---|---|
 | `trs_m3tr_prop` | Eden and Zeus: *Things > Electronics > M3TR* |
+| `trs_m3tr_station` | Eden and Zeus: *Things > Electronics > M3TR Radio Station*, a usable radio, see [Radio station](racks.md#radio-station) |
 
 It can also be created by script:
 
