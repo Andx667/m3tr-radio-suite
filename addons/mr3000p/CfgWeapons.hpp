@@ -4,7 +4,7 @@ class CfgWeapons {
     class ACRE_BaseRadio;
 
     // ACRE2 radio. The matching CfgAcreComponents class has the same name.
-    class ADDON: ACRE_BaseRadio {
+    class RADIO_CLASS: ACRE_BaseRadio {
         author = AUTHOR;
         scope = 2;
         scopeCurator = 2;
@@ -22,7 +22,7 @@ class CfgWeapons {
         };
     };
 
-    TRS_RADIO_IDS(trs_mr3000p)
+    TRS_RADIO_IDS(ACRE_TRS_MR3000P)
 
     class GVAR(battery): CBA_MiscItem {
         author = AUTHOR;

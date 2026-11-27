@@ -13,7 +13,7 @@
  * true <BOOL>
  *
  * Example:
- * ["trs_mr3000p_id_1", "handlePTTUp", nil, _radioData] call trs_mr3000p_fnc_handlePTTUp
+ * ["acre_trs_mr3000p_id_1", "handlePTTUp", nil, _radioData] call trs_mr3000p_fnc_handlePTTUp
  *
  * Public: No
  */

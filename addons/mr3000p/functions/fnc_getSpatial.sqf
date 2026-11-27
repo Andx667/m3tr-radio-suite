@@ -13,7 +13,7 @@
  * Spatial setting <NUMBER>
  *
  * Example:
- * ["trs_mr3000p_id_1", "getSpatial", nil, _radioData] call trs_mr3000p_fnc_getSpatial
+ * ["acre_trs_mr3000p_id_1", "getSpatial", nil, _radioData] call trs_mr3000p_fnc_getSpatial
  *
  * Public: No
  */

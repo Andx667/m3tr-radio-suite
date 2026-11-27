@@ -13,7 +13,7 @@
  * Channel data <HASH>, nil for an unknown channel
  *
  * Example:
- * ["trs_mr3000p_id_1", "getChannelData", nil, _radioData] call trs_mr3000p_fnc_getChannelData
+ * ["acre_trs_mr3000p_id_1", "getChannelData", nil, _radioData] call trs_mr3000p_fnc_getChannelData
  *
  * Public: No
  */

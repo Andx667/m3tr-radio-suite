@@ -1,6 +1,8 @@
 // ACRE2 gives every radio in play its own item class, named <base>_ID_<n>, and finds them
 // by that name. TRS_RADIO_IDS(base) declares the 512 classes for one radio. Pass the
 // classname itself, not a macro: it is pasted into the class names.
+// The base classname must start with "ACRE" (e.g. ACRE_TRS_MR3000P): ACRE2 ignores every
+// other inventory item when it looks for radios.
 
 #define TRS_RADIO_ID(BASE,N) class BASE##_ID_##N: BASE { \
     scope = 1; \

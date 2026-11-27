@@ -11,7 +11,7 @@
  * None
  *
  * Example:
- * ["trs_mr3000p_id_1", true] call trs_mr3000p_fnc_setReceiving
+ * ["acre_trs_mr3000p_id_1", true] call trs_mr3000p_fnc_setReceiving
  *
  * Public: No
  */

@@ -13,7 +13,7 @@
  * Whether the dialog opened <BOOL>
  *
  * Example:
- * ["trs_mr3000p_id_1", "openGui", nil, _radioData] call trs_mr3000p_fnc_openGui
+ * ["acre_trs_mr3000p_id_1", "openGui", nil, _radioData] call trs_mr3000p_fnc_openGui
  *
  * Public: No
  */

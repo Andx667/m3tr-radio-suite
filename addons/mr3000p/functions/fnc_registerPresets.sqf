@@ -41,5 +41,5 @@
     };
     private _presetData = call acre_main_fnc_fastHashCreate;
     _presetData setVariable ["channels", _channels];
-    [QUOTE(ADDON), _x, _presetData] call acre_sys_data_fnc_registerRadioPreset;
+    [QUOTE(RADIO_CLASS), _x, _presetData] call acre_sys_data_fnc_registerRadioPreset;
 } forEach ["default", "default2", "default3", "default4"];

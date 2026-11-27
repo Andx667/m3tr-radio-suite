@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["trs_mr3000p_id_1", "setSpatial", nil, _radioData] call trs_mr3000p_fnc_setSpatial
+ * ["acre_trs_mr3000p_id_1", "setSpatial", nil, _radioData] call trs_mr3000p_fnc_setSpatial
  *
  * Public: No
  */

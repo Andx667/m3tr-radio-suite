@@ -6,7 +6,7 @@ class CfgAcreComponents {
         class Interfaces;
     };
 
-    class ADDON: GVAR(base) {
+    class RADIO_CLASS: GVAR(base) {
         name = CSTRING(DisplayName);
         isAcre = 1;
         isPackRadio = 0;

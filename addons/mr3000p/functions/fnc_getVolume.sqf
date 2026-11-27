@@ -13,7 +13,7 @@
  * Gain 0-1 <NUMBER>
  *
  * Example:
- * ["trs_mr3000p_id_1", "getVolume", nil, _radioData] call trs_mr3000p_fnc_getVolume
+ * ["acre_trs_mr3000p_id_1", "getVolume", nil, _radioData] call trs_mr3000p_fnc_getVolume
  *
  * Public: No
  */

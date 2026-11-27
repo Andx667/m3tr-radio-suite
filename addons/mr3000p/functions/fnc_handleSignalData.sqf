@@ -13,7 +13,7 @@
  * Signal data <ARRAY>
  *
  * Example:
- * ["trs_mr3000p_id_1", "handleSignalData", nil, _radioData] call trs_mr3000p_fnc_handleSignalData
+ * ["acre_trs_mr3000p_id_1", "handleSignalData", nil, _radioData] call trs_mr3000p_fnc_handleSignalData
  *
  * Public: No
  */

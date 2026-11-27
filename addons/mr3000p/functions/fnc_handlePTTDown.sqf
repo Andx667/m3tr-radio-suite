@@ -13,7 +13,7 @@
  * Whether the radio transmits <BOOL>
  *
  * Example:
- * ["trs_mr3000p_id_1", "handlePTTDown", nil, _radioData] call trs_mr3000p_fnc_handlePTTDown
+ * ["acre_trs_mr3000p_id_1", "handlePTTDown", nil, _radioData] call trs_mr3000p_fnc_handlePTTDown
  *
  * Public: No
  */

@@ -13,7 +13,7 @@
  * true <BOOL>
  *
  * Example:
- * ["trs_mr3000p_id_1", "handleEndTransmission", nil, _radioData] call trs_mr3000p_fnc_handleEndTransmission
+ * ["acre_trs_mr3000p_id_1", "handleEndTransmission", nil, _radioData] call trs_mr3000p_fnc_handleEndTransmission
  *
  * Public: No
  */

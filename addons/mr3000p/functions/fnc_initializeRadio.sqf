@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["trs_mr3000p_id_1", "initializeComponent", ["trs_mr3000p", "default"], _radioData] call trs_mr3000p_fnc_initializeRadio
+ * ["acre_trs_mr3000p_id_1", "initializeComponent", ["ACRE_TRS_MR3000P", "default"], _radioData] call trs_mr3000p_fnc_initializeRadio
  *
  * Public: No
  */

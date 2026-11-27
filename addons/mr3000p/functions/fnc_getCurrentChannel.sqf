@@ -13,7 +13,7 @@
  * Channel index, from 0 <NUMBER>
  *
  * Example:
- * ["trs_mr3000p_id_1", "getCurrentChannel", nil, _radioData] call trs_mr3000p_fnc_getCurrentChannel
+ * ["acre_trs_mr3000p_id_1", "getCurrentChannel", nil, _radioData] call trs_mr3000p_fnc_getCurrentChannel
  *
  * Public: No
  */

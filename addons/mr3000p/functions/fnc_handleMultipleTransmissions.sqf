@@ -13,7 +13,7 @@
  * The heard transmission as a one-element array, or [] <ARRAY>
  *
  * Example:
- * ["trs_mr3000p_id_1", "handleMultipleTransmissions", nil, _radioData] call trs_mr3000p_fnc_handleMultipleTransmissions
+ * ["acre_trs_mr3000p_id_1", "handleMultipleTransmissions", nil, _radioData] call trs_mr3000p_fnc_handleMultipleTransmissions
  *
  * Public: No
  */

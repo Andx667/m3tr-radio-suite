@@ -3,6 +3,11 @@
 #include "\z\trs\addons\main\script_mod.hpp"
 #include "\z\trs\addons\main\script_macros.hpp"
 
+// The radio item and ACRE2 component. ACRE2 only looks at inventory items whose classname
+// starts with "ACRE" (sys_core getGear, sys_server masterIdTracker), so the radio can't use
+// the trs_ prefix. Battery, antenna and prop keep it.
+#define RADIO_CLASS ACRE_TRS_MR3000P
+
 #define IDD_RADIO 17300
 #define IDC_DISPLAY_CHANNEL 101
 #define IDC_DISPLAY_FREQUENCY 102
