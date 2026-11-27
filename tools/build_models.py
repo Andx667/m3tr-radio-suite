@@ -50,6 +50,8 @@ TEXTURE_SETS = {
 # materials: source material name -> texture set.
 # Boxes for shadow, geometry and fire geometry are [min xyz, max xyz]; without "hull" one box
 # around the whole model is used. The antenna box is only used for the shadow.
+# cylinders: source objects (name prefixes) that the low LODs draw as a simple cylinder, for
+# thin antennas that decimation would otherwise make vanish.
 # recenter: move the model so it rests on Z = 0 with its footprint centred (item models).
 # icon_view: direction from the model to the camera for the inventory picture; icon_roll
 # turns the picture by that many degrees.
@@ -80,6 +82,8 @@ MODELS = {
             ["mr3000p_battery", [-0.0033, -0.0004, 0]],
             ["mr3000p_antenna_short", [-0.0353, -0.0081, 0.1848]],
         ],
+        # Source objects drawn as a simple cylinder in the low LODs (see build_models_blender.py)
+        "cylinders": ["HandheltRadio.028"],
         "hull": [[[-0.0516, -0.0218, 0.0], [0.0516, 0.0218, 0.1865]]],
         "antenna": [[-0.0453, -0.0181, 0.1848], [-0.0253, 0.0019, 0.6043]],
         # From high up, so the upright antenna doesn't shrink the radio in the picture
@@ -115,6 +119,7 @@ MODELS = {
             ["m3tr_radio", [0, 0, 0.1249]],
             ["m3tr_antenna_whip", [-0.1361, 0.0187, 0.45], -96.9],
         ],
+        "cylinders": ["HandheltRadio.026"],
         "hull": [
             [[-0.1744, -0.0716, 0.0], [0.1744, 0.0716, 0.1249]],
             [[-0.1761, -0.0626, 0.1249], [0.1761, 0.0626, 0.4988]],
@@ -273,6 +278,8 @@ def run_blender(name, spec, data, steps, tmp):
     job["entities"] = os.path.join(ASSETS, "entities")
     job["output"] = os.path.join(data, f"{name}.p3d") if "model" in steps else ""
     job["icon"] = os.path.join(tmp, f"{name}_icon.png") if "icon" in steps else ""
+    # The radio window is built by run_gui; the spec's "gui" entry isn't a path for Blender here
+    job["gui"] = ""
     job["materials"] = {}
     for source, texture_set in spec["materials"].items():
         component = TEXTURE_SETS[texture_set][0]
