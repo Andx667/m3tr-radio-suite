@@ -25,6 +25,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * MR3000P, M3TR - Add swappable antennas through ACE3 interaction; radios without an antenna only work at very short range (#11) by Andx
 * M3TR - Add the M3TR Radio Station, a placeable M3TR in its vehicle mount that anyone next to it can use (#15) by Andx
 
+### Changed
+
+* Change the license from MIT to GPL-3.0, like ACRE2 (#14) by Andx
+
 ## [0.1.0] - 2026-09-14
 
 ### Added
