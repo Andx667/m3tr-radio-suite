@@ -7,7 +7,7 @@ The MR3000P handheld radio. In-game names use the real radio names, as ACRE2 doe
 ### ACRE2 radio
 
 - `ACRE_TRS_MR3000P` (`RADIO_CLASS`) is the radio item (`CfgWeapons.hpp`) and ACRE2 component (`CfgAcreComponents.hpp`). The radio logic is in `trs_common`; see [its README](../common/README.md) for how it works and why the classname starts with `ACRE`.
-- Antenna: connector 0 is TNC with ACRE2's `ACRE_100CM_VHF_TNC` as the default component, until the MR3000P antennas become ACRE2 components.
+- Antenna: connector 0 is TNC with its own antenna `trs_mr3000p_antenna` as default component and `trs_antenna`. That class is both the inventory item and an ACRE2 antenna component (`CfgAcreComponents.hpp`, 0.42 m, gain from ACRE2's SEM-52 short antenna). It fits the M3TR too.
 - 5 W transmit power. No separate power switch: `trs_volumeIsPower = 1`, so volume all the way down switches it off.
 - Goes in the vehicle rack `ACRE_TRS_VEHICLE` (defined in the `m3tr` addon) through a vehicle adapter: 10 W and ACRE2's vehicle antenna. There's no adapter model in the assets, so a mounted MR3000P opens its normal window.
 
@@ -29,7 +29,7 @@ The MR3000P handheld radio. In-game names use the real radio names, as ACRE2 doe
 
 ## Known limits
 
-- The antenna and battery items aren't connected to the radio yet; the radio uses ACRE2's 1 m whip.
+- The battery item isn't connected to the radio yet.
 - One texture state only: the display uses the lit texture and has no emissive glow.
 - No Eden preview image (`editorPreview`).
-- No named selections or animations yet. Swapping the antenna or battery will need them.
+- No named selections or animations yet: the models always show the antenna, also when it was taken off.

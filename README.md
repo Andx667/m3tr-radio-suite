@@ -31,7 +31,7 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 ## Features
 
 - Handheld radio for ACRE2 (in development)
-- Swappable antennas (in development)
+- Swappable antennas (with ACE3)
 - Usable batteries (in development)
 - Rack-mounted vehicle and station radio (in development)
 

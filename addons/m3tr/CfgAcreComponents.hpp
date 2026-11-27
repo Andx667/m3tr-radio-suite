@@ -1,4 +1,5 @@
 class CfgAcreComponents {
+    class ACRE_BaseAntenna;
     class EGVAR(common,radioBase);
     class EGVAR(common,rackBase);
 
@@ -19,12 +20,13 @@ class CfgAcreComponents {
             // Connects to a TRS vehicle rack (RADIO_CONNECTOR_RACK)
             {"Vehicle", CONNECTOR_TRS_RACK}
         };
-        // ACRE2's 1.23 m VHF whip (the AN/PRC-117F's) until the M3TR whip is an ACRE2 component
+        // Its own antenna, which can be swapped (trs_antenna)
         defaultComponents[] = {
-            {0, "ACRE_123CM_VHF_TNC"}
+            {0, QGVAR(antenna)}
         };
 
         trs_dialog = QGVAR(RadioDialog);
+        trs_antenna = QGVAR(antenna);
         // 20 W, like ACRE2's AN/PRC-117F
         trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         trs_transmitPower = 20000;
@@ -55,5 +57,17 @@ class CfgAcreComponents {
                 transmitPower = 10000;
             };
         };
+    };
+
+    // Antenna (about 0.75 m). Gain: ACRE2's SEM-52 long antenna (0.9 m, 30-90 MHz).
+    // Same name as the inventory item. TNC like both radios' antenna connectors, so it fits either.
+    class GVAR(antenna): ACRE_BaseAntenna {
+        name = CSTRING(Antenna_DisplayName);
+        shortName = "M3TR";
+        connector = CONNECTOR_TNC;
+        height = 0.75;
+        binaryGainFile = "\idi\acre\addons\sys_antenna\binary\sem52_long_gain.aba";
+        compatibleRadios[] = {"ACRE_TRS_MR3000P", "ACRE_TRS_M3TR"};
+        trs_isAntenna = 1;
     };
 };

@@ -36,7 +36,10 @@ PREP(openGui);
 PREP(closeGui);
 
 // Internal
-PREP(applyRackPower);
+PREP(applyTransmitPower);
+PREP(attachAntenna);
+PREP(giveItem);
+PREP(removeAntenna);
 PREP(getRadioConfig);
 PREP(registerPresets);
 PREP(setReceiving);

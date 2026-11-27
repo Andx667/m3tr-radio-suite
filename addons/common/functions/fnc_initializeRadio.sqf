@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Sets up a new radio instance from its preset: channels, volume, power and channel. ACRE2 radio interface.
+ * Sets up a new radio instance from its preset: channels, volume, power, channel and its own antenna. ACRE2 radio interface.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -28,5 +28,7 @@ _radioData setVariable ["channels", _channels];
 _radioData setVariable ["currentChannel", 0];
 _radioData setVariable ["volume", acre_sys_core_defaultRadioVolume];
 _radioData setVariable ["radioOn", 1];
+// The fitted antenna, "" when it was taken off (see attachAntenna, removeAntenna)
+_radioData setVariable ["antenna", getText (configFile >> "CfgAcreComponents" >> _baseName >> "trs_antenna")];
 
 [_radioId, "transmissions", []] call acre_sys_data_fnc_setScratchData;

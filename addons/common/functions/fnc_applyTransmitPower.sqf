@@ -1,7 +1,9 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Returns a channel's data with the rack's transmit power while the radio is mounted. The channel hashes are synced radio data and must not change, so a mounted radio gets local copies with the higher power, cached per channel.
+ * Returns a channel's data with the power the radio actually transmits with: the rack's power
+ * while mounted, a few mW without an antenna, otherwise the channel's own. The channel hashes are
+ * synced radio data and must not change, so the other cases get local copies, cached per channel.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -13,15 +15,18 @@
  * Channel data <HASH>
  *
  * Example:
- * ["acre_trs_m3tr_id_1", _radioData, 0, _channel] call trs_common_fnc_applyRackPower
+ * ["acre_trs_m3tr_id_1", _radioData, 0, _channel] call trs_common_fnc_applyTransmitPower
  *
  * Public: No
  */
 
 params ["_radioId", "_radioData", "_index", "_channel"];
 
+if (isNil "_channel") exitWith {nil};
 private _power = _radioData getVariable ["rackPower", 0];
-if (_power <= 0 || {isNil "_channel"}) exitWith {_channel};
+// A racked radio uses the rack's antenna, so a missing antenna only matters when carried
+if (_power <= 0 && {(_radioData getVariable ["antenna", "fitted"]) == ""}) then {_power = NO_ANTENNA_POWER};
+if (_power <= 0) exitWith {_channel};
 
 private _cache = [_radioId, "rackChannels"] call acre_sys_data_fnc_getScratchData;
 if (isNil "_cache") then {
