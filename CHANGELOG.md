@@ -27,6 +27,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * M3TR - Add the M3TR Radio Station, a placeable M3TR in its vehicle mount that anyone next to it can use (#15) by Andx
 * MR3000P, M3TR - Add displays like the real radios' (RX/TX, battery, signal, power) and clickable keys; up and down change the channel (#20) by Andx
 * MR3000P, M3TR - Add radio menus: channel select, frequency entry for the current channel, and battery, antenna and link status pages (#22) by Andx
+* MR3000P, M3TR - Add a CTCSS tone setting to the radio menu, to talk to ACRE2's own radios (#23) by Andx
 * Main - Add the mod's logo and launcher picture (#21) by Andx
 
 ### Changed
