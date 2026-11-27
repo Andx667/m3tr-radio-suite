@@ -1,14 +1,15 @@
-# MOD_TITLE
+# Tactical Radio Suite
 
-**MOD_TITLE** (MOD_ABBR) one-sentence description of what the mod does.
+**Tactical Radio Suite** (TRS) an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
 
 The project is entirely open-source and any contributions are welcome.
 
 !!! info "Requirements"
-    MOD_TITLE requires [CBA_A3](https://github.com/CBATeam/CBA_A3/releases/latest).
-    <!-- TEMPLATE: list the actual required mods, or say there are no hard dependencies -->
+    Tactical Radio Suite requires [CBA_A3](https://github.com/CBATeam/CBA_A3/releases/latest) and [ACRE2](https://github.com/IDI-Systems/acre2/releases/latest).
 
 ## Features
 
-- Feature one
-- Feature two
+- Handheld radio for ACRE2 (in development)
+- Swappable antennas (in development)
+- Usable batteries (in development)
+- Rack-mounted vehicle and station radio (in development)

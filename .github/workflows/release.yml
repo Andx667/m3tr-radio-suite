@@ -32,7 +32,7 @@ jobs:
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: releases/MOD_PREFIX-latest.zip
-          asset_name: MOD_PREFIX-${{ github.ref_name }}.zip
+          file: releases/trs-latest.zip
+          asset_name: trs-${{ github.ref_name }}.zip
           tag: ${{ github.ref }}
           overwrite: true
