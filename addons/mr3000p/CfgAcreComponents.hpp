@@ -13,7 +13,9 @@ class CfgAcreComponents {
 
         connectors[] = {
             {"Antenna", CONNECTOR_TNC},
-            {"Audio/Data", CONNECTOR_U_283}
+            {"Audio/Data", CONNECTOR_U_283},
+            // Connects to a TRS vehicle rack (RADIO_CONNECTOR_RACK)
+            {"Vehicle", CONNECTOR_TRS_RACK}
         };
         // ACRE2's 1 m VHF whip until the MR3000P antennas are ACRE2 components
         defaultComponents[] = {

@@ -1,0 +1,26 @@
+#include "..\script_component.hpp"
+/*
+ * Author: Andx
+ * Mounts a radio in a TRS rack: connects the rack's radio connector to the radio's vehicle connector, so the radio uses the rack's antenna, and sets the radio's rackPower state to the transmit power in the rack's entry for that radio. ACRE2 rack interface.
+ *
+ * Arguments:
+ * 0: Rack ID <STRING>
+ * 1: Event name <STRING>
+ * 2: Radio ID <STRING>
+ *
+ * Return Value:
+ * None
+ *
+ * Example:
+ * ["acre_trs_m3tr_vehicle_id_1", "mountRadio", "acre_trs_m3tr_id_1"] call trs_common_fnc_rackMountRadio
+ *
+ * Public: No
+ */
+
+params ["_rackId", "", "_radioId"];
+
+[_rackId, RACK_CONNECTOR_RADIO, _radioId, RADIO_CONNECTOR_RACK, call acre_main_fnc_fastHashCreate, false] call acre_sys_components_fnc_attachComplexComponent;
+
+private _radioClass = configName ([_radioId] call FUNC(getRadioConfig));
+private _power = getNumber (([_rackId] call FUNC(getRadioConfig)) >> "trs_radios" >> _radioClass >> "transmitPower");
+[_radioId, "setState", ["rackPower", _power]] call acre_sys_data_fnc_dataEvent;

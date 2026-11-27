@@ -19,3 +19,4 @@ class CfgPatches {
 #include "CfgVehicles.hpp"
 #include "CfgWeapons.hpp"
 #include "RscRadioDialog.hpp"
+#include "RscVehicleDialog.hpp"

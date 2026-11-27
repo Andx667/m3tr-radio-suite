@@ -6,7 +6,7 @@ The ACRE2 radio implementation shared by all TRS radios (MR3000P, M3TR). A radio
 
 ### Adding a radio
 
-1. Item (`CfgWeapons`): a class inheriting `ACRE_BaseRadio`, plus `TRS_RADIO_IDS(<class>)` from `main/script_radio_ids.hpp` for the 512 unique ID classes ACRE2 swaps in when a radio is handed out. ACRE2 builds the ID names with `format ["%1_id_%2", ...]`, so that naming is fixed.
+1. Item (`CfgWeapons`): a class inheriting `ACRE_BaseRadio` with the `{"Vehicle", CONNECTOR_TRS_RACK}` connector third if it can go in a rack, plus `TRS_RADIO_IDS(<class>)` from `main/script_radio_ids.hpp` for the 512 unique ID classes ACRE2 swaps in when a radio is handed out. ACRE2 builds the ID names with `format ["%1_id_%2", ...]`, so that naming is fixed.
 2. The classname has to start with `ACRE` (we use `ACRE_TRS_<RADIO>`): ACRE2 ignores every other inventory item when looking for radios (`acre_sys_core_fnc_getGear`, `acre_sys_server_fnc_masterIdTracker`). A radio without the prefix never gets an ID, and nothing errors.
 3. ACRE2 component (`CfgAcreComponents`): a class of the same name inheriting `trs_common_radioBase`, which wires every interface to the functions here. The radio sets `name`, `isPackRadio`, receiver (`sinadRating`, `sensitivityMin/Max`), `connectors[]`, `defaultComponents[]` and:
    - `trs_dialog`: its dialog class
@@ -35,6 +35,15 @@ The ACRE2 radio implementation shared by all TRS radios (MR3000P, M3TR). A radio
 
 Knobs turn by swapping pictures: each knob has a picture control (`IDC_CHANNEL_PICTURE`, `IDC_VOLUME_PICTURE`, `IDC_POWER_PICTURE`) under its invisible button, and `renderGui` shows the frame for the current state: channel index, `round (volume / 0.2)` and on/off. The frames come from the `gui` step of `tools/build_models.py`, which also fixes the positions' angles. `renderGui` runs on every change from the window; changes made elsewhere (keybinds, API) show the next time the window opens.
 
+### Vehicle racks
+
+- A rack is a `CfgAcreComponents` class inheriting `trs_common_rackBase` plus a `CfgVehicles` class (base `ACRE_BaseRack`) with `TRS_RADIO_IDS`, named `ACRE_TRS_<RADIO>_VEHICLE`. It sets `connectors[]` (`{"Antenna", ...}`, `{"Radio", CONNECTOR_TRS_RACK}` at index 1), a default antenna and a `trs_radios` class with one class per radio it takes (named after the radio): `transmitPower` and optionally `trs_dialog` / `trs_knobImages` for that radio's window while mounted.
+- Radios have a `{"Vehicle", CONNECTOR_TRS_RACK}` connector at index 2. `CONNECTOR_TRS_RACK` (100) is our own type: ACRE2 only connects equal types, so our radios and ACRE2's racks never mix.
+- State, initialisation and antenna handling are ACRE2's rack functions, wired in `trs_common_rackBase` like ACRE2's VRC racks. `fnc_rackMountableRadio`, `fnc_rackMountRadio` and `fnc_rackUnmountRadio` are ours: mounting connects the rack's radio connector to the radio (so it transmits through the rack's antenna) and sets the radio's synced `rackPower` state; unmounting clears it.
+- Power: ACRE2's signal code reads `power` from the channel data. The channel hashes are synced radio data and must stay as they are, so `fnc_applyRackPower` gives a mounted radio local copies with the rack's power, cached per channel in scratch data.
+- Window: `fnc_openGui` opens the `trs_dialog` of the rack's entry for the mounted radio if it has one, otherwise the radio's own. So one rack can show the M3TR in its vehicle mount and the MR3000P in its normal window. `GVAR(currentGuiConfig)` remembers which, for the knob pictures.
+- No rack is added to any vehicle by default; vehicle configs (`AcreRacks`) and missions (`acre_api_fnc_addRackToVehicle`) add them. ACRE2's rack interaction needs ACE3's interaction menu; that's ACRE2's requirement, our code doesn't use ACE.
+
 ### ACRE2 internals used
 
 ACRE2 has no public API for implementing radios; its own guide ("Creating New Radio") builds radios on these functions, all marked `Public: No`. This is a deliberate exception to the "public functions only" rule. Check them when updating ACRE2:
@@ -42,6 +51,7 @@ ACRE2 has no public API for implementing radios; its own guide ("Creating New Ra
 - `acre_sys_data_fnc_dataEvent`, `guiDataEvent`, `guiInteractEvent`, `getPresetData`, `registerRadioPreset`, `getScratchData`, `setScratchData`
 - `acre_sys_radio_fnc_canOpenRadio`, `setRadioOpenState`, `canUnitTransmit`, `canUnitReceive`, `playRadioSound`, `getRadioObject`
 - `acre_sys_sounds_fnc_loadSound`, `playSound`; `acre_main_fnc_fastHashCreate`, `fastHashCopy`
+- Racks: `acre_sys_rack_fnc_getRackFromRadio`, `getMountedRadio`, and in config `getState`, `setState`, `initializeRack`, `attachComponent`; `acre_sys_components_fnc_attachComplexComponent`
 - Settings `acre_sys_core_defaultRadioVolume`, `fullDuplex`, `interference`
 
 The code is our own implementation of that interface. ACRE2 is GPL-3.0 and this mod is MIT, so don't copy code from ACRE2's radios or include ACRE2's headers.

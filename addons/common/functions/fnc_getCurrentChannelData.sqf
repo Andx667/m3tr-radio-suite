@@ -18,6 +18,8 @@
  * Public: No
  */
 
-params ["", "", "", "_radioData"];
+params ["_radioId", "", "", "_radioData"];
 
-(_radioData getVariable ["channels", []]) param [_radioData getVariable ["currentChannel", 0]]
+private _index = _radioData getVariable ["currentChannel", 0];
+private _channel = (_radioData getVariable ["channels", []]) param [_index];
+[_radioId, _radioData, _index, _channel] call FUNC(applyRackPower)

@@ -29,7 +29,7 @@ private _frequency = ([_radioId, "getCurrentChannelData"] call acre_sys_data_fnc
 (_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", LLSTRING(ChangeVolume), round (_volume * 100), "%"];
 // Knob pictures, one per position (tools/build_models.py gui step). Only radios with a
 // separate power switch have the power controls; displayCtrl returns null otherwise.
-private _knobImages = getText (([_radioId] call FUNC(getRadioConfig)) >> "trs_knobImages");
+private _knobImages = getText (GVAR(currentGuiConfig) >> "trs_knobImages");
 if (_knobImages != "") then {
     {
         _x params ["_idc", "_knob", "_position"];

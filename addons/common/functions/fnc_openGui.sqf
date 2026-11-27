@@ -22,8 +22,18 @@ params ["_radioId"];
 
 if !([_radioId] call acre_sys_radio_fnc_canOpenRadio) exitWith {false};
 
+// A mounted radio opens the window its rack names for it (e.g. the M3TR in its vehicle mount);
+// otherwise, or if the rack names none (e.g. the MR3000P), the radio's own window.
+private _guiConfig = [_radioId] call FUNC(getRadioConfig);
+private _rackId = [_radioId] call acre_sys_rack_fnc_getRackFromRadio;
+if (_rackId != "") then {
+    private _entry = ([_rackId] call FUNC(getRadioConfig)) >> "trs_radios" >> configName _guiConfig;
+    if (getText (_entry >> "trs_dialog") != "") then {_guiConfig = _entry};
+};
+
 GVAR(currentRadioId) = _radioId;
-createDialog getText (([_radioId] call FUNC(getRadioConfig)) >> "trs_dialog");
+GVAR(currentGuiConfig) = _guiConfig;
+createDialog getText (_guiConfig >> "trs_dialog");
 // Keep CBA keybinds (e.g. PTT) working while the dialog is open
 (findDisplay IDD_RADIO) call (uiNamespace getVariable "CBA_events_fnc_initDisplayCurator");
 [_radioId, true] call acre_sys_radio_fnc_setRadioOpenState;

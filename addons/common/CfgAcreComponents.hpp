@@ -1,5 +1,6 @@
 class CfgAcreComponents {
     class ACRE_BaseRadio;
+    class ACRE_BaseRack;
 
     // Intermediate class so Interfaces below can inherit ACRE_BaseRadio's fallback entries
     class GVAR(radioBase0): ACRE_BaseRadio {
@@ -72,6 +73,47 @@ class CfgAcreComponents {
             class CfgAcreInteractInterface {
                 openGui = QFUNC(openGui);
                 closeGui = QFUNC(closeGui);
+            };
+        };
+    };
+
+    // Base of every TRS vehicle rack. State, initialisation and antenna handling are ACRE2's own
+    // rack functions (as its VRC racks use them); mounting is ours. A rack inherits this and sets
+    // its name, connectors[] ({"Antenna", ...}, {"Radio", CONNECTOR_TRS_RACK}), default antenna and
+    // a class trs_radios with one class per radio it takes, named after the radio, holding:
+    //   transmitPower   - transmit power in mW of that radio while mounted
+    //   trs_dialog      - optional window for that radio while mounted (default: its own)
+    //   trs_knobImages  - knob pictures of that window, like the radios'
+    class GVAR(rackBase0): ACRE_BaseRack {
+        class Interfaces;
+    };
+
+    class GVAR(rackBase): GVAR(rackBase0) {
+        trs_isRack = 1;
+        class trs_radios {};
+
+        class InterfaceClasses {
+            CfgAcreDataInterface = "DefaultRackInterface";
+            CfgAcreInteractInterface = "DefaultRadioInterface";
+            CfgAcreTransmissionInterface = "DefaultRadioInterface";
+            CfgAcrePhysicalInterface = "DefaultRadioInterface";
+        };
+
+        class Interfaces: Interfaces {
+            class CfgAcreDataInterface {
+                getState = "acre_sys_rack_fnc_getState";
+                setState = "acre_sys_rack_fnc_setState";
+                handleComponentMessage = "acre_sys_data_fnc_noApiSystemFunction";
+
+                initializeComponent = "acre_sys_rack_fnc_initializeRack";
+
+                attachComponent = "acre_sys_rack_fnc_attachComponent";
+                // ACRE2's system handler does the detaching; an empty entry skips the rack-specific
+                // call instead of logging a "not defined" warning on every unmount
+                detachComponent = "";
+                mountableRadio = QFUNC(rackMountableRadio);
+                mountRadio = QFUNC(rackMountRadio);
+                unmountRadio = QFUNC(rackUnmountRadio);
             };
         };
     };

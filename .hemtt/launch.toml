@@ -1,5 +1,7 @@
 [default]
+mission = "trs_test.VR"
 workshop = [
     "450814997",  # CBA_A3
     "751965892",  # ACRE2
+    "463939057",  # ACE3 (ACRE2's rack interaction needs it)
 ]

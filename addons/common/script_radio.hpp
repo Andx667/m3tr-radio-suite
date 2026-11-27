@@ -4,6 +4,12 @@
 #define CONNECTOR_TNC 1
 #define CONNECTOR_BNC 2
 #define CONNECTOR_U_283 3
+// Our own type for the radio-to-rack connection. ACRE2 only connects matching types, so our
+// radios and racks never mix with ACRE2's (whose types go up to 10).
+#define CONNECTOR_TRS_RACK 100
+// Connector indexes: the rack's "Radio" connector and the radio's "Vehicle" connector
+#define RACK_CONNECTOR_RADIO 1
+#define RADIO_CONNECTOR_RACK 2
 
 // Every radio dialog uses the same IDD and IDCs, so one set of functions drives them all.
 
