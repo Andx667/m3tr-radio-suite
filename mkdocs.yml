@@ -12,9 +12,9 @@ theme:
   # TEMPLATE: "classic" keeps the Material look, Zensical's default is a newer one.
   variant: classic
   language: en
-  # TEMPLATE: once img/icon.png exists, copy it to docs/icon.png and add
-  #   logo: icon.png
-  #   favicon: icon.png
+  # docs/icon.png is rendered by tools/promo/build_promo.py (mod_logo)
+  logo: icon.png
+  favicon: icon.png
   icon:
     repo: fontawesome/brands/github
   palette:

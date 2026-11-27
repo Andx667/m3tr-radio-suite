@@ -4,7 +4,7 @@ Loads the scene items from the source entities, places them on a table and rende
 Takes one JSON file after "--": items (name -> parts, as in build_models.py), place
 ([item, location, rotation in degrees]; items rest on the table, location z lifts them),
 lights ([name, location, target, watts, size, colour]), camera (loc, target, lens, fstop,
-focus), size, samples, world, exposure and out.
+focus), size, samples, world, exposure, transparent (no table or background) and out.
 """
 import json
 import math
@@ -95,6 +95,10 @@ nt.links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
 nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
 bsdf.inputs["Roughness"].default_value = 0.45
 table.data.materials.append(mat)
+# Transparent shots (the mod logo): no table, no background
+if job.get("transparent"):
+    table.hide_render = True
+    scene.render.film_transparent = True
 
 # World: near black
 world = bpy.data.worlds.new("promo")
@@ -163,6 +167,7 @@ except TypeError:
     pass
 scene.view_settings.exposure = job.get("exposure", 0)
 scene.render.image_settings.file_format = "PNG"
+scene.render.image_settings.color_mode = "RGBA"
 scene.render.filepath = job["out"]
 bpy.ops.render.render(write_still=True)
 print("PROMO done", job["out"])
