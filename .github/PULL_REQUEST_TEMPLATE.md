@@ -5,8 +5,6 @@
 
 ## Important
 
-<!-- TEMPLATE: relative links don't resolve in the PR-compose preview, so this needs
-     an absolute URL; replace tactical-radio-suite with the repo slug per SETUP.md -->
 - [ ] [Development Guidelines](https://github.com/Andx667/tactical-radio-suite/blob/main/.github/CONTRIBUTING.md) are read, understood and applied.
 - [ ] Title of this PR uses our standard template `Component - Add|Fix|Improve|Change|Remove {changes}`.
 
