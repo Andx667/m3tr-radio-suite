@@ -5,7 +5,7 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
 - **Prefix**: `trs` (globals `trs_<component>_*`, classnames `trs_*`)
 - **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/tactical-radio-suite/>)
 - **Hard dependencies**: CBA_A3, ACRE2
-- **Assets**: based on "R&S Military radio" by ~D-Try~ (Sketchfab, CC BY 4.0) — credit required wherever the mod is published. The model depicts the Rohde & Schwarz MR3000P (handheld) and M3TR (manpack/vehicle transceiver, with a shock-mounted vehicle installation and amplifier/filter unit); in-game names stay generic unless decided otherwise.
+- **Assets**: based on "R&S Military radio" by ~D-Try~ (Sketchfab, CC BY 4.0) — credit required wherever the mod is published. The model depicts the Rohde & Schwarz MR3000P (handheld) and M3TR (manpack/vehicle transceiver, with a shock-mounted vehicle installation and amplifier/filter unit); in-game names use these real-world names, matching ACRE2 (e.g. AN/PRC-152).
 
 ## Guiding principles
 

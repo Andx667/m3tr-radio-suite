@@ -78,3 +78,4 @@ markdown_extensions:
 # TEMPLATE: add one page per addon or feature
 nav:
   - Home: index.md
+  - MR3000P: mr3000p.md
