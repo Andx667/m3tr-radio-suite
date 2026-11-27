@@ -26,6 +26,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * MR3000P, M3TR - Add optional batteries that drain while the radio is on, with battery life settings and swapping through ACE3 interaction (#13) by Andx
 * M3TR - Add the M3TR Radio Station, a placeable M3TR in its vehicle mount that anyone next to it can use (#15) by Andx
 * MR3000P, M3TR - Add displays like the real radios' (RX/TX, battery, signal, power) and clickable keys; up and down change the channel (#20) by Andx
+* Main - Add the mod's logo and launcher picture (#21) by Andx
 
 ### Changed
 

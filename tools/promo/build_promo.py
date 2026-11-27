@@ -6,7 +6,8 @@ Run from the repository root:
 
 Builds the tabletop scene in Blender (scene.py) from the same source entities and parts as
 tools/build_models.py, so the images follow model changes. Shots and the scene layout are in
-shots.json; shots with a "title" get the mod name drawn on. Needs Blender (see
+shots.json; shots with a "title" get the mod name drawn on, shots with a "paa" are written as that PAA
+for mod.cpp (logo and picture; the transparent logo also as docs/icon.png for the docs site). Needs Blender (see
 build_models.py) and Pillow; the title font is Windows' Bahnschrift.
 """
 
@@ -98,9 +99,23 @@ def main(names):
         for name in names or spec["shots"]:
             shot = dict(spec["shots"][name])
             title_spec = shot.pop("title", None)
+            paa = shot.pop("paa", None)
             image = render(name, spec["scene"], shot, tmp)
             if title_spec:
                 title(image, title_spec)
+            if paa:
+                # For the game (mod.cpp): PAA, cropped to the radio and padded square if transparent
+                if shot.get("transparent"):
+                    image = image.crop(image.getchannel("A").getbbox())
+                    side = max(image.size)
+                    square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+                    square.paste(image, ((side - image.width) // 2, (side - image.height) // 2))
+                    image = square.resize((512, 512), Image.LANCZOS)
+                    image.save(os.path.join(bm.ROOT, "docs", "icon.png"))
+                png = os.path.join(tmp, f"{name}_paa.png")
+                image.save(png)
+                bm.to_paa(png, os.path.join(IMG, paa))
+                continue
             path = os.path.join(IMG, f"{name}.jpg")
             # The Workshop takes preview images up to 1 MB
             image.convert("RGB").save(path, quality=90)
