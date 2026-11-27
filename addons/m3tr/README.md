@@ -10,7 +10,7 @@ The M3TR manpack transceiver. In-game names use the real radio names, as ACRE2 d
 - Pack radio (`isPackRadio = 1`), so other players can use it through ACRE2's external radio use. 20 W transmit power, like ACRE2's AN/PRC-117F.
 - Antenna: connector 0 is TNC with ACRE2's `ACRE_123CM_VHF_TNC` (the AN/PRC-117F whip) as the default component, until the M3TR whip becomes an ACRE2 component.
 - Same channel plan as the MR3000P, so both are in the same net by default.
-- Vehicle rack `ACRE_TRS_VEHICLE` (`RACK_CLASS`, `CfgAcreComponents.hpp` and `CfgVehicles.hpp`), for both radios, with ACRE2's vehicle antenna. Its `trs_radios` entries: the M3TR in its vehicle installation at 50 W, the MR3000P in a vehicle adapter at 10 W. It lives in this addon because of the M3TR's vehicle window. A mounted M3TR opens `RscVehicleDialog.hpp`: a wide (2:1) picture of the radio in the VT3050C mount with the amplifier, from `tools/build_models.py --only gui m3tr_vehicle` (`gui_layout_vehicle.hpp`, `data/ui/knobs_vehicle/`). Same knobs and angles as the radio's own window.
+- Vehicle rack `ACRE_TRS_VEHICLE` (`RACK_CLASS`, `CfgAcreComponents.hpp` and `CfgVehicles.hpp`), for both radios, with ACRE2's vehicle antenna. Its `trs_radios` entries: the M3TR in the rack's VT3050C mount with amplifier at 50 W, the MR3000P in a vehicle adapter at 10 W. It lives in this addon because of the M3TR's vehicle window. A mounted M3TR opens `RscVehicleDialog.hpp`: a wide (2:1) picture of the radio in the VT3050C mount with the amplifier, from `tools/build_models.py --only gui m3tr_vehicle` (`gui_layout_vehicle.hpp`, `data/ui/knobs_vehicle/`). Same knobs and angles as the radio's own window.
 
 ### Radio window
 

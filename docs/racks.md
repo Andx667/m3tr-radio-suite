@@ -14,7 +14,7 @@ One rack, `ACRE_TRS_VEHICLE` ("Vehicle Radio Rack"), takes either radio:
 
 | Mounted radio | Transmit power | Radio window |
 |---|---|---|
-| M3TR (`ACRE_TRS_M3TR`), in its vehicle installation | 50 W | The M3TR in its vehicle mount, next to the amplifier |
+| M3TR (`ACRE_TRS_M3TR`), in the rack's mount with amplifier | 50 W | The M3TR in its vehicle mount, next to the amplifier |
 | MR3000P (`ACRE_TRS_MR3000P`), in a vehicle adapter | 10 W | The MR3000P's normal window |
 
 The rack uses ACRE2's vehicle antenna. A radio taken out of the rack goes back to its own power (M3TR 20 W, MR3000P 5 W) and antenna.
@@ -76,4 +76,4 @@ The rack arguments are ACRE2's: rack class, name, short name, radio removable, a
 
 - Mount and unmount radios through ACE3's interaction menu, as with ACRE2's racks.
 - From an allowed seat, use the rack's radio like your own: select it, open it with ACRE2's *Open radio* key and talk with PTT.
-- The M3TR opens a wide window showing it in its vehicle installation. Its knobs work like in the M3TR window.
+- The M3TR opens a wide window showing it in the rack's vehicle mount. Its knobs work like in the M3TR window.

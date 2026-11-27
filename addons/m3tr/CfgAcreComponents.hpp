@@ -32,8 +32,8 @@ class CfgAcreComponents {
         trs_volumeIsPower = 0;
     };
 
-    // Vehicle rack for both radios, with the vehicle antenna. The M3TR goes in its vehicle
-    // installation (VT3050C mount with amplifier, 50 W) and opens a window showing it in the mount;
+    // Vehicle rack for both radios, with the vehicle antenna. The M3TR goes in the rack's VT3050C
+    // mount with amplifier (50 W) and opens a window showing it in the mount;
     // the MR3000P goes in a vehicle adapter (10 W, no model) and opens its normal window.
     class RACK_CLASS: EGVAR(common,rackBase) {
         name = CSTRING(Vehicle_DisplayName);
