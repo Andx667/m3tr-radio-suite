@@ -12,7 +12,7 @@
         <img src="https://img.shields.io/steam/downloads/0.svg?style=flat-square&label=Downloads" alt="Tactical Radio Suite Downloads">
     </a>
     <a href="https://github.com/Andx667/tactical-radio-suite/blob/main/LICENSE">
-        <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="Tactical Radio Suite License">
+        <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Tactical Radio Suite License">
     </a>
     <br>
     <img src="https://img.shields.io/github/actions/workflow/status/Andx667/tactical-radio-suite/check.yml?style=flat-square&label=Check" alt="Check">
@@ -45,4 +45,4 @@ Radio, antenna, battery and accessory models: [R&S Military radio](https://sketc
 
 ## License
 
-Tactical Radio Suite is licensed under [MIT](./LICENSE).
+Tactical Radio Suite is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The models and textures are based on assets licensed CC BY 4.0, see [Credits](#credits).

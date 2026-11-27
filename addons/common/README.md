@@ -62,7 +62,7 @@ ACRE2 has no public API for implementing radios; its own guide ("Creating New Ra
 - Racks: `acre_sys_rack_fnc_getRackFromRadio`, `getMountedRadio`, and in config `getState`, `setState`, `initializeRack`, `attachComponent`; `acre_sys_components_fnc_attachComplexComponent`
 - Settings `acre_sys_core_defaultRadioVolume`, `fullDuplex`, `interference`
 
-The code is our own implementation of that interface. ACRE2 is GPL-3.0 and this mod is MIT, so don't copy code from ACRE2's radios or include ACRE2's headers.
+The code is our own implementation of that interface. ACRE2 and this mod are both GPL-3.0; code adapted from ACRE2 keeps its original author in the function header.
 
 ### Batteries
 

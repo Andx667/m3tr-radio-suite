@@ -21,3 +21,8 @@ _prowler setDir 180;
 private _hunter = createVehicle ["B_MRAP_01_F", [4010, 4020, 0], [], 0, "NONE"];
 _hunter setDir 180;
 [_hunter, ["ACRE_TRS_VEHICLE", "TRS", "TRS", true, ["driver", ["cargo", 0]], [], "", [], []], true] call acre_api_fnc_addRackToVehicle;
+
+// Radio station between the two vehicles: its rack sets itself up (trs_common_fnc_initStation),
+// usable on foot with ACE3 interaction on the station > Racks
+private _station = createVehicle ["trs_m3tr_station", [4000, 4012, 0], [], 0, "CAN_COLLIDE"];
+_station setDir 180;

@@ -43,6 +43,7 @@ PREP(getBatteryCharge);
 PREP(getBatteryLife);
 PREP(getCarriedRadios);
 PREP(giveItem);
+PREP(initStation);
 PREP(insertBattery);
 PREP(removeAntenna);
 PREP(removeBattery);
