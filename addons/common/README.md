@@ -79,7 +79,7 @@ The code is our own implementation of that interface. ACRE2 is GPL-3.0 and this 
   - `fnc_updateBattery` stores the charge up to now before anything that changes whether the battery drains (mounting, unmounting).
   - It also runs at PTT up, where it subtracts the transmission's extra drain: `trs_batteryTransmitFactor - 1` times its length.
   - `setOnOffState` is itself an event that runs on every machine, so it updates the radio data directly.
-- **Empty radios:** `getOnOffState` reports a switched-on radio as off while its charge is 0 or it has no battery.
+- **Empty radios:** `getOnOffState` reports a switched-on radio as off while its charge is 0 or it has no battery, except in a rack (vehicle power). A radio class without `trs_battery` gets no `battery` state and no battery life setting, and ignores batteries.
   - So an empty radio goes off on every machine at the same time, without any network message.
   - Switching it on again does nothing until it gets a battery with charge left.
   - The LCD (`renderGui`) shows the charge next to the channel.
@@ -92,3 +92,4 @@ The code is our own implementation of that interface. ACRE2 is GPL-3.0 and this 
 
 - No channel programming on a radio in play; channels come from the preset.
 - No loudspeaker mode, no encryption.
+- Transmit drain is counted at PTT up, so a nearly empty radio finishes its transmission and switches off afterwards.

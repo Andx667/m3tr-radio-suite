@@ -24,7 +24,7 @@ private _picture = getText (configFile >> "CfgMagazines" >> _battery >> "picture
 private _actions = [];
 
 if (_charge >= 0) then {
-    private _action = [QGVAR(remove), format [LLSTRING(RemoveBattery), round (_charge * 100), "%"], _picture, {
+    private _action = [QGVAR(remove), format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"], _picture, {
         params ["", "", "_radioId"];
         [_radioId, ACE_player] call EFUNC(common,removeBattery);
     }, {true}, {}, _radioId] call ace_interact_menu_fnc_createAction;

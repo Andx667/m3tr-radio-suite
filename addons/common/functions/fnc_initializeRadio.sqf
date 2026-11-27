@@ -30,7 +30,11 @@ _radioData setVariable ["volume", acre_sys_core_defaultRadioVolume];
 _radioData setVariable ["radioOn", 1];
 // The fitted antenna, "" when it was taken off (see attachAntenna, removeAntenna)
 _radioData setVariable ["antenna", getText (configFile >> "CfgAcreComponents" >> _baseName >> "trs_antenna")];
-// The battery in it: [item ("" when taken out), charge 0-1, CBA_missionTime of that charge] (see getBatteryCharge)
-_radioData setVariable ["battery", [getText (configFile >> "CfgAcreComponents" >> _baseName >> "trs_battery"), 1, CBA_missionTime]];
+// The battery in it: [item ("" when taken out), charge 0-1, CBA_missionTime of that charge] (see
+// getBatteryCharge). Radios without trs_battery don't use batteries and get no battery state.
+private _battery = getText (configFile >> "CfgAcreComponents" >> _baseName >> "trs_battery");
+if (_battery != "") then {
+    _radioData setVariable ["battery", [_battery, 1, CBA_missionTime]];
+};
 
 [_radioId, "transmissions", []] call acre_sys_data_fnc_setScratchData;

@@ -2,7 +2,8 @@
 /*
  * Author: Andx
  * Returns whether the radio is on. ACRE2 radio interface. With batteries enabled, a radio that is
- * switched on is still off while its battery is empty or taken out.
+ * switched on is still off while its battery is empty or taken out, unless it is in a rack
+ * (vehicle power). Radios without trs_battery have no "battery" state and ignore batteries.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -22,5 +23,5 @@
 params ["_radioId", "", "", "_radioData"];
 
 private _on = _radioData getVariable ["radioOn", 0];
-if (_on == 0 || {!GVAR(batteries)}) exitWith {_on};
+if (_on == 0 || {!GVAR(batteries)} || {isNil {_radioData getVariable "battery"}} || {(_radioData getVariable ["rackPower", 0]) > 0}) exitWith {_on};
 parseNumber (([_radioId, _radioData] call FUNC(getBatteryCharge)) > 0)

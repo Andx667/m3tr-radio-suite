@@ -3,7 +3,8 @@
  * Author: Andx
  * Stores a radio's current battery charge in its (synced) radio data. Called before anything that
  * changes whether the battery drains (switching on or off, mounting in a rack) and at the end of a
- * transmission, which drains extra. Does nothing while batteries are disabled.
+ * transmission, which drains extra (not in a rack: vehicle power). Does nothing while batteries are
+ * disabled.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -26,5 +27,7 @@ private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc
 if (isNil "_charge" || {_charge < 0}) exitWith {};
 
 private _battery = ([_radioId, "getState", "battery"] call acre_sys_data_fnc_dataEvent) select 0;
+private _rackPower = [_radioId, "getState", "rackPower"] call acre_sys_data_fnc_dataEvent;
+if (!isNil "_rackPower" && {_rackPower > 0}) then {_extra = 0};
 _charge = (_charge - _extra / ([_radioId] call FUNC(getBatteryLife))) max 0;
 [_radioId, "setState", ["battery", [_battery, _charge, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;

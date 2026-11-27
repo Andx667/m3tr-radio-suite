@@ -11,7 +11,8 @@
     true
 ] call CBA_fnc_addSetting;
 
-// Battery life per radio, default from its config (real-life value). Read by fnc_getBatteryLife.
+// Battery life per radio with a battery, default from its config (real-life value). Read by
+// fnc_getBatteryLife.
 {
     private _radio = configName _x;
     [
@@ -25,4 +26,4 @@
         [0.1, 48, getNumber (_x >> "trs_batteryLife"), 1],
         1
     ] call CBA_fnc_addSetting;
-} forEach GVAR(radioClasses);
+} forEach (GVAR(radioClasses) select {getText (_x >> "trs_battery") != ""});
