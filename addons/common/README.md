@@ -13,9 +13,10 @@ The ACRE2 radio implementation shared by all TRS radios (MR3000P, M3TR). A radio
    - `trs_transmitPower`: transmit power in mW for its presets
    - `trs_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
    - `trs_knobImages`: format string for its knob pictures (`%1` knob, `%2` position), usually `QPATHTOF(data\ui\knobs\%1_%2_ca.paa)`
+   - `trs_battery`, `trs_batteryLife`, `trs_batteryTransmitFactor`: its battery, see *Batteries*
 4. Dialog: inherits `trs_common_RadioDialog`, with a picture and `trs_common_DisplayLine` / `trs_common_Knob` controls placed from the radio's generated `gui_layout.hpp`. All radio dialogs share the IDD and IDCs in `script_radio.hpp` (`IDC_CHANNEL`, `IDC_VOLUME`, `IDC_POWER`, ...); a radio only adds the controls it has.
 
-`XEH_preInit` registers the presets of every `CfgAcreComponents` class with `trs_isRadio = 1`, so radio addons need no scripts.
+`XEH_preInit` registers the presets of every `CfgAcreComponents` class with `trs_isRadio = 1` and adds its battery life setting, so radio addons need no scripts.
 
 ### Radio data and presets
 
@@ -62,6 +63,30 @@ ACRE2 has no public API for implementing radios; its own guide ("Creating New Ra
 - Settings `acre_sys_core_defaultRadioVolume`, `fullDuplex`, `interference`
 
 The code is our own implementation of that interface. ACRE2 is GPL-3.0 and this mod is MIT, so don't copy code from ACRE2's radios or include ACRE2's headers.
+
+### Batteries
+
+- **Settings:** batteries are opt-in.
+  - `trs_common_batteries` turns them on. It's global and needs a mission restart.
+  - Each radio gets its own battery life setting, `trs_common_batteryLife_<radio class>`, in hours. They're added in `initSettings.inc.sqf`, with the radio's `trs_batteryLife` as the default.
+- **Radio config:** `trs_battery` (its battery item), `trs_batteryLife` (hours) and `trs_batteryTransmitFactor` (how many times faster transmitting drains).
+- **Battery items:** a battery item is a magazine (`CfgMagazines`, `count = 100`) whose round count is its charge in percent. So each battery keeps its own charge in inventories and containers, and Arma syncs it.
+- **Charge, without ticking:**
+  - Radio data `battery` holds `[item, charge 0-1, CBA_missionTime]`, with the item `""` when the battery is taken out. The charge is the one at that time.
+  - `fnc_getBatteryCharge` works out the current charge. A radio that is on, not in a rack (`rackPower`) and has a battery drains `1 / life` per second.
+  - `getState "batteryCharge"` returns that charge (-1 without a battery), so other code doesn't need the radio data.
+- **Keeping machines in step:** ACRE2 replays data events on every machine, so the battery state is one `setState` value computed on the machine that changes it.
+  - `fnc_updateBattery` stores the charge up to now before anything that changes whether the battery drains (mounting, unmounting).
+  - It also runs at PTT up, where it subtracts the transmission's extra drain: `trs_batteryTransmitFactor - 1` times its length.
+  - `setOnOffState` is itself an event that runs on every machine, so it updates the radio data directly.
+- **Empty radios:** `getOnOffState` reports a switched-on radio as off while its charge is 0 or it has no battery.
+  - So an empty radio goes off on every machine at the same time, without any network message.
+  - Switching it on again does nothing until it gets a battery with charge left.
+  - The LCD (`renderGui`) shows the charge next to the channel.
+- **Notification:** `fnc_checkBatteries` runs every 10 s on clients while batteries are enabled. It notifies the player once when one of their radios (`acre_api_fnc_getCurrentRadioList`) runs empty while switched on.
+- **Swapping:** `fnc_insertBattery` and `fnc_removeBattery` swap the radio's battery with one from the unit's inventory.
+  - The swap actions live in the `batteries` addon.
+  - To remove a magazine with a given round count, they use `addMagazineAmmoCargo` with -1 on the container that holds it.
 
 ## Known limits
 

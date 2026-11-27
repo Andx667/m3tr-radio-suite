@@ -23,4 +23,6 @@ params ["_rackId", "", "_radioId"];
 
 private _radioClass = configName ([_radioId] call FUNC(getRadioConfig));
 private _power = getNumber (([_rackId] call FUNC(getRadioConfig)) >> "trs_radios" >> _radioClass >> "transmitPower");
+// A racked radio runs on vehicle power: store the battery charge up to now
+[_radioId] call FUNC(updateBattery);
 [_radioId, "setState", ["rackPower", _power]] call acre_sys_data_fnc_dataEvent;

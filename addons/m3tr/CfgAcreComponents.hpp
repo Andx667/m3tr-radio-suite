@@ -27,6 +27,11 @@ class CfgAcreComponents {
 
         trs_dialog = QGVAR(RadioDialog);
         trs_antenna = QGVAR(antenna);
+        trs_battery = QGVAR(battery);
+        // Battery life in hours while switched on (about 12 h in real life); transmitting
+        // drains this many times faster
+        trs_batteryLife = 12;
+        trs_batteryTransmitFactor = 8;
         // 20 W, like ACRE2's AN/PRC-117F
         trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         trs_transmitPower = 20000;

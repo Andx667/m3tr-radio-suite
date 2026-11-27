@@ -3,7 +3,7 @@
 A military manpack VHF transceiver on its battery, with a long antenna, working as an ACRE2 radio.
 
 !!! note "In development"
-    The M3TR works as an ACRE2 radio with preset channels. Batteries and channel programming come later.
+    The M3TR works as an ACRE2 radio with preset channels. Channel programming comes later.
 
 ## Using the radio
 
@@ -63,10 +63,11 @@ They are available in the Arsenal and can be added to units and containers by sc
 
 ```sqf
 player addItem "ACRE_TRS_M3TR";
-_crate addItemCargoGlobal ["trs_m3tr_battery", 4];
+_crate addMagazineCargoGlobal ["trs_m3tr_battery", 4];
+player addMagazine ["trs_m3tr_battery", 50]; // a half-charged battery
 ```
 
-The radio comes with its antenna fitted; spare antennas can be swapped in with ACE3, see [Antennas](antennas.md). The battery is a separate item for now.
+The radio comes with its antenna fitted; spare antennas can be swapped in with ACE3, see [Antennas](antennas.md). It also comes with a full battery; batteries only drain when enabled in the settings, see [Batteries](batteries.md). A battery is a magazine whose round count is its charge in percent.
 
 ## Placing it
 

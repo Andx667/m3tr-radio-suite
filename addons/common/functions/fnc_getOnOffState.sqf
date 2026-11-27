@@ -1,7 +1,8 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Returns whether the radio is on. ACRE2 radio interface.
+ * Returns whether the radio is on. ACRE2 radio interface. With batteries enabled, a radio that is
+ * switched on is still off while its battery is empty or taken out.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -18,6 +19,8 @@
  * Public: No
  */
 
-params ["", "", "", "_radioData"];
+params ["_radioId", "", "", "_radioData"];
 
-_radioData getVariable ["radioOn", 0]
+private _on = _radioData getVariable ["radioOn", 0];
+if (_on == 0 || {!GVAR(batteries)}) exitWith {_on};
+parseNumber (([_radioId, _radioData] call FUNC(getBatteryCharge)) > 0)
