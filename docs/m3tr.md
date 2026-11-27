@@ -3,7 +3,7 @@
 A military manpack VHF transceiver on its battery, with a long whip antenna, working as an ACRE2 radio.
 
 !!! note "In development"
-    The M3TR works as an ACRE2 radio with preset channels. Detachable antennas, batteries, channel programming and vehicle racks come later.
+    The M3TR works as an ACRE2 radio with preset channels. Batteries and channel programming come later.
 
 ## Using the radio
 
@@ -66,7 +66,7 @@ player addItem "ACRE_TRS_M3TR";
 _crate addItemCargoGlobal ["trs_m3tr_battery", 4];
 ```
 
-The battery and antenna are separate items for now. Fitting them to the radio comes later; until then the radio uses ACRE2's 1.23 m VHF whip for its range.
+The radio comes with its whip fitted; spare antennas can be swapped in with ACE3, see [Antennas](antennas.md). The battery is a separate item for now.
 
 ## Placing it
 

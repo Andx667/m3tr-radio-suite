@@ -40,9 +40,15 @@ Knobs turn by swapping pictures: each knob has a picture control (`IDC_CHANNEL_P
 - A rack is a `CfgAcreComponents` class inheriting `trs_common_rackBase` plus a `CfgVehicles` class (base `ACRE_BaseRack`) with `TRS_RADIO_IDS`, named `ACRE_TRS_<RADIO>_VEHICLE`. It sets `connectors[]` (`{"Antenna", ...}`, `{"Radio", CONNECTOR_TRS_RACK}` at index 1), a default antenna and a `trs_radios` class with one class per radio it takes (named after the radio): `transmitPower` and optionally `trs_dialog` / `trs_knobImages` for that radio's window while mounted.
 - Radios have a `{"Vehicle", CONNECTOR_TRS_RACK}` connector at index 2. `CONNECTOR_TRS_RACK` (100) is our own type: ACRE2 only connects equal types, so our radios and ACRE2's racks never mix.
 - State, initialisation and antenna handling are ACRE2's rack functions, wired in `trs_common_rackBase` like ACRE2's VRC racks. `fnc_rackMountableRadio`, `fnc_rackMountRadio` and `fnc_rackUnmountRadio` are ours: mounting connects the rack's radio connector to the radio (so it transmits through the rack's antenna) and sets the radio's synced `rackPower` state; unmounting clears it.
-- Power: ACRE2's signal code reads `power` from the channel data. The channel hashes are synced radio data and must stay as they are, so `fnc_applyRackPower` gives a mounted radio local copies with the rack's power, cached per channel in scratch data.
+- Power: ACRE2's signal code reads `power` from the channel data. The channel hashes are synced radio data and must stay as they are, so `fnc_applyTransmitPower` gives a mounted radio (and one without an antenna) local copies with the right power, cached per channel in scratch data.
 - Window: `fnc_openGui` opens the `trs_dialog` of the rack's entry for the mounted radio if it has one, otherwise the radio's own. So one rack can show the M3TR in its vehicle mount and the MR3000P in its normal window. `GVAR(currentGuiConfig)` remembers which, for the knob pictures.
 - No rack is added to any vehicle by default; vehicle configs (`AcreRacks`) and missions (`acre_api_fnc_addRackToVehicle`) add them. ACRE2's rack interaction needs ACE3's interaction menu; that's ACRE2's requirement, our code doesn't use ACE.
+
+### Antennas
+
+- Each radio's own antenna (`trs_antenna`) is a class that is both the inventory item (`CfgWeapons`) and an ACRE2 antenna component (`CfgAcreComponents`, `trs_isAntenna = 1`), and its default component on connector 0. Gain data is ACRE2's, referenced by path. All TRS antennas are TNC like the radios' antenna connectors, so any fits any radio.
+- Radio data `antenna`: the fitted antenna, `""` when taken off. `fnc_attachAntenna` (item from inventory, force-attached to connector 0 with `attachSimpleComponent`) and `fnc_removeAntenna` (item back to the unit, or the ground via `fnc_giveItem`) change it. The swap actions live in `compat_ace`.
+- Without an antenna the ACRE2 component stays on the connector, because ACRE2's signal code needs one. Instead the radio transmits with `NO_ANTENNA_POWER` (`fnc_applyTransmitPower`) and its receiver loses `NO_ANTENNA_RX_PENALTY` dB (`fnc_handleMultipleTransmissions`): a very short range radio. A racked radio uses the rack's antenna and power, so a missing antenna doesn't matter there.
 
 ### ACRE2 internals used
 
@@ -51,6 +57,7 @@ ACRE2 has no public API for implementing radios; its own guide ("Creating New Ra
 - `acre_sys_data_fnc_dataEvent`, `guiDataEvent`, `guiInteractEvent`, `getPresetData`, `registerRadioPreset`, `getScratchData`, `setScratchData`
 - `acre_sys_radio_fnc_canOpenRadio`, `setRadioOpenState`, `canUnitTransmit`, `canUnitReceive`, `playRadioSound`, `getRadioObject`
 - `acre_sys_sounds_fnc_loadSound`, `playSound`; `acre_main_fnc_fastHashCreate`, `fastHashCopy`
+- Antennas: `acre_sys_components_fnc_attachSimpleComponent`; gain files under `\idi\acre\addons\sys_antenna\binary\`
 - Racks: `acre_sys_rack_fnc_getRackFromRadio`, `getMountedRadio`, and in config `getState`, `setState`, `initializeRack`, `attachComponent`; `acre_sys_components_fnc_attachComplexComponent`
 - Settings `acre_sys_core_defaultRadioVolume`, `fullDuplex`, `interference`
 

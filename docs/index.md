@@ -10,6 +10,6 @@ The project is entirely open-source and any contributions are welcome.
 ## Features
 
 - Handheld radio for ACRE2 (in development)
-- Swappable antennas (in development)
+- Swappable antennas (with ACE3)
 - Usable batteries (in development)
 - Rack-mounted vehicle and station radio (in development)

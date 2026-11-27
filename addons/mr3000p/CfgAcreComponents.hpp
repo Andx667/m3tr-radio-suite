@@ -1,4 +1,5 @@
 class CfgAcreComponents {
+    class ACRE_BaseAntenna;
     class EGVAR(common,radioBase);
 
     class RADIO_CLASS: EGVAR(common,radioBase) {
@@ -17,15 +18,28 @@ class CfgAcreComponents {
             // Connects to a TRS vehicle rack (RADIO_CONNECTOR_RACK)
             {"Vehicle", CONNECTOR_TRS_RACK}
         };
-        // ACRE2's 1 m VHF whip until the MR3000P antennas are ACRE2 components
+        // Its own antenna, which can be swapped (trs_antenna)
         defaultComponents[] = {
-            {0, "ACRE_100CM_VHF_TNC"}
+            {0, QGVAR(antenna)}
         };
 
         trs_dialog = QGVAR(RadioDialog);
+        trs_antenna = QGVAR(antenna);
         trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         trs_transmitPower = 5000;
         // The MR3000P has no separate power switch: volume all the way down is off
         trs_volumeIsPower = 1;
+    };
+
+    // Short flexible antenna (about 0.42 m). Gain: ACRE2's SEM-52 short antenna (0.4 m, 30-90 MHz).
+    // Same name as the inventory item. TNC like both radios' antenna connectors, so it fits either.
+    class GVAR(antenna): ACRE_BaseAntenna {
+        name = CSTRING(Antenna_DisplayName);
+        shortName = "MR3000P";
+        connector = CONNECTOR_TNC;
+        height = 0.42;
+        binaryGainFile = "\idi\acre\addons\sys_antenna\binary\sem52_short_gain.aba";
+        compatibleRadios[] = {"ACRE_TRS_MR3000P", "ACRE_TRS_M3TR"};
+        trs_isAntenna = 1;
     };
 };

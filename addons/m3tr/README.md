@@ -8,7 +8,7 @@ The M3TR manpack transceiver. In-game names use the real radio names, as ACRE2 d
 
 - `ACRE_TRS_M3TR` (`RADIO_CLASS`) is the radio item (`CfgWeapons.hpp`) and ACRE2 component (`CfgAcreComponents.hpp`). The radio logic is in `trs_common`; see [its README](../common/README.md) for how it works and why the classname starts with `ACRE`.
 - Pack radio (`isPackRadio = 1`), so other players can use it through ACRE2's external radio use. 20 W transmit power, like ACRE2's AN/PRC-117F.
-- Antenna: connector 0 is TNC with ACRE2's `ACRE_123CM_VHF_TNC` (the AN/PRC-117F whip) as the default component, until the M3TR whip becomes an ACRE2 component.
+- Antenna: connector 0 is TNC with its own whip `trs_m3tr_antenna` as default component and `trs_antenna`. That class is both the inventory item and an ACRE2 antenna component (`CfgAcreComponents.hpp`, 0.75 m, gain from ACRE2's SEM-52 long antenna). It fits the MR3000P too.
 - Same channel plan as the MR3000P, so both are in the same net by default.
 - Vehicle rack `ACRE_TRS_VEHICLE` (`RACK_CLASS`, `CfgAcreComponents.hpp` and `CfgVehicles.hpp`), for both radios, with ACRE2's vehicle antenna. Its `trs_radios` entries: the M3TR in the rack's VT3050C mount with amplifier at 50 W, the MR3000P in a vehicle adapter at 10 W. It lives in this addon because of the M3TR's vehicle window. A mounted M3TR opens `RscVehicleDialog.hpp`: a wide (2:1) picture of the radio in the VT3050C mount with the amplifier, from `tools/build_models.py --only gui m3tr_vehicle` (`gui_layout_vehicle.hpp`, `data/ui/knobs_vehicle/`). Same knobs and angles as the radio's own window.
 
@@ -35,5 +35,5 @@ The M3TR manpack transceiver. In-game names use the real radio names, as ACRE2 d
 - No Eden preview image (`editorPreview`).
 - No named selections or animations yet.
 - The power switch is on/off only; the RX (receive-only) position isn't simulated.
-- The antenna and battery items aren't connected to the radio yet; the radio uses ACRE2's 1.23 m whip.
+- The battery item isn't connected to the radio yet.
 - The source didn't record where the antenna was mounted. The position comes from matching the 40 mm spacing of the whip and cap to the two connectors at the -X end.
