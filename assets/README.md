@@ -1,0 +1,68 @@
+# Source assets
+
+Blender sources for the radios, antennas, batteries and accessories. These files are not packed into the mod; addons build their P3Ds and PAAs from them.
+
+## Origin and license
+
+Everything here comes from [R&S Military radio](https://sketchfab.com/3d-models/rs-military-radio-e47a8919a7ae432eb91cc744a287e9f8) by **~D-Try~**, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the author wherever the mod is published (README, Workshop page, docs).
+
+The model depicts two Rohde & Schwarz radios:
+
+- **MR3000P**: handheld radio (its front panel label reads MR3000P)
+- **M3TR**: the larger manpack/vehicle transceiver, plus its shock-mounted vehicle installation with an amplifier/filter unit
+
+## Layout
+
+```
+assets/
+  textures/   original PBR textures from the download, unchanged (baseColor, normal,
+              metallicRoughness, emissive; 2048² or 4096²)
+  entities/   one .blend per entity; materials link ../textures relatively, nothing is packed
+```
+
+Both folders are stored with Git LFS (`git lfs install` before cloning).
+
+## Conventions
+
+- Real-world scale in metres, object scale applied (all objects at scale 1).
+- Origin at the bottom centre of the entity, resting on Z = 0.
+- Front faces **+Y**, which is Arma's forward axis with Arma 3 Object Builder. In Blender, look at the front with *Back* view (Ctrl+Numpad 1).
+- Each entity file has one scene and one collection named `trs_<entity>`, holding an empty `trs_<entity>` that all parts are parented to.
+- Parts keep their original object names (for example `HandheltRadio.010_low.004_HandheltRadio`), so knobs and switches can be traced back to the download and animated later.
+
+## Entities
+
+| File | What it is | Parts | Faces | Size W×D×H (m) | Source objects |
+|---|---|---|---|---|---|
+| `mr3000p_body.blend` | MR3000P handheld without battery and antenna | 23 | 7,461 | 0.103 × 0.044 × 0.186 | upright `HandheltRadio*_low.004` copy, minus the parts below |
+| `mr3000p_battery.blend` | MR3000P battery pack (bottom section of the handheld) | 2 | 260 | 0.076 × 0.041 × 0.062 | `HandheltRadio_low.004`, `HandheltRadio.023_low.004` |
+| `mr3000p_antenna_short.blend` | Short flexible antenna (about 0.42 m) | 1 | 730 | 0.025 × 0.025 × 0.419 | `HandheltRadio.028_low.004` |
+| `m3tr_antenna_whip.blend` | Long whip antenna (about 0.75 m) on its base adapter | 5 | 3,064 | 0.078 × 0.043 × 0.746 | `HandheltRadio.026/.030–.033_low.001` (the copy mounted on the M3TR) |
+| `m3tr_radio.blend` | M3TR transceiver, upright as carried, control panel on top | 48 | 13,438 | 0.352 × 0.125 × 0.374 | `RadioMR300*` copy standing on its battery, without the battery |
+| `m3tr_battery.blend` | M3TR battery box | 5 | 318 | 0.349 × 0.144 × 0.125 | loose `RadioMR300.198–.202` |
+| `vehicle_mount.blend` | Shock-mounted vehicle tray with amplifier/filter unit; includes the `radio_slot` empty | 46 | 23,504 | 0.607 × 0.493 × 0.351 | `RadioAmpfilter*`, `RadioAmpfilter1*` |
+| `handset.blend` | Telephone-style handset with coiled cord | 6 | 4,941 | 0.257 × 0.425 × 0.307 | `Telephone*` |
+| `speaker_mic.blend` | Round speaker-microphone with coiled cord | 8 | 5,054 | 0.403 × 0.477 × 0.400 | `HandRadio*` |
+| `headset.blend` | Headset with cable | 8 | 6,452 | 0.602 × 0.524 × 0.281 | `Headphone*` |
+| `headset_stand.blend` | Headset stand | 1 | 610 | 0.202 × 0.202 × 0.254 | `HeadphoneHolder` |
+
+### Vehicle mount radio slot
+
+`vehicle_mount.blend` has an empty called `radio_slot`. Placing `m3tr_radio` (origin to origin) on it puts the radio in the mount's bay exactly as in the original scene: lying flat, with its control panel flush with the amplifier panel. Use it as the proxy position for the rack model.
+
+### Left out
+
+- The desk (`Table*`).
+- Three more copies of the M3TR and a second MR3000P copy. They duplicate the exported ones in other poses.
+- `HandheltRadio.029`: a loose part about 1 cm across, lying away from both handheld copies.
+
+## Materials
+
+| Material | Textures | Used by |
+|---|---|---|
+| `HandheltRadio` / `HandheltRadio_OFF` | `HandheltRadio_*` (2048², with emissive for the display) | MR3000P body, battery, antennas |
+| `Corpus_high`, `Radio_2`, `Radio_2_ON` | `Corpus_high_*`, `Radio_2_*` (2048², `Radio_2` with emissive) | M3TR radio, M3TR battery |
+| `Ampfilter_First`, `Ampfilter_Second` | `Ampfilter_*` (4096²) | Vehicle mount |
+| `Telephone`, `HandRadio`, `Headphones`, `HeadphoneHolder` | matching textures (4096²) | Accessories |
+
+The `_ON`/`_OFF` materials are the powered and unpowered display variants. They're the obvious candidates for a hidden-selection texture swap when a radio is switched on.

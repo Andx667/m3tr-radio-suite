@@ -39,6 +39,10 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 
 For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md).
 
+## Credits
+
+Radio, antenna, battery and accessory models: [R&S Military radio](https://sketchfab.com/3d-models/rs-military-radio-e47a8919a7ae432eb91cc744a287e9f8) by ~D-Try~, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [assets/README.md](./assets/README.md).
+
 ## License
 
 MOD_TITLE is licensed under [MIT](./LICENSE).
