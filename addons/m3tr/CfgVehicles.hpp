@@ -13,8 +13,8 @@ class CfgVehicles {
     };
 
     // Radio station: the M3TR in its vehicle mount, usable on foot. Its rack is set up by
-    // common's initStation (Extended_Init_EventHandlers below): ACRE2 only does that by itself
-    // for vehicles. The radio can't be taken out because the model always shows it.
+    // common's initStation (InitPost, CfgEventHandlers.hpp): ACRE2 only does that by itself for
+    // vehicles. The radio can't be taken out because the model always shows it.
     class GVAR(station): Items_base_F {
         author = AUTHOR;
         scope = 2;
