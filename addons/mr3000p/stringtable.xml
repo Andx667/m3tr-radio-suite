@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="trs">
     <Package name="mr3000p">
+        <Key ID="STR_trs_mr3000p_Antenna_DescriptionShort">
+            <English>Short flexible antenna for the MR3000P</English>
+        </Key>
+        <Key ID="STR_trs_mr3000p_Antenna_DisplayName">
+            <English>MR3000P Antenna</English>
+        </Key>
+        <Key ID="STR_trs_mr3000p_Battery_DescriptionShort">
+            <English>Battery for the MR3000P</English>
+        </Key>
+        <Key ID="STR_trs_mr3000p_Battery_DisplayName">
+            <English>MR3000P Battery</English>
+        </Key>
+        <Key ID="STR_trs_mr3000p_DescriptionShort">
+            <English>Handheld radio</English>
+        </Key>
         <Key ID="STR_trs_mr3000p_DisplayName">
             <English>MR3000P</English>
         </Key>

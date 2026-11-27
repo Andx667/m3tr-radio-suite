@@ -9,9 +9,10 @@ class CfgPatches {
         // trs_mr3000p provides the whip antenna textures
         requiredAddons[] = {"trs_main", "trs_mr3000p"};
         units[] = {QGVAR(prop)};
-        weapons[] = {};
+        weapons[] = {QUOTE(ADDON), QGVAR(battery), QGVAR(antenna)};
         VERSION_CONFIG;
     };
 };
 
 #include "CfgVehicles.hpp"
+#include "CfgWeapons.hpp"
