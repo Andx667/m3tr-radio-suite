@@ -19,5 +19,5 @@ class CfgVehicles {
         displayName = CSTRING(Vehicle_DisplayName);
     };
 
-    TRS_RADIO_IDS(ACRE_TRS_M3TR_VEHICLE)
+    TRS_RADIO_IDS(ACRE_TRS_VEHICLE)
 };

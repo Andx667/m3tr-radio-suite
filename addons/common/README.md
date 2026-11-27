@@ -37,11 +37,11 @@ Knobs turn by swapping pictures: each knob has a picture control (`IDC_CHANNEL_P
 
 ### Vehicle racks
 
-- A rack is a `CfgAcreComponents` class inheriting `trs_common_rackBase` plus a `CfgVehicles` class (base `ACRE_BaseRack`) with `TRS_RADIO_IDS`, named `ACRE_TRS_<RADIO>_VEHICLE`. It sets `connectors[]` (`{"Antenna", ...}`, `{"Radio", CONNECTOR_TRS_RACK}` at index 1), a default antenna, `trs_mountableRadios[]`, `trs_transmitPower` and optionally `trs_dialog` / `trs_knobImages` for its own radio window.
+- A rack is a `CfgAcreComponents` class inheriting `trs_common_rackBase` plus a `CfgVehicles` class (base `ACRE_BaseRack`) with `TRS_RADIO_IDS`, named `ACRE_TRS_<RADIO>_VEHICLE`. It sets `connectors[]` (`{"Antenna", ...}`, `{"Radio", CONNECTOR_TRS_RACK}` at index 1), a default antenna and a `trs_radios` class with one class per radio it takes (named after the radio): `transmitPower` and optionally `trs_dialog` / `trs_knobImages` for that radio's window while mounted.
 - Radios have a `{"Vehicle", CONNECTOR_TRS_RACK}` connector at index 2. `CONNECTOR_TRS_RACK` (100) is our own type: ACRE2 only connects equal types, so our radios and ACRE2's racks never mix.
 - State, initialisation and antenna handling are ACRE2's rack functions, wired in `trs_common_rackBase` like ACRE2's VRC racks. `fnc_rackMountableRadio`, `fnc_rackMountRadio` and `fnc_rackUnmountRadio` are ours: mounting connects the rack's radio connector to the radio (so it transmits through the rack's antenna) and sets the radio's synced `rackPower` state; unmounting clears it.
 - Power: ACRE2's signal code reads `power` from the channel data. The channel hashes are synced radio data and must stay as they are, so `fnc_applyRackPower` gives a mounted radio local copies with the rack's power, cached per channel in scratch data.
-- Window: `fnc_openGui` opens the rack's `trs_dialog` when the radio is mounted in a rack that has one, otherwise the radio's own. `GVAR(currentGuiConfig)` remembers which, for the knob pictures.
+- Window: `fnc_openGui` opens the `trs_dialog` of the rack's entry for the mounted radio if it has one, otherwise the radio's own. So one rack can show the M3TR in its vehicle mount and the MR3000P in its normal window. `GVAR(currentGuiConfig)` remembers which, for the knob pictures.
 - No rack is added to any vehicle by default; vehicle configs (`AcreRacks`) and missions (`acre_api_fnc_addRackToVehicle`) add them. ACRE2's rack interaction needs ACE3's interaction menu; that's ACRE2's requirement, our code doesn't use ACE.
 
 ### ACRE2 internals used

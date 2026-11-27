@@ -7,5 +7,6 @@
 // The radio item and ACRE2 component. ACRE2 only looks at inventory items whose classname
 // starts with "ACRE", so the radio can't use the trs_ prefix. Battery, antenna and prop keep it.
 #define RADIO_CLASS ACRE_TRS_M3TR
-// Vehicle rack for the radio. Racks are tracked like radios, so the same prefix rule applies.
-#define RACK_CLASS ACRE_TRS_M3TR_VEHICLE
+// The vehicle rack, for both radios. It lives here because the M3TR has the vehicle mount
+// window; the MR3000P addon is a dependency already. Racks follow the radios' prefix rule.
+#define RACK_CLASS ACRE_TRS_VEHICLE

@@ -22,13 +22,13 @@ params ["_radioId"];
 
 if !([_radioId] call acre_sys_radio_fnc_canOpenRadio) exitWith {false};
 
-// A radio mounted in a rack with its own window opens that one (e.g. the M3TR in its vehicle
-// installation); otherwise the radio's own window.
+// A mounted radio opens the window its rack names for it (e.g. the M3TR in its vehicle mount);
+// otherwise, or if the rack names none (e.g. the MR3000P), the radio's own window.
 private _guiConfig = [_radioId] call FUNC(getRadioConfig);
 private _rackId = [_radioId] call acre_sys_rack_fnc_getRackFromRadio;
 if (_rackId != "") then {
-    private _rackConfig = [_rackId] call FUNC(getRadioConfig);
-    if (getText (_rackConfig >> "trs_dialog") != "") then {_guiConfig = _rackConfig};
+    private _entry = ([_rackId] call FUNC(getRadioConfig)) >> "trs_radios" >> configName _guiConfig;
+    if (getText (_entry >> "trs_dialog") != "") then {_guiConfig = _entry};
 };
 
 GVAR(currentRadioId) = _radioId;

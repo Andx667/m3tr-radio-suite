@@ -32,8 +32,9 @@ class CfgAcreComponents {
         trs_volumeIsPower = 0;
     };
 
-    // The M3TR's vehicle installation (VT3050C mount with amplifier): 50 W, vehicle antenna, its own
-    // window showing the radio in the mount.
+    // Vehicle rack for both radios, with the vehicle antenna. The M3TR goes in its vehicle
+    // installation (VT3050C mount with amplifier, 50 W) and opens a window showing it in the mount;
+    // the MR3000P goes in a vehicle adapter (10 W, no model) and opens its normal window.
     class RACK_CLASS: EGVAR(common,rackBase) {
         name = CSTRING(Vehicle_DisplayName);
         connectors[] = {
@@ -44,9 +45,15 @@ class CfgAcreComponents {
         defaultComponents[] = {
             {0, "ACRE_270CM_VEH_BNC"}
         };
-        trs_mountableRadios[] = {QUOTE(RADIO_CLASS)};
-        trs_transmitPower = 50000;
-        trs_dialog = QGVAR(VehicleDialog);
-        trs_knobImages = QPATHTOF(data\ui\knobs_vehicle\%1_%2_ca.paa);
+        class trs_radios {
+            class RADIO_CLASS {
+                transmitPower = 50000;
+                trs_dialog = QGVAR(VehicleDialog);
+                trs_knobImages = QPATHTOF(data\ui\knobs_vehicle\%1_%2_ca.paa);
+            };
+            class ACRE_TRS_MR3000P {
+                transmitPower = 10000;
+            };
+        };
     };
 };

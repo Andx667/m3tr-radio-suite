@@ -1,6 +1,6 @@
 #include "gui_layout_vehicle.hpp"
 
-// Window of an M3TR mounted in its vehicle installation (ACRE_TRS_M3TR_VEHICLE): the radio in the
+// Window of an M3TR mounted in the vehicle rack (ACRE_TRS_VEHICLE): the radio in the
 // VT3050C mount with the amplifier, seen from the front. The picture is twice as wide as high;
 // the box is as large as fits 85 % of the screen height and 95 % of its width.
 #define VBOX_H ((0.85 * safeZoneH) min (0.95 * safeZoneW * pixelH / pixelW / 2))

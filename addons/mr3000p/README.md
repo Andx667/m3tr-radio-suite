@@ -9,7 +9,7 @@ The MR3000P handheld radio. In-game names use the real radio names, as ACRE2 doe
 - `ACRE_TRS_MR3000P` (`RADIO_CLASS`) is the radio item (`CfgWeapons.hpp`) and ACRE2 component (`CfgAcreComponents.hpp`). The radio logic is in `trs_common`; see [its README](../common/README.md) for how it works and why the classname starts with `ACRE`.
 - Antenna: connector 0 is TNC with ACRE2's `ACRE_100CM_VHF_TNC` as the default component, until the MR3000P antennas become ACRE2 components.
 - 5 W transmit power. No separate power switch: `trs_volumeIsPower = 1`, so volume all the way down switches it off.
-- Vehicle rack `ACRE_TRS_MR3000P_VEHICLE` (`RACK_CLASS`): a vehicle adapter, 10 W and ACRE2's vehicle antenna. There's no adapter model in the assets, so a mounted MR3000P opens its normal window.
+- Goes in the vehicle rack `ACRE_TRS_VEHICLE` (defined in the `m3tr` addon) through a vehicle adapter: 10 W and ACRE2's vehicle antenna. There's no adapter model in the assets, so a mounted MR3000P opens its normal window.
 
 ### Radio window
 

@@ -79,21 +79,18 @@ class CfgAcreComponents {
 
     // Base of every TRS vehicle rack. State, initialisation and antenna handling are ACRE2's own
     // rack functions (as its VRC racks use them); mounting is ours. A rack inherits this and sets
-    // its name, connectors[] ({"Antenna", ...}, {"Radio", CONNECTOR_TRS_RACK}), default antenna and:
-    //   trs_mountableRadios[] - radio classes it takes
-    //   trs_transmitPower     - transmit power in mW of a radio mounted in it
-    //   trs_dialog            - optional window for the mounted radio (default: the radio's own)
-    //   trs_knobImages        - knob pictures of that window, like the radios'
+    // its name, connectors[] ({"Antenna", ...}, {"Radio", CONNECTOR_TRS_RACK}), default antenna and
+    // a class trs_radios with one class per radio it takes, named after the radio, holding:
+    //   transmitPower   - transmit power in mW of that radio while mounted
+    //   trs_dialog      - optional window for that radio while mounted (default: its own)
+    //   trs_knobImages  - knob pictures of that window, like the radios'
     class GVAR(rackBase0): ACRE_BaseRack {
         class Interfaces;
     };
 
     class GVAR(rackBase): GVAR(rackBase0) {
         trs_isRack = 1;
-        trs_mountableRadios[] = {};
-        trs_transmitPower = 0;
-        trs_dialog = "";
-        trs_knobImages = "";
+        class trs_radios {};
 
         class InterfaceClasses {
             CfgAcreDataInterface = "DefaultRackInterface";

@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Returns whether a radio can be mounted in a TRS rack: the rack is empty and the radio is in its trs_mountableRadios[]. ACRE2 rack interface.
+ * Returns whether a radio can be mounted in a TRS rack: the rack is empty and has an entry for the radio in its trs_radios class. ACRE2 rack interface.
  *
  * Arguments:
  * 0: Rack ID <STRING>
@@ -25,5 +25,4 @@ if (([_rackId] call acre_sys_rack_fnc_getMountedRadio) != "") exitWith {false};
 private _baseClass = getText (configFile >> "CfgWeapons" >> _radioId >> "acre_baseClass");
 if (_baseClass == "") then {_baseClass = _radioId};
 
-private _mountable = (getArray (([_rackId] call FUNC(getRadioConfig)) >> "trs_mountableRadios")) apply {toLower _x};
-(toLower _baseClass) in _mountable
+isClass (([_rackId] call FUNC(getRadioConfig)) >> "trs_radios" >> _baseClass)
