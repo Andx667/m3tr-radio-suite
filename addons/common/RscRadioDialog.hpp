@@ -1,13 +1,36 @@
 class RscText;
 class RscButton;
+class RscProgress;
 
 // Base controls for the radio dialogs. Each radio's dialog places them from its gui_layout.hpp.
 
-class GVAR(DisplayLine): RscText {
-    style = 2; // ST_CENTER
-    font = "EtelkaMonospacePro";
-    colorText[] = {0.15, 0.18, 0.25, 1};
+// LCD: everything with m3trs_lcd = 1 is hidden while the radio is off. renderGui fills controls
+// that name an m3trs_field from the current menu page (format with m3trs_format, default "%1"):
+// text controls show it, bars (LcdBar) take it as 0-1, segments (m3trs_segment = n) show while
+// it is at least n. Controls without a field are fixed labels.
+class GVAR(LcdText): RscText {
+    m3trs_lcd = 1;
+    m3trs_field = "";
+    m3trs_format = "";
+    m3trs_segment = 0;
+    style = 0; // ST_LEFT
+    font = "LCD14";
+    colorText[] = {0.19, 0.2, 0.36, 1};
+    colorBackground[] = {0, 0, 0, 0};
     shadow = 0;
+};
+class GVAR(LcdSegment): GVAR(LcdText) {
+    colorBackground[] = {0.19, 0.2, 0.36, 1};
+};
+class GVAR(LcdBar): RscProgress {
+    idc = -1; // RscProgress has none
+    m3trs_lcd = 1;
+    m3trs_field = "";
+    m3trs_format = "";
+    m3trs_segment = 0;
+    texture = "#(argb,8,8,3)color(1,1,1,1)";
+    colorFrame[] = {0.19, 0.2, 0.36, 1};
+    colorBar[] = {0.19, 0.2, 0.36, 1};
 };
 
 class GVAR(Knob): RscButton {
@@ -23,9 +46,28 @@ class GVAR(Knob): RscButton {
     shadow = 0;
 };
 
+// Covers the keypad (never a knob, whose button it would hide); onKey finds the key under the mouse
+class GVAR(KeyArea): GVAR(Knob) {
+    idc = IDC_KEYS;
+    colorBackgroundActive[] = {0, 0, 0, 0};
+    onMouseButtonUp = QUOTE(_this call FUNC(onKey));
+};
+// Darkens a key while it is pressed (moved there and faded by onKey)
+class GVAR(KeyPressed): RscText {
+    idc = IDC_KEY_PRESSED;
+    text = "";
+    colorBackground[] = {0, 0, 0, 0.45};
+    fade = 1;
+    x = 0;
+    y = 0;
+    w = 0;
+    h = 0;
+};
+
 class GVAR(RadioDialog) {
     idd = IDD_RADIO;
     movingEnable = 0;
+    m3trs_keys[] = {};
     onLoad = QUOTE(_this call FUNC(renderGui));
     onUnload = "['closeGui'] call acre_sys_data_fnc_guiInteractEvent";
 };

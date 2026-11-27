@@ -28,12 +28,6 @@
         <Key ID="STR_m3trs_common_ChannelDescription">
             <English>Channel %1</English>
         </Key>
-        <Key ID="STR_m3trs_common_DisplayBatteryLow">
-            <English>LOW</English>
-        </Key>
-        <Key ID="STR_m3trs_common_DisplayChannel">
-            <English>CH %1</English>
-        </Key>
         <Key ID="STR_m3trs_common_Off">
             <English>Off</English>
         </Key>

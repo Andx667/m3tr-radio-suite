@@ -1,14 +1,28 @@
 #include "gui_layout.hpp"
 
 class RscPicture;
-class EGVAR(common,DisplayLine);
+class EGVAR(common,LcdText);
+class EGVAR(common,LcdSegment);
+class EGVAR(common,LcdBar);
+class EGVAR(common,KeyArea);
+class EGVAR(common,KeyPressed);
 class EGVAR(common,Knob);
 class EGVAR(common,RadioDialog);
 
 // Positions come from gui_layout.hpp (fractions of the picture box, see common's
 // script_radio.hpp). The region names are written out: the preprocessor doesn't expand
 // pasted macro names.
+#define LCD_BOX_X BOX_X
+#define LCD_BOX_Y BOX_Y
+#define LCD_BOX_W BOX_W
+#define LCD_BOX_H BOX_H
+#define LCD_DISPLAY_X GUI_DISPLAY_X
+#define LCD_DISPLAY_Y GUI_DISPLAY_Y
+#define LCD_DISPLAY_W GUI_DISPLAY_W
+#define LCD_DISPLAY_H GUI_DISPLAY_H
+
 class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
+    m3trs_keys[] = GUI_KEYS;
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
@@ -21,19 +35,15 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     };
 
     class controls {
-        // The LCD covers the display texture, which has a fixed reading baked in.
-        class DisplayChannel: EGVAR(common,DisplayLine) {
-            idc = IDC_DISPLAY_CHANNEL;
-            x = QUOTE(BOX_X + GUI_DISPLAY_X * BOX_W);
-            y = QUOTE(BOX_Y + GUI_DISPLAY_Y * BOX_H);
-            w = QUOTE(GUI_DISPLAY_W * BOX_W);
-            h = QUOTE(GUI_DISPLAY_H * BOX_H / 2);
-            sizeEx = QUOTE(GUI_DISPLAY_H * BOX_H * 0.42);
-            colorBackground[] = {0.741, 0.89, 0.937, 1}; // the LCD in the render
-        };
-        class DisplayFrequency: DisplayChannel {
-            idc = IDC_DISPLAY_FREQUENCY;
-            y = QUOTE(BOX_Y + (GUI_DISPLAY_Y + GUI_DISPLAY_H / 2) * BOX_H);
+        #include "lcd.hpp"
+
+        // Keys: the shade under the invisible key area over the keypad
+        class KeyPressed: EGVAR(common,KeyPressed) {};
+        class Keys: EGVAR(common,KeyArea) {
+            x = QUOTE(BOX_X + GUI_KEYPAD_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_KEYPAD_Y * BOX_H);
+            w = QUOTE(GUI_KEYPAD_W * BOX_W);
+            h = QUOTE(GUI_KEYPAD_H * BOX_H);
         };
 
         // Knob pictures (one per position, set by renderGui) under the invisible knob buttons
@@ -88,3 +98,12 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         };
     };
 };
+
+#undef LCD_BOX_X
+#undef LCD_BOX_Y
+#undef LCD_BOX_W
+#undef LCD_BOX_H
+#undef LCD_DISPLAY_X
+#undef LCD_DISPLAY_Y
+#undef LCD_DISPLAY_W
+#undef LCD_DISPLAY_H

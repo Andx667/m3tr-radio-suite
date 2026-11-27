@@ -17,11 +17,14 @@
 #define NO_ANTENNA_POWER 5
 #define NO_ANTENNA_RX_PENALTY 40
 
-// Battery charge (0-1) below which the LCD shows LOW
+// Battery charge (0-1) below which the battery on the LCD blinks
 #define BATTERY_LOW 0.1
 
 // How often (seconds) a player's radios are checked for an empty battery, for the hint
 #define BATTERY_CHECK_INTERVAL 10
+
+// How often (seconds) the open radio dialog's LCD is updated
+#define LCD_REFRESH_INTERVAL 0.25
 
 // Volume knob step; five steps from off to full
 #define VOLUME_STEP 0.2

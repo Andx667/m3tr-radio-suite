@@ -45,6 +45,8 @@ PREP(getCarriedRadios);
 PREP(giveItem);
 PREP(initStation);
 PREP(insertBattery);
+PREP(menuHome);
+PREP(onKey);
 PREP(removeAntenna);
 PREP(removeBattery);
 PREP(updateBattery);

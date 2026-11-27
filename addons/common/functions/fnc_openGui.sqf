@@ -33,7 +33,14 @@ if (_rackId != "") then {
 
 GVAR(currentRadioId) = _radioId;
 GVAR(currentGuiConfig) = _guiConfig;
+GVAR(menuPage) = "home";
+GVAR(lcdControls) = [];
 createDialog getText (_guiConfig >> "m3trs_dialog");
+// Keep the LCD current (reception, transmission, battery) while the dialog is open
+[{
+    if (isNull findDisplay IDD_RADIO) exitWith {[_this select 1] call CBA_fnc_removePerFrameHandler};
+    [] call FUNC(renderGui);
+}, LCD_REFRESH_INTERVAL] call CBA_fnc_addPerFrameHandler;
 // Keep CBA keybinds (e.g. PTT) working while the dialog is open
 (findDisplay IDD_RADIO) call (uiNamespace getVariable "CBA_events_fnc_initDisplayCurator");
 [_radioId, true] call acre_sys_radio_fnc_setRadioOpenState;
