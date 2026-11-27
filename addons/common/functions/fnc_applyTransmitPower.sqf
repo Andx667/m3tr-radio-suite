@@ -2,8 +2,9 @@
 /*
  * Author: Andx
  * Returns a channel's data with the power the radio actually transmits with (the rack's power
- * while mounted, a few mW without an antenna, otherwise the channel's own) and the frequency set
- * on the radio's FREQ page (the "frequencies" state, [channel index, MHz] pairs). The channel
+ * while mounted, a few mW without an antenna, otherwise the channel's own), the frequency set on
+ * the radio's FREQ page (the "frequencies" state, [channel index, MHz] pairs) and the CTCSS tone
+ * set on its TONE page (the "tones" state, [channel index, Hz] pairs, 0 = off). The channel
  * hashes are synced radio data and can't be sent over the network, so they never change: changed
  * channels get local copies, cached per channel, power and frequency.
  *
@@ -29,7 +30,8 @@ private _power = _radioData getVariable ["rackPower", 0];
 // A racked radio uses the rack's antenna, so a missing antenna only matters when carried
 if (_power <= 0 && {(_radioData getVariable ["antenna", "fitted"]) == ""}) then {_power = NO_ANTENNA_POWER};
 private _frequency = ((_radioData getVariable ["frequencies", []]) select {_x select 0 == _index}) param [0, [0, 0]] select 1;
-if (_power <= 0 && {_frequency <= 0}) exitWith {_channel};
+private _tone = ((_radioData getVariable ["tones", []]) select {_x select 0 == _index}) param [0, [0, -1]] select 1;
+if (_power <= 0 && {_frequency <= 0} && {_tone < 0}) exitWith {_channel};
 
 private _cache = [_radioId, "rackChannels"] call acre_sys_data_fnc_getScratchData;
 if (isNil "_cache") then {
@@ -37,7 +39,7 @@ if (isNil "_cache") then {
     [_radioId, "rackChannels", _cache] call acre_sys_data_fnc_setScratchData;
 };
 
-private _key = format ["%1:%2:%3", _index, _power, _frequency];
+private _key = format ["%1:%2:%3:%4", _index, _power, _frequency, _tone];
 private _cached = _cache getOrDefault [_key, []];
 // The channel hashes are replaced when the radio is initialised again; don't reuse old copies
 if (_cached isNotEqualTo [] && {(_cached select 0) isEqualTo _channel}) exitWith {_cached select 1};
@@ -47,6 +49,10 @@ if (_power > 0) then {_copy setVariable ["power", _power]};
 if (_frequency > 0) then {
     _copy setVariable ["frequencyTX", _frequency];
     _copy setVariable ["frequencyRX", _frequency];
+};
+if (_tone >= 0) then {
+    _copy setVariable ["CTCSSTx", _tone];
+    _copy setVariable ["CTCSSRx", _tone];
 };
 _cache set [_key, [_channel, _copy]];
 _copy

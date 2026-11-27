@@ -20,11 +20,12 @@ if (hasInterface) then {
     GVAR(currentRadioId) = "";
     GVAR(lcdControls) = [];
     // Radio menu pages, see fnc_menuHome; the order is the order of the pages on the radio
-    GVAR(menuOrder) = ["home", "channel", "frequency", "battery", "antenna", "link"];
+    GVAR(menuOrder) = ["home", "channel", "frequency", "tone", "battery", "antenna", "link"];
     GVAR(menuPages) = createHashMapFromArray [
         ["home", FUNC(menuHome)],
         ["channel", FUNC(menuChannel)],
         ["frequency", FUNC(menuFrequency)],
+        ["tone", FUNC(menuTone)],
         ["battery", FUNC(menuBattery)],
         ["antenna", FUNC(menuAntenna)],
         ["link", FUNC(menuLink)]

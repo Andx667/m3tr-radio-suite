@@ -52,6 +52,7 @@ PREP(menuFrequency);
 PREP(menuHome);
 PREP(menuKey);
 PREP(menuLink);
+PREP(menuTone);
 PREP(onKey);
 PREP(removeAntenna);
 PREP(removeBattery);

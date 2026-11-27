@@ -56,7 +56,8 @@ createHashMapFromArray [
     ["signal", ["NO", "RX"] select _receiving],
     ["signalLevel", parseNumber _receiving],
     ["secure", "NO"],
-    ["squelch", "ON"],
+    // Tone squelch: the CTCSS tone in whole Hz (the field is narrow), or OFF
+    ["squelch", [(_channelData getVariable ["CTCSSRx", 0]) toFixed 0, "OFF"] select ((_channelData getVariable ["CTCSSRx", 0]) == 0)],
     // Power in watts; LO below 1 W (no antenna fitted)
     ["power", ["LO", format ["%1W", round (_power / 1000)]] select (_power >= 1000)],
     ["battery", _charge],

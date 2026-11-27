@@ -25,12 +25,13 @@ It transmits with 20 W, more than the MR3000P's 5 W.
 
 ## Menu
 
-Besides the home screen, the radio has five menu pages. The page number shows top right (for example `2/6`).
+Besides the home screen, the radio has six menu pages. The page number shows top right (for example `2/7`).
 
 | Page | What it does |
 |---|---|
 | CHAN | Type a channel number and press ENT to switch to it. |
 | FREQ | Type a new frequency for the current channel as six digits (MHz with three decimals, for example `045500` for 45.500 MHz) and press ENT. The radio then sends and receives on it on that channel for the rest of the mission, for everyone who uses this radio. Other radios keep their frequency, so set it on every radio of the net. Only frequencies in the radio's band are accepted (30 to 512 MHz). |
+| TONE | The current channel's CTCSS tone: type it as four digits (Hz with one decimal, for example `2503` for 250.3 Hz) or `0` for off, and press ENT. With a tone the radio sends it and only hears transmissions that carry the same tone. Off by default. |
 | BAT | Battery charge and how long it lasts, or vehicle power in a rack. |
 | ANT | The fitted antenna, or none (very short range only). |
 | LINK | The power the radio transmits with and the strength of the signal it receives (or last heard). |
@@ -42,7 +43,11 @@ Besides the home screen, the radio has five menu pages. The page number shows to
 | ▼ | Last page (LINK) |
 | CLR/ESC | Delete the last digit, or back to the home screen |
 | ENT | Confirm |
-| 0-9 | Type on CHAN and FREQ |
+| 0-9 | Type on CHAN, FREQ and TONE |
+
+### Talking to ACRE2's radios
+
+The radios talk to ACRE2's own FM radios (AN/PRC-152, AN/PRC-148, AN/PRC-117F) when both are on the same frequency without encryption. Those radios send and require a CTCSS tone of 250.3 Hz by default. So on FREQ set their frequency, and on TONE type `2503` (250.3 Hz). Without the tone you still hear them, but they don't hear you.
 
 ## Channels and presets
 
