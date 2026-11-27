@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Updates the radio dialog: LCD reading and knob tooltips.
+ * Updates the radio dialog: LCD reading, knob positions and knob tooltips.
  *
  * Arguments:
  * 0: Radio dialog <DISPLAY> (default: the open radio dialog)
@@ -27,5 +27,17 @@ private _frequency = ([_radioId, "getCurrentChannelData"] call acre_sys_data_fnc
 (_display displayCtrl IDC_DISPLAY_FREQUENCY) ctrlSetText (["", format ["%1 MHz", _frequency toFixed 3]] select _on);
 (_display displayCtrl IDC_CHANNEL) ctrlSetTooltip format ["%1: %2", LLSTRING(ChangeChannel), _channel + 1];
 (_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", LLSTRING(ChangeVolume), round (_volume * 100), "%"];
-// Only radios with a separate power switch have this control; displayCtrl returns null otherwise
+// Knob pictures, one per position (tools/build_models.py gui step). Only radios with a
+// separate power switch have the power controls; displayCtrl returns null otherwise.
+private _knobImages = getText (([_radioId] call FUNC(getRadioConfig)) >> "trs_knobImages");
+if (_knobImages != "") then {
+    {
+        _x params ["_idc", "_knob", "_position"];
+        (_display displayCtrl _idc) ctrlSetText format [_knobImages, _knob, _position];
+    } forEach [
+        [IDC_CHANNEL_PICTURE, "channel", _channel],
+        [IDC_VOLUME_PICTURE, "volume", round (_volume / VOLUME_STEP)],
+        [IDC_POWER_PICTURE, "power", parseNumber _on]
+    ];
+};
 (_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), [LLSTRING(Off), LLSTRING(On)] select _on];

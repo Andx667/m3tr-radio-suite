@@ -23,6 +23,7 @@ class CfgAcreComponents {
 
         trs_dialog = QGVAR(RadioDialog);
         // 20 W, like ACRE2's AN/PRC-117F
+        trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         trs_transmitPower = 20000;
         // The M3TR has its own power switch
         trs_volumeIsPower = 0;

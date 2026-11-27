@@ -13,6 +13,10 @@
 #define IDC_CHANNEL 201
 #define IDC_VOLUME 202
 #define IDC_POWER 203
+// Knob pictures, drawn under the buttons above
+#define IDC_CHANNEL_PICTURE 301
+#define IDC_VOLUME_PICTURE 302
+#define IDC_POWER_PICTURE 303
 
 // The radio picture is a square box, 85 % of the screen height, centred. pixelW / pixelH keeps
 // it square on every aspect ratio. Regions from a radio's gui_layout.hpp are fractions of it.

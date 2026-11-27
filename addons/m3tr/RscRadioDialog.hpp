@@ -36,6 +36,32 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             y = QUOTE(BOX_Y + (GUI_DISPLAY_Y + GUI_DISPLAY_H / 2) * BOX_H);
         };
 
+        // Knob pictures (one per position, set by renderGui) under the invisible knob buttons
+        class ChannelPicture: RscPicture {
+            idc = IDC_CHANNEL_PICTURE;
+            text = QPATHTOF(data\ui\knobs\channel_0_ca.paa);
+            x = QUOTE(BOX_X + GUI_CHANNEL_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_CHANNEL_Y * BOX_H);
+            w = QUOTE(GUI_CHANNEL_W * BOX_W);
+            h = QUOTE(GUI_CHANNEL_H * BOX_H);
+        };
+        class VolumePicture: RscPicture {
+            idc = IDC_VOLUME_PICTURE;
+            text = QPATHTOF(data\ui\knobs\volume_4_ca.paa);
+            x = QUOTE(BOX_X + GUI_VOLUME_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_VOLUME_Y * BOX_H);
+            w = QUOTE(GUI_VOLUME_W * BOX_W);
+            h = QUOTE(GUI_VOLUME_H * BOX_H);
+        };
+        class PowerPicture: RscPicture {
+            idc = IDC_POWER_PICTURE;
+            text = QPATHTOF(data\ui\knobs\power_1_ca.paa);
+            x = QUOTE(BOX_X + GUI_POWER_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_POWER_Y * BOX_H);
+            w = QUOTE(GUI_POWER_W * BOX_W);
+            h = QUOTE(GUI_POWER_H * BOX_H);
+        };
+
         class ChannelKnob: EGVAR(common,Knob) {
             idc = IDC_CHANNEL;
             x = QUOTE(BOX_X + GUI_CHANNEL_X * BOX_W);
