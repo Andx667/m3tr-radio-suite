@@ -33,13 +33,13 @@ class GVAR(VehicleDialog): EGVAR(common,RadioDialog) {
     class controls {
         #include "lcd.hpp"
 
-        // Keys: the shade under the invisible key area, both under the knob buttons
+        // Keys: the shade under the invisible key area over the keypad
         class KeyPressed: EGVAR(common,KeyPressed) {};
         class Keys: EGVAR(common,KeyArea) {
-            x = QUOTE(VBOX_X);
-            y = QUOTE(VBOX_Y);
-            w = QUOTE(VBOX_W);
-            h = QUOTE(VBOX_H);
+            x = QUOTE(VBOX_X + GUI_VEHICLE_KEYPAD_X * VBOX_W);
+            y = QUOTE(VBOX_Y + GUI_VEHICLE_KEYPAD_Y * VBOX_H);
+            w = QUOTE(GUI_VEHICLE_KEYPAD_W * VBOX_W);
+            h = QUOTE(GUI_VEHICLE_KEYPAD_H * VBOX_H);
         };
 
         // Knob pictures (one per position, set by renderGui) under the invisible knob buttons

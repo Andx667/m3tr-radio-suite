@@ -21,8 +21,8 @@
 #define IDC_CHANNEL_PICTURE 301
 #define IDC_VOLUME_PICTURE 302
 #define IDC_POWER_PICTURE 303
-// Invisible button over the whole radio picture that finds the clicked key (m3trs_keys[] of the
-// dialog), and the shade that briefly darkens a pressed key
+// Invisible button over the keypad that finds the clicked key (m3trs_keys[] of the dialog), and
+// the shade that briefly darkens a pressed key
 #define IDC_KEYS 204
 #define IDC_KEY_PRESSED 304
 

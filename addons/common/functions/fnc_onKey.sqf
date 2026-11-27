@@ -2,8 +2,8 @@
 /*
  * Author: Andx
  * Handles a click on the radio dialog's key area: finds the key under the mouse (the dialog's
- * m3trs_keys[], regions as fractions of the radio picture), darkens it briefly, clicks and, while
- * the radio is on, passes the key to the current menu page.
+ * m3trs_keys[], regions as fractions of the key area, which covers the keypad), darkens it
+ * briefly, clicks and, while the radio is on, passes the key to the current menu page.
  *
  * Arguments:
  * 0: Key area control <CONTROL>

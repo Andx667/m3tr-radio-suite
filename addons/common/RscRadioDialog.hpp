@@ -45,7 +45,7 @@ class GVAR(Knob): RscButton {
     shadow = 0;
 };
 
-// Covers the whole radio picture, under the knob buttons; onKey finds the key under the mouse
+// Covers the keypad (never a knob, whose button it would hide); onKey finds the key under the mouse
 class GVAR(KeyArea): GVAR(Knob) {
     idc = IDC_KEYS;
     colorBackgroundActive[] = {0, 0, 0, 0};

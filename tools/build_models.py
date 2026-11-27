@@ -409,9 +409,19 @@ def run_gui(name, spec, data, tmp):
         for axis, value in zip("XYWH", values):
             lines.append(f"#define {prefix}_{region.upper()}_{axis} {value}")
     if keys:
-        lines.append("// Keys: {name, X, Y, W, H}")
+        # The dialog's key area covers only the keypad (around all keys), so it never lies over
+        # a knob's button; the keys are fractions of that area.
+        x0 = min(v[0] for v in keys.values())
+        y0 = min(v[1] for v in keys.values())
+        x1 = max(v[0] + v[2] for v in keys.values())
+        y1 = max(v[1] + v[3] for v in keys.values())
+        for axis, value in zip("XYWH", (x0, y0, x1 - x0, y1 - y0)):
+            lines.append(f"#define {prefix}_KEYPAD_{axis} {round(value, 4)}")
+        lines.append("// Keys: {name, X, Y, W, H}, fractions of the keypad region")
+        relative = {key: [round((x - x0) / (x1 - x0), 4), round((y - y0) / (y1 - y0), 4), round(w / (x1 - x0), 4), round(h / (y1 - y0), 4)]
+                    for key, (x, y, w, h) in keys.items()}
         lines.append(f"#define {prefix}_KEYS {{" + ", ".join(
-            "{" + ", ".join([f'"{key}"'] + [str(v) for v in values]) + "}" for key, values in sorted(keys.items())) + "}")
+            "{" + ", ".join([f'"{key}"'] + [str(v) for v in values]) + "}" for key, values in sorted(relative.items())) + "}")
     with open(os.path.join(os.path.dirname(data), gui.get("layout", "gui_layout.hpp")), "w", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     print("gui regions", regions)

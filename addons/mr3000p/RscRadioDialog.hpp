@@ -60,13 +60,13 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class LcdSquelchLabel: LcdSignalLabel {LCD_POS(0.62,0.85,0.15,0.13); text = "SQ";};
         class LcdPowerLabel: LcdSignalLabel {LCD_POS(0.78,0.85,0.19,0.13); style = 1; text = "PWR";};
 
-        // Keys: the shade under the invisible key area, both under the knob buttons
+        // Keys: the shade under the invisible key area over the keypad
         class KeyPressed: EGVAR(common,KeyPressed) {};
         class Keys: EGVAR(common,KeyArea) {
-            x = QUOTE(BOX_X);
-            y = QUOTE(BOX_Y);
-            w = QUOTE(BOX_W);
-            h = QUOTE(BOX_H);
+            x = QUOTE(BOX_X + GUI_KEYPAD_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_KEYPAD_Y * BOX_H);
+            w = QUOTE(GUI_KEYPAD_W * BOX_W);
+            h = QUOTE(GUI_KEYPAD_H * BOX_H);
         };
 
         // Knob pictures (one per position, set by renderGui) under the invisible knob buttons
