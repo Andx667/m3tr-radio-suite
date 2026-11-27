@@ -22,6 +22,8 @@ job = json.loads(sys.argv[sys.argv.index("--") + 1])
 
 # GUI click regions: region name -> world-space points of the source objects it covers
 region_points = {}
+# GUI knobs: knob name -> its source objects, kept out of the joined mesh so they can turn
+knob_objects = {}
 
 A3OB = "bl_ext.user_default.Arma3ObjectBuilder"
 
@@ -99,12 +101,17 @@ def assemble():
             obj.data = obj.data.copy()
             obj.data.transform(matrix)
             obj.matrix_world.identity()
-            used.append(obj)
             for region, prefixes in job.get("gui_regions", {}).items():
                 if obj.name.startswith(tuple(prefixes)):
                     region_points.setdefault(region, []).extend(v.co.copy() for v in obj.data.vertices)
+            knob = next((k for k, spec in job.get("gui_knobs", {}).items() if obj.name.startswith(tuple(spec["objects"]))), None)
+            if knob:
+                knob_objects.setdefault(knob, []).append(obj)
+            else:
+                used.append(obj)
+        kept = [o for objects in knob_objects.values() for o in objects]
         for obj in loaded:
-            if obj not in used:
+            if obj not in used and obj not in kept:
                 bpy.data.objects.remove(obj)
         parts += used
 
@@ -182,9 +189,28 @@ def render(obj, path, view, roll=0, size=512):
     return project
 
 
+def knob_turn(objects, angle):
+    # Turning a knob about its own vertical axis (through the centre of its footprint)
+    points = [v.co for obj in objects for v in obj.data.vertices]
+    centre = Vector(((min(p.x for p in points) + max(p.x for p in points)) / 2, (min(p.y for p in points) + max(p.y for p in points)) / 2, 0))
+    return Matrix.Translation(centre) @ Matrix.Rotation(math.radians(angle), 4, "Z") @ Matrix.Translation(-centre)
+
+
 def render_gui(obj, path):
     # Radio GUI background, plus the click regions as fractions of the image: [x, y, w, h].
+    # Knobs get one frame per position: the whole radio with that knob turned. The dialog
+    # draws the knob's region of the frame over the background; that rectangle matches the
+    # background everywhere except the knob, so panel, shadows and odd-shaped pointer knobs
+    # all look right. Knob regions must not overlap. Knobs cast no shadow: a turned knob's
+    # shadow would change beyond its region and leave a seam at the region's edge.
+    for objects in knob_objects.values():
+        for part in objects:
+            part.visible_shadow = False
     project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=1024)
+    # A knob's region covers every position it can turn to
+    for knob, spec in job.get("gui_knobs", {}).items():
+        points = list(region_points.get(knob, []))
+        region_points[knob] = [knob_turn(knob_objects[knob], a) @ p for a in spec["angles"] for p in points]
     regions = {}
     for name, points in region_points.items():
         xs, ys = zip(*(project(p) for p in points))
@@ -192,6 +218,17 @@ def render_gui(obj, path):
     with open(os.path.splitext(path)[0] + ".json", "w") as f:
         json.dump(regions, f)
     log("regions", regions)
+
+    scene = bpy.context.scene
+    for knob, spec in job.get("gui_knobs", {}).items():
+        for index, angle in enumerate(spec["angles"]):
+            for part in knob_objects[knob]:
+                part.matrix_world = knob_turn(knob_objects[knob], angle)
+            scene.render.filepath = f"{os.path.splitext(path)[0]}_{knob}_{index}.png"
+            bpy.ops.render.render(write_still=True)
+        for part in knob_objects[knob]:
+            part.matrix_world.identity()
+    log("knob frames", {k: len(v["angles"]) for k, v in job.get("gui_knobs", {}).items()})
 
 
 def apply_arma_materials(obj):

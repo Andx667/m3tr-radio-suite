@@ -21,6 +21,7 @@ class CfgAcreComponents {
         };
 
         trs_dialog = QGVAR(RadioDialog);
+        trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         trs_transmitPower = 5000;
         // The MR3000P has no separate power switch: volume all the way down is off
         trs_volumeIsPower = 1;

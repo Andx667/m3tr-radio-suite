@@ -20,6 +20,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * MR3000P, M3TR - Add the radios, their batteries and antennas as inventory items (#6) by Andx
 * MR3000P - Add ACRE2 radio functionality: presets, channels, volume, power and a radio window (#7) by Andx
 * M3TR - Add ACRE2 radio functionality: same channels as the MR3000P, 20 W, power switch and a radio window (#8) by Andx
+* MR3000P, M3TR - Add turning knobs to the radio windows (#9) by Andx
 
 ## [0.1.0] - 2026-09-14
 

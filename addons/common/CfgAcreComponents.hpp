@@ -11,12 +11,14 @@ class CfgAcreComponents {
     //   trs_dialog          - its dialog class (see RscRadioDialog.hpp)
     //   trs_transmitPower   - transmit power in mW, for its presets
     //   trs_volumeIsPower   - 1 if turning the volume to zero switches the radio off
+    //   trs_knobImages      - format string for its knob pictures, %1 knob, %2 position
     class GVAR(radioBase): GVAR(radioBase0) {
         isAcre = 1;
         trs_isRadio = 1;
         trs_dialog = "";
         trs_transmitPower = 5000;
         trs_volumeIsPower = 0;
+        trs_knobImages = "";
 
         class InterfaceClasses {
             CfgAcreDataInterface = "DefaultRadioInterface";

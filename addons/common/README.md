@@ -12,6 +12,7 @@ The ACRE2 radio implementation shared by all TRS radios (MR3000P, M3TR). A radio
    - `trs_dialog`: its dialog class
    - `trs_transmitPower`: transmit power in mW for its presets
    - `trs_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
+   - `trs_knobImages`: format string for its knob pictures (`%1` knob, `%2` position), usually `QPATHTOF(data\ui\knobs\%1_%2_ca.paa)`
 4. Dialog: inherits `trs_common_RadioDialog`, with a picture and `trs_common_DisplayLine` / `trs_common_Knob` controls placed from the radio's generated `gui_layout.hpp`. All radio dialogs share the IDD and IDCs in `script_radio.hpp` (`IDC_CHANNEL`, `IDC_VOLUME`, `IDC_POWER`, ...); a radio only adds the controls it has.
 
 `XEH_preInit` registers the presets of every `CfgAcreComponents` class with `trs_isRadio = 1`, so radio addons need no scripts.
@@ -30,7 +31,9 @@ The ACRE2 radio implementation shared by all TRS radios (MR3000P, M3TR). A radio
 
 ### Radio window
 
-`fnc_openGui` opens the radio's `trs_dialog`; `fnc_renderGui` fills the LCD overlay (channel and frequency, blank when off) and the tooltips; `fnc_onKnob` handles `channel`, `volume` and `power` clicks (left click up or on, right click down or off).
+`fnc_openGui` opens the radio's `trs_dialog`; `fnc_renderGui` fills the LCD overlay (channel and frequency, blank when off), turns the knobs and sets the tooltips; `fnc_onKnob` handles `channel`, `volume` and `power` clicks (left click up or on, right click down or off).
+
+Knobs turn by swapping pictures: each knob has a picture control (`IDC_CHANNEL_PICTURE`, `IDC_VOLUME_PICTURE`, `IDC_POWER_PICTURE`) under its invisible button, and `renderGui` shows the frame for the current state: channel index, `round (volume / 0.2)` and on/off. The frames come from the `gui` step of `tools/build_models.py`, which also fixes the positions' angles. `renderGui` runs on every change from the window; changes made elsewhere (keybinds, API) show the next time the window opens.
 
 ### ACRE2 internals used
 

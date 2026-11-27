@@ -17,6 +17,8 @@ In the radio window (the control panel seen from above):
 | OFF / RX / RX-TX switch (middle) | Switch on | Switch off |
 | Channel selector (bottom) | Next channel | Previous channel |
 
+The channel selector points at 1 to 9 for channels 1 to 9 and at MORE for channels 10 to 16; the display always shows the exact channel.
+
 The display shows the channel and its frequency; it is blank when the radio is off. It transmits with 20 W, more than the MR3000P's 5 W.
 
 ## Channels and presets
