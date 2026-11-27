@@ -27,6 +27,7 @@ The M3TR manpack transceiver. In-game names use the real radio names, as ACRE2 d
 - Three materials: `trs_m3tr_body` (case and battery), `trs_m3tr_panel` (control panel and battery details) and the antenna, which uses `trs_mr3000p` from the `mr3000p` addon. That's why `trs_mr3000p` is in `requiredAddons`. The antenna item has the antenna alone; the capped connector from the same source entity stays on the radio.
 - Visual LODs 1, 2 and 4 (16.8k, 6.7k and 2k faces). LODs 2 and 4 are decimated automatically.
 - Shadow, Geometry, Geometry PhysX and Fire Geometry are boxes, one for the battery and one for the transceiver. Geometry, PhysX and Fire leave out the antenna. Mass is 6 kg.
+- Shadows come from the Shadow Volume boxes (`sbsource = shadowvolume` in Geometry), not from the visual LODs, which Arma refuses when they have too many faces.
 - Geometry has `autocenter = 0`, so the model origin stays at the bottom centre of the battery.
 
 ## Known limits

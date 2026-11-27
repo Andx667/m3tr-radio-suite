@@ -273,6 +273,8 @@ def run_blender(name, spec, data, steps, tmp):
     job["entities"] = os.path.join(ASSETS, "entities")
     job["output"] = os.path.join(data, f"{name}.p3d") if "model" in steps else ""
     job["icon"] = os.path.join(tmp, f"{name}_icon.png") if "icon" in steps else ""
+    # The radio window is built by run_gui; the spec's "gui" entry isn't a path for Blender here
+    job["gui"] = ""
     job["materials"] = {}
     for source, texture_set in spec["materials"].items():
         component = TEXTURE_SETS[texture_set][0]

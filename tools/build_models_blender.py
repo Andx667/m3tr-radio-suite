@@ -130,6 +130,26 @@ def assemble():
     return obj
 
 
+def decimate(obj, ratio):
+    # Decimate here instead of leaving it to the exporter, so the result can be checked: collapsing
+    # can leave corners with a zero custom normal, which Arma reports when loading the model
+    # ("very small normal -0,-0,-0"). Those corners get their face's normal.
+    obj.modifiers.new("decimate", "DECIMATE").ratio = ratio
+    with bpy.context.temp_override(object=obj, active_object=obj, selected_objects=[obj]):
+        bpy.ops.object.modifier_apply(modifier="decimate")
+    mesh = obj.data
+    normals = [corner.vector.copy() for corner in mesh.corner_normals]
+    fixed = 0
+    for polygon in mesh.polygons:
+        for index in polygon.loop_indices:
+            if normals[index].length < 0.5:
+                normals[index] = polygon.normal.copy()
+                fixed += 1
+    if fixed:
+        mesh.normals_split_custom_set(normals)
+    log(obj.name, "zero normals fixed", fixed)
+
+
 def bounds(obj):
     points = [v.co for v in obj.data.vertices]
     return [min(p[i] for p in points) for i in range(3)], [max(p[i] for p in points) for i in range(3)]
@@ -296,13 +316,19 @@ def main():
             continue
         obj = visual if resolution == 1 else link(f"visual_{resolution}", visual.data.copy())
         if ratio < 1:
-            mod = obj.modifiers.new("decimate", "DECIMATE")
-            mod.ratio = ratio
+            decimate(obj, ratio)
         make_lod(obj, LOD_VISUAL, resolution)
 
     hull = job.get("hull") or [bounds(visual)]
     make_lod(boxes("shadow", hull + ([job["antenna"]] if job.get("antenna") else [])), LOD_SHADOW, 0)
-    make_lod(boxes("geometry", hull, job["mass"]), LOD_GEOMETRY, props=(("autocenter", "0"),))
+    # sbsource: cast the (shadow buffer) shadow from the Shadow Volume LOD, not from the visual
+    # LODs, which Arma refuses when they have too many faces ("Too detailed shadow lod"). As in
+    # BI's sample models (e.g. the body bag in ACE3's apl).
+    make_lod(boxes("geometry", hull, job["mass"]), LOD_GEOMETRY, props=(
+        ("autocenter", "0"),
+        ("sbsource", "shadowvolume"),
+        ("prefershadowvolume", "0"),
+    ))
     make_lod(boxes("physx", hull), LOD_PHYSX)
     make_lod(boxes("fire", hull), LOD_FIRE)
 
