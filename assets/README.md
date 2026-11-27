@@ -74,7 +74,7 @@ The `_ON`/`_OFF` materials are the powered and unpowered display variants. They'
 ```sh
 python tools/build_models.py                        # all models
 python tools/build_models.py mr3000p                # one model
-python tools/build_models.py --only icon mr3000p    # some steps: textures, model, icon
+python tools/build_models.py --only icon mr3000p    # some steps: textures, model, icon, gui
 ```
 
 Requirements:
@@ -89,6 +89,7 @@ What it does for each model in `MODELS`:
 2. Writes a Super shader rvmat per texture set.
 3. Runs `tools/build_models_blender.py` in background Blender. It appends the parts at their offsets and rotations (optionally only some objects of an entity), joins them into one mesh and, for item models, moves it to rest on the ground. It renders the inventory picture with EEVEE from the source PBR materials, maps each source material to its texture set, adds decimated visual LODs (left out below 300 faces) and box shadow/geometry/PhysX/fire LODs, and exports an MLOD P3D.
 4. Crops the rendered picture, scales it to 256² and converts it to `data/ui/trs_<model>_ca.paa`.
+5. For radios with a `gui` entry: renders the radio window background (1024², without the antenna) to `data/ui/trs_<model>_gui_ca.paa` and writes `addons/<component>/gui_layout.hpp`. That header holds the click regions, projected from the listed source objects (for example the knobs), and the display region, found as the largest lit, low-saturation area of the render.
 
 Part offsets are relative to the first part's origin, in Blender axes. HEMTT binarizes the P3D at build time, using `model.cfg` from the addon.
 

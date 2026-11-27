@@ -1,20 +1,28 @@
 class CfgWeapons {
     class CBA_MiscItem;
     class CBA_MiscItem_ItemInfo;
+    class ACRE_BaseRadio;
 
-    // Plain item for now; the ACRE2 radio will build on this class.
-    class ADDON: CBA_MiscItem {
+    // ACRE2 radio. The matching CfgAcreComponents class has the same name.
+    class ADDON: ACRE_BaseRadio {
         author = AUTHOR;
         scope = 2;
         scopeCurator = 2;
         displayName = CSTRING(DisplayName);
+        useActionTitle = CSTRING(DisplayName);
         descriptionShort = CSTRING(DescriptionShort);
         model = QPATHTOF(data\trs_mr3000p.p3d);
         picture = QPATHTOF(data\ui\trs_mr3000p_ca.paa);
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 8;
+            scope = 0;
+        };
+        class Library {
+            libTextDesc = CSTRING(DisplayName);
         };
     };
+
+    TRS_RADIO_IDS(trs_mr3000p)
 
     class GVAR(battery): CBA_MiscItem {
         author = AUTHOR;

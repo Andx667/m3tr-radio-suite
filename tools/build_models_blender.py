@@ -15,9 +15,13 @@ import sys
 import addon_utils
 import bmesh
 import bpy
+from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Euler, Matrix, Quaternion, Vector
 
 job = json.loads(sys.argv[sys.argv.index("--") + 1])
+
+# GUI click regions: region name -> world-space points of the source objects it covers
+region_points = {}
 
 A3OB = "bl_ext.user_default.Arma3ObjectBuilder"
 
@@ -96,6 +100,9 @@ def assemble():
             obj.data.transform(matrix)
             obj.matrix_world.identity()
             used.append(obj)
+            for region, prefixes in job.get("gui_regions", {}).items():
+                if obj.name.startswith(tuple(prefixes)):
+                    region_points.setdefault(region, []).extend(v.co.copy() for v in obj.data.vertices)
         for obj in loaded:
             if obj not in used:
                 bpy.data.objects.remove(obj)
@@ -109,7 +116,10 @@ def assemble():
     if job.get("recenter"):
         # Item models rest on the ground with their footprint centred on the origin.
         lo, hi = bounds(obj)
-        obj.data.transform(Matrix.Translation(((lo[0] + hi[0]) / -2, (lo[1] + hi[1]) / -2, -lo[2])))
+        shift = Matrix.Translation(((lo[0] + hi[0]) / -2, (lo[1] + hi[1]) / -2, -lo[2]))
+        obj.data.transform(shift)
+        for points in region_points.values():
+            points[:] = [shift @ p for p in points]
     return obj
 
 
@@ -118,8 +128,10 @@ def bounds(obj):
     return [min(p[i] for p in points) for i in range(3)], [max(p[i] for p in points) for i in range(3)]
 
 
-def render_icon(obj, path):
-    # Inventory picture, rendered with the source PBR materials on a transparent background.
+def render(obj, path, view, roll=0, size=512):
+    # Orthographic render with the source PBR materials on a transparent background, framed
+    # to the model. Returns a function mapping world points to image coordinates (0-1, origin
+    # top left) while the camera still exists.
     scene = bpy.context.scene
     for engine in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
         try:
@@ -128,7 +140,7 @@ def render_icon(obj, path):
         except TypeError:
             continue
     scene.render.film_transparent = True
-    scene.render.resolution_x = scene.render.resolution_y = 512
+    scene.render.resolution_x = scene.render.resolution_y = size
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGBA"
     try:
@@ -146,12 +158,10 @@ def render_icon(obj, path):
     sun.rotation_euler = Euler((math.radians(40), math.radians(-25), math.radians(20)))
     scene.collection.objects.link(sun)
 
-    view = Vector(job.get("icon_view", (-0.5, 1, 0.45))).normalized()
+    view = Vector(view).normalized()
     camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
     camera.data.type = "ORTHO"
-    # icon_roll turns the picture, e.g. to lay long antennas diagonally across it
-    roll = Quaternion((0, 0, 1), math.radians(job.get("icon_roll", 0)))
-    camera.rotation_euler = ((-view).to_track_quat("-Z", "Y") @ roll).to_euler()
+    camera.rotation_euler = ((-view).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), math.radians(roll))).to_euler()
     scene.collection.objects.link(camera)
     scene.camera = camera
     lo, hi = bounds(obj)
@@ -164,9 +174,24 @@ def render_icon(obj, path):
     camera.data.ortho_scale = 1.05 * max(max(c[i] for c in corners) - min(c[i] for c in corners) for i in (0, 1))
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
-    for item in (camera, sun):
-        bpy.data.objects.remove(item)
-    log("icon", path)
+    log("render", path)
+
+    def project(point):
+        x, y, _ = world_to_camera_view(scene, camera, point)
+        return x, 1 - y
+    return project
+
+
+def render_gui(obj, path):
+    # Radio GUI background, plus the click regions as fractions of the image: [x, y, w, h].
+    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=1024)
+    regions = {}
+    for name, points in region_points.items():
+        xs, ys = zip(*(project(p) for p in points))
+        regions[name] = [round(min(xs), 4), round(min(ys), 4), round(max(xs) - min(xs), 4), round(max(ys) - min(ys), 4)]
+    with open(os.path.splitext(path)[0] + ".json", "w") as f:
+        json.dump(regions, f)
+    log("regions", regions)
 
 
 def apply_arma_materials(obj):
@@ -211,7 +236,10 @@ def main():
 
     visual = assemble()
     if job.get("icon"):
-        render_icon(visual, job["icon"])
+        # icon_roll turns the picture, e.g. to lay long antennas diagonally across it
+        render(visual, job["icon"], job.get("icon_view", (-0.5, 1, 0.45)), job.get("icon_roll", 0))
+    if job.get("gui"):
+        render_gui(visual, job["gui"])
     if not job.get("output"):
         return
     apply_arma_materials(visual)

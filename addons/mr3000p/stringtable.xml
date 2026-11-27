@@ -13,8 +13,20 @@
         <Key ID="STR_trs_mr3000p_Battery_DisplayName">
             <English>MR3000P Battery</English>
         </Key>
+        <Key ID="STR_trs_mr3000p_ChangeChannel">
+            <English>Channel</English>
+        </Key>
+        <Key ID="STR_trs_mr3000p_ChangeVolume">
+            <English>Volume</English>
+        </Key>
+        <Key ID="STR_trs_mr3000p_ChannelDescription">
+            <English>Channel %1</English>
+        </Key>
         <Key ID="STR_trs_mr3000p_DescriptionShort">
             <English>Handheld radio</English>
+        </Key>
+        <Key ID="STR_trs_mr3000p_DisplayChannel">
+            <English>CH %1</English>
         </Key>
         <Key ID="STR_trs_mr3000p_DisplayName">
             <English>MR3000P</English>
