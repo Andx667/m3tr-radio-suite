@@ -2,18 +2,20 @@
 
 Run from the repository root:
 
-    python tools/build_models.py [model ...]
+    python tools/build_models.py [--only textures,model,icon] [model ...]
 
 For each model it writes into addons/<component>/data/:
 - <set>_co/_nohq/_smdi/_as.paa and <set>.rvmat for each texture set the component owns,
-  from the PBR textures in assets/textures
-- trs_<model>.p3d (MLOD, built by tools/build_models_blender.py inside Blender)
+  from the PBR textures in assets/textures ("textures")
+- trs_<model>.p3d (MLOD, built by tools/build_models_blender.py inside Blender) ("model")
+- ui/trs_<model>_ca.paa, the inventory picture rendered in Blender ("icon")
 
 Needs Pillow and numpy, Arma 3 Tools (ImageToPAA) and Blender with the
 "Arma 3 Object Builder" extension enabled. Set A3_TOOLS or BLENDER if they
 are not in their default locations.
 """
 
+import argparse
 import json
 import os
 import subprocess
@@ -37,12 +39,17 @@ TEXTURE_SETS = {
     "trs_m3tr_panel": ("m3tr", "Radio_2"),
 }
 
-# parts: [entity, offset xyz, optional rotation about Z in degrees]. Offsets are in metres,
-# Blender axes (front +Y, up +Z), applied after the rotation. They were measured from the
-# source entities because the split put every entity's origin at its own bottom centre.
+# parts: [entity, offset xyz, rotation, objects]. Offsets are in metres, Blender axes (front +Y,
+# up +Z), applied after the rotation. Rotation is degrees about Z, or [x, y, z] degrees.
+# objects optionally limits the part to source objects whose names start with one of the
+# given prefixes. The offsets were measured from the source entities because the split put
+# every entity's origin at its own bottom centre.
 # materials: source material name -> texture set.
-# Boxes for shadow, geometry and fire geometry are [min xyz, max xyz]. The antenna box is
-# only used for the shadow.
+# Boxes for shadow, geometry and fire geometry are [min xyz, max xyz]; without "hull" one box
+# around the whole model is used. The antenna box is only used for the shadow.
+# recenter: move the model so it rests on Z = 0 with its footprint centred (item models).
+# icon_view: direction from the model to the camera for the inventory picture; icon_roll
+# turns the picture by that many degrees.
 MODELS = {
     "mr3000p": {
         "component": "mr3000p",
@@ -57,6 +64,8 @@ MODELS = {
         ],
         "hull": [[[-0.0516, -0.0218, 0.0], [0.0516, 0.0218, 0.1865]]],
         "antenna": [[-0.0453, -0.0181, 0.1848], [-0.0253, 0.0019, 0.6043]],
+        # From high up, so the upright antenna doesn't shrink the radio in the picture
+        "icon_view": [-0.6, 1, 2.2],
     },
     "m3tr": {
         "component": "m3tr",
@@ -80,8 +89,46 @@ MODELS = {
             [[-0.1761, -0.0626, 0.1249], [0.1761, 0.0626, 0.4988]],
         ],
         "antenna": [[-0.1555, -0.0162, 0.4559], [-0.1305, 0.0088, 1.1955]],
+        "icon_view": [-0.6, 1, 2.2],
+    },
+    "mr3000p_battery": {
+        "component": "mr3000p",
+        "materials": {"HandheltRadio": "trs_mr3000p"},
+        "mass": 0.3,
+        "parts": [["mr3000p_battery", [0, 0, 0]]],
+        "recenter": True,
+    },
+    "mr3000p_antenna": {
+        "component": "mr3000p",
+        "materials": {"HandheltRadio": "trs_mr3000p"},
+        "mass": 0.05,
+        # Lying on its side
+        "parts": [["mr3000p_antenna_short", [0, 0, 0], [0, 90, 0]]],
+        "recenter": True,
+        "icon_view": [0, 0.3, 1],
+        "icon_roll": 45,
+    },
+    "m3tr_battery": {
+        "component": "m3tr",
+        "materials": {"Radio_2": "trs_m3tr_panel"},
+        "mass": 1.5,
+        "parts": [["m3tr_battery", [0, 0, 0]]],
+        "recenter": True,
+    },
+    "m3tr_antenna": {
+        "component": "m3tr",
+        "materials": {"HandheltRadio": "trs_mr3000p"},
+        "mass": 0.3,
+        # Only the whip, lying on its side. The capped connector in the same entity belongs on
+        # the radio.
+        "parts": [["m3tr_antenna_whip", [0, 0, 0], [0, 90, 0], ["HandheltRadio.026"]]],
+        "recenter": True,
+        "icon_view": [0, 0.3, 1],
+        "icon_roll": 45,
     },
 }
+
+STEPS = ("textures", "model", "icon")
 
 STAGE = """class Stage{n} {{
     texture = "{tex}";
@@ -148,10 +195,11 @@ def build_rvmat(name, component, data):
         f.write(text)
 
 
-def build_p3d(name, spec, data):
+def run_blender(name, spec, data, steps, tmp):
     job = dict(spec)
     job["entities"] = os.path.join(ASSETS, "entities")
-    job["output"] = os.path.join(data, f"{name}.p3d")
+    job["output"] = os.path.join(data, f"{name}.p3d") if "model" in steps else ""
+    job["icon"] = os.path.join(tmp, f"{name}_icon.png") if "icon" in steps else ""
     job["materials"] = {}
     for source, texture_set in spec["materials"].items():
         component = TEXTURE_SETS[texture_set][0]
@@ -166,12 +214,29 @@ def build_p3d(name, spec, data):
     )
     log = [line for line in result.stdout.splitlines() if line.startswith("TRS ")]
     print("\n".join(log))
-    if result.returncode != 0 or not os.path.isfile(job["output"]):
+    expected = [path for path in (job["output"], job["icon"]) if path]
+    if result.returncode != 0 or not all(os.path.isfile(path) for path in expected):
         print(result.stdout[-4000:], result.stderr[-4000:])
-        raise RuntimeError(f"P3D export failed: {name}")
+        raise RuntimeError(f"Blender step failed: {name}")
+    if job["icon"]:
+        build_icon(name, job["icon"], data, tmp)
 
 
-def main(names):
+def build_icon(name, render, data, tmp):
+    # Crop to the rendered object, pad to a square and scale to the inventory picture size.
+    image = Image.open(render).convert("RGBA")
+    image = image.crop(image.getchannel("A").getbbox())
+    side = max(image.size)
+    square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    square.paste(image, ((side - image.width) // 2, (side - image.height) // 2))
+    png = os.path.join(tmp, f"{name}_ca.png")
+    square.resize((256, 256), Image.LANCZOS).save(png)
+    ui = os.path.join(data, "ui")
+    os.makedirs(ui, exist_ok=True)
+    to_paa(png, os.path.join(ui, f"{name}_ca.paa"))
+
+
+def main(names, steps):
     for name in names or MODELS:
         spec = MODELS[name]
         component = spec["component"]
@@ -179,12 +244,22 @@ def main(names):
         os.makedirs(data, exist_ok=True)
         owned = sorted({s for s in spec["materials"].values() if TEXTURE_SETS[s][0] == component})
         with tempfile.TemporaryDirectory() as tmp:
-            for texture_set in owned:
-                build_textures(texture_set, TEXTURE_SETS[texture_set][1], data, tmp)
-        for texture_set in owned:
-            build_rvmat(texture_set, component, data)
-        build_p3d(f"trs_{name}", spec, data)
+            if "textures" in steps:
+                for texture_set in owned:
+                    build_textures(texture_set, TEXTURE_SETS[texture_set][1], data, tmp)
+                    build_rvmat(texture_set, component, data)
+            if "model" in steps or "icon" in steps:
+                run_blender(f"trs_{name}", spec, data, steps, tmp)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    parser = argparse.ArgumentParser(description="Build the in-game models from assets/.")
+    parser.add_argument("models", nargs="*", help="models to build (default: all): " + ", ".join(MODELS))
+    parser.add_argument("--only", default=",".join(STEPS), help="comma-separated steps: " + ", ".join(STEPS))
+    args = parser.parse_args()
+    steps = args.only.split(",")
+    if not set(steps) <= set(STEPS):
+        parser.error(f"unknown step in --only: {args.only}")
+    if not set(args.models) <= set(MODELS):
+        parser.error(f"unknown model, choose from: {', '.join(MODELS)}")
+    main(args.models, steps)

@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="trs">
     <Package name="m3tr">
+        <Key ID="STR_trs_m3tr_Antenna_DescriptionShort">
+            <English>Long whip antenna for the M3TR</English>
+        </Key>
+        <Key ID="STR_trs_m3tr_Antenna_DisplayName">
+            <English>M3TR Whip Antenna</English>
+        </Key>
+        <Key ID="STR_trs_m3tr_Battery_DescriptionShort">
+            <English>Battery for the M3TR</English>
+        </Key>
+        <Key ID="STR_trs_m3tr_Battery_DisplayName">
+            <English>M3TR Battery</English>
+        </Key>
+        <Key ID="STR_trs_m3tr_DescriptionShort">
+            <English>Manpack radio</English>
+        </Key>
         <Key ID="STR_trs_m3tr_DisplayName">
             <English>M3TR</English>
         </Key>

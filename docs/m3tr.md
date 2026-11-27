@@ -3,7 +3,24 @@
 A military manpack transceiver on its battery, with a long whip antenna.
 
 !!! note "In development"
-    The M3TR is currently a decoration object only. It doesn't work as a radio yet.
+    The M3TR is currently an inventory item and a decoration object. It doesn't work as a radio yet.
+
+## Inventory items
+
+| Classname | Name | Mass |
+|---|---|---|
+| `trs_m3tr` | M3TR | 120 |
+| `trs_m3tr_battery` | M3TR Battery | 40 |
+| `trs_m3tr_antenna` | M3TR Whip Antenna | 5 |
+
+They are available in the Arsenal and can be added to units and containers by script:
+
+```sqf
+player addItem "trs_m3tr";
+_crate addItemCargoGlobal ["trs_m3tr_battery", 4];
+```
+
+The battery and antenna are separate items for now. Fitting them to the radio comes later.
 
 ## Placing it
 

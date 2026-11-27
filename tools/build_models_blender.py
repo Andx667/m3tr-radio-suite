@@ -1,8 +1,9 @@
 """Blender half of tools/build_models.py. Not meant to be run directly.
 
-Assembles the source entities into one model, adds the LODs and exports an
-MLOD P3D with the Arma 3 Object Builder extension. Takes one JSON argument
-after "--" (see build_p3d in build_models.py).
+Assembles the source entities into one model, renders its inventory icon,
+adds the LODs and exports an MLOD P3D with the Arma 3 Object Builder
+extension. Takes one JSON argument after "--" (see run_blender in
+build_models.py).
 """
 
 import json
@@ -14,14 +15,15 @@ import sys
 import addon_utils
 import bmesh
 import bpy
-from mathutils import Matrix
+from mathutils import Euler, Matrix, Quaternion, Vector
 
 job = json.loads(sys.argv[sys.argv.index("--") + 1])
 
 A3OB = "bl_ext.user_default.Arma3ObjectBuilder"
 
-# Visual LOD resolution -> decimate ratio
+# Visual LOD resolution -> decimate ratio. Decimated LODs below MIN_LOD_FACES are left out.
 VISUAL_LODS = ((1, 1.0), (2, 0.4), (4, 0.12))
+MIN_LOD_FACES = 300
 LOD_VISUAL, LOD_SHADOW, LOD_GEOMETRY, LOD_PHYSX, LOD_FIRE = "0", "4", "6", "8", "15"
 
 
@@ -64,34 +66,110 @@ def boxes(name, extents, mass=0.0):
     return link(name, mesh)
 
 
+def placement(offset, rotation):
+    # rotation is degrees about Z, or [x, y, z] degrees applied in that order
+    if not isinstance(rotation, list):
+        rotation = [0, 0, rotation]
+    return Matrix.Translation(offset) @ Euler([math.radians(a) for a in rotation], "XYZ").to_matrix().to_4x4()
+
+
 def assemble():
     parts = []
-    for entity, offset, *rotation in job["parts"]:
-        placement = Matrix.Translation(offset) @ Matrix.Rotation(math.radians(rotation[0] if rotation else 0), 4, "Z")
+    for entity, offset, *extra in job["parts"]:
+        matrix_part = placement(offset, extra[0] if extra else 0)
+        keep = extra[1] if len(extra) > 1 else None
         path = os.path.join(job["entities"], f"{entity}.blend")
         with bpy.data.libraries.load(path, link=False) as (src, dst):
             dst.objects = list(src.objects)
-        for obj in dst.objects:
+        loaded = list(dst.objects)
+        for obj in loaded:
             bpy.context.scene.collection.objects.link(obj)
         bpy.context.view_layer.update()
-        for obj in dst.objects:
-            if obj.type != "MESH":
+        used = []
+        for obj in loaded:
+            # keep: optional list of source object name prefixes to use from this entity
+            if obj.type != "MESH" or (keep and not obj.name.startswith(tuple(keep))):
                 continue
-            matrix = placement @ obj.matrix_world
+            matrix = matrix_part @ obj.matrix_world
             obj.parent = None
             obj.data = obj.data.copy()
             obj.data.transform(matrix)
             obj.matrix_world.identity()
-            parts.append(obj)
-        for obj in dst.objects:
-            if obj.type != "MESH":
+            used.append(obj)
+        for obj in loaded:
+            if obj not in used:
                 bpy.data.objects.remove(obj)
+        parts += used
 
     with bpy.context.temp_override(active_object=parts[0], selected_editable_objects=parts):
         bpy.ops.object.join()
     obj = parts[0]
     obj.name = "visual"
 
+    if job.get("recenter"):
+        # Item models rest on the ground with their footprint centred on the origin.
+        lo, hi = bounds(obj)
+        obj.data.transform(Matrix.Translation(((lo[0] + hi[0]) / -2, (lo[1] + hi[1]) / -2, -lo[2])))
+    return obj
+
+
+def bounds(obj):
+    points = [v.co for v in obj.data.vertices]
+    return [min(p[i] for p in points) for i in range(3)], [max(p[i] for p in points) for i in range(3)]
+
+
+def render_icon(obj, path):
+    # Inventory picture, rendered with the source PBR materials on a transparent background.
+    scene = bpy.context.scene
+    for engine in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+        try:
+            scene.render.engine = engine
+            break
+        except TypeError:
+            continue
+    scene.render.film_transparent = True
+    scene.render.resolution_x = scene.render.resolution_y = 512
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    try:
+        scene.view_settings.view_transform = "Standard"
+    except TypeError:
+        pass
+    world = bpy.data.worlds.new("icon")
+    world.use_nodes = True
+    background = next(n for n in world.node_tree.nodes if n.type == "BACKGROUND")
+    background.inputs[0].default_value = (1, 1, 1, 1)
+    background.inputs[1].default_value = 0.8
+    scene.world = world
+    sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+    sun.data.energy = 3
+    sun.rotation_euler = Euler((math.radians(40), math.radians(-25), math.radians(20)))
+    scene.collection.objects.link(sun)
+
+    view = Vector(job.get("icon_view", (-0.5, 1, 0.45))).normalized()
+    camera = bpy.data.objects.new("camera", bpy.data.cameras.new("camera"))
+    camera.data.type = "ORTHO"
+    # icon_roll turns the picture, e.g. to lay long antennas diagonally across it
+    roll = Quaternion((0, 0, 1), math.radians(job.get("icon_roll", 0)))
+    camera.rotation_euler = ((-view).to_track_quat("-Z", "Y") @ roll).to_euler()
+    scene.collection.objects.link(camera)
+    scene.camera = camera
+    lo, hi = bounds(obj)
+    centre = (Vector(lo) + Vector(hi)) / 2
+    camera.location = centre + view * 10
+    camera.data.clip_end = 20
+    bpy.context.view_layer.update()
+    inverse = camera.matrix_world.inverted()
+    corners = [inverse @ Vector((x, y, z)) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]
+    camera.data.ortho_scale = 1.05 * max(max(c[i] for c in corners) - min(c[i] for c in corners) for i in (0, 1))
+    scene.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+    for item in (camera, sun):
+        bpy.data.objects.remove(item)
+    log("icon", path)
+
+
+def apply_arma_materials(obj):
     # Replace the source materials with one Arma material per texture/rvmat pair. Several
     # source materials can share a pair (e.g. Radio_2 and Radio_2_ON), so faces are remapped
     # to avoid splitting them into separate sections.
@@ -132,15 +210,23 @@ def main():
         raise RuntimeError(f"Blender extension {A3OB} (Arma 3 Object Builder) is not installed")
 
     visual = assemble()
+    if job.get("icon"):
+        render_icon(visual, job["icon"])
+    if not job.get("output"):
+        return
+    apply_arma_materials(visual)
+    faces = len(visual.data.polygons)
     for resolution, ratio in VISUAL_LODS:
+        if ratio < 1 and faces * ratio < MIN_LOD_FACES:
+            continue
         obj = visual if resolution == 1 else link(f"visual_{resolution}", visual.data.copy())
         if ratio < 1:
             mod = obj.modifiers.new("decimate", "DECIMATE")
             mod.ratio = ratio
         make_lod(obj, LOD_VISUAL, resolution)
 
-    hull = job["hull"]
-    make_lod(boxes("shadow", hull + [job["antenna"]]), LOD_SHADOW, 0)
+    hull = job.get("hull") or [bounds(visual)]
+    make_lod(boxes("shadow", hull + ([job["antenna"]] if job.get("antenna") else [])), LOD_SHADOW, 0)
     make_lod(boxes("geometry", hull, job["mass"]), LOD_GEOMETRY, props=(("autocenter", "0"),))
     make_lod(boxes("physx", hull), LOD_PHYSX)
     make_lod(boxes("fire", hull), LOD_FIRE)

@@ -8,9 +8,10 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"trs_main"};
         units[] = {QGVAR(prop)};
-        weapons[] = {};
+        weapons[] = {QUOTE(ADDON), QGVAR(battery), QGVAR(antenna)};
         VERSION_CONFIG;
     };
 };
 
 #include "CfgVehicles.hpp"
+#include "CfgWeapons.hpp"
