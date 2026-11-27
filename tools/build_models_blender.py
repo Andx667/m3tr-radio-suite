@@ -402,7 +402,7 @@ def main():
         return
     apply_arma_materials(visual)
     faces = len(visual.data.polygons)
-    for resolution, ratio in VISUAL_LODS:
+    for resolution, ratio in job.get("lods") or VISUAL_LODS:
         if ratio < 1 and faces * ratio < MIN_LOD_FACES:
             continue
         obj = visual if resolution == 1 else link(f"visual_{resolution}", visual.data.copy())

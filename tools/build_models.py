@@ -40,7 +40,12 @@ TEXTURE_SETS = {
     "trs_mr3000p": ("mr3000p", "HandheltRadio"),
     "trs_m3tr_body": ("m3tr", "Corpus_high"),
     "trs_m3tr_panel": ("m3tr", "Radio_2"),
+    "trs_m3tr_ampfilter1": ("m3tr", "Ampfilter_First"),
+    "trs_m3tr_ampfilter2": ("m3tr", "Ampfilter_Second"),
 }
+# Textures are at most this size (the 4096 sources would make the mod much bigger for detail
+# nobody sees on a radio)
+MAX_TEXTURE_SIZE = 2048
 
 # parts: [entity, offset xyz, rotation, objects]. Offsets are in metres, Blender axes (front +Y,
 # up +Z), applied after the rotation. Rotation is degrees about Z, or [x, y, z] degrees.
@@ -53,6 +58,8 @@ TEXTURE_SETS = {
 # cylinders: source objects (name prefixes) that the low LODs draw as a simple cylinder, for
 # thin antennas that decimation would otherwise make vanish.
 # recenter: move the model so it rests on Z = 0 with its footprint centred (item models).
+# lods: [[resolution, decimate ratio], ...] instead of the default visual LODs (VISUAL_LODS in
+# build_models_blender.py), for models too big for the default lowest LOD to cast a shadow.
 # icon_view: direction from the model to the camera for the inventory picture; icon_roll
 # turns the picture by that many degrees.
 # gui: radio GUI background: the parts to show, the camera direction and the knobs. Optional:
@@ -204,6 +211,28 @@ MODELS = {
         "icon_view": [0, 0.3, 1],
         "icon_roll": 45,
     },
+    "m3tr_station": {
+        "component": "m3tr",
+        "materials": {
+            "Ampfilter_First": "trs_m3tr_ampfilter1",
+            "Ampfilter_Second": "trs_m3tr_ampfilter2",
+            "Corpus_high": "trs_m3tr_body",
+            "Radio_2": "trs_m3tr_panel",
+            "Radio_2_ON": "trs_m3tr_panel",
+            "HandheltRadio": "trs_mr3000p",
+        },
+        "mass": 15.0,
+        # The M3TR in the vehicle mount, as in the vehicle mount window (m3tr_vehicle): on the
+        # radio_slot empty, without battery or antenna (the mount powers it, the antenna is the
+        # station's).
+        "parts": [
+            ["vehicle_mount", [0, 0, 0]],
+            ["m3tr_radio", [0.0918, -0.1272, 0.2883], [90, 0.01, 179.78]],
+        ],
+        # About 35k faces: one level more than the radios, so the lowest (shadow) level stays
+        # under the face count Arma accepts for shadows
+        "lods": [[1, 1.0], [2, 0.3], [4, 0.1], [8, 0.025]],
+    },
 }
 
 STEPS = ("textures", "model", "icon", "gui")
@@ -238,6 +267,9 @@ def load_rgb(name):
 
 def build_textures(name, src, data, tmp):
     co, nor, mr = (load_rgb(f"{src}_{kind}.png") for kind in ("baseColor", "normal", "metallicRoughness"))
+    if co.shape[0] > MAX_TEXTURE_SIZE:
+        size = (MAX_TEXTURE_SIZE, MAX_TEXTURE_SIZE)
+        co, nor = (np.asarray(Image.fromarray(i, "RGB").resize(size, Image.LANCZOS)) for i in (co, nor))
     images = {"co": co, "nohq": nor}
     # glTF metallicRoughness packs AO in R, roughness in G and metalness in B.
     small = np.asarray(Image.fromarray(mr, "RGB").resize((1024, 1024), Image.LANCZOS), float) / 255
