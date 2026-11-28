@@ -39,7 +39,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Fixed
 
-* MR3000P - Fix the battery being narrower than the radio: it now fills the full width below the front, like the real radio (#PR) by Andx
+* MR3000P - Fix the battery being narrower than the radio: it now fills the full width below the front, like the real radio (#27) by Andx
 
 ## [0.1.0] - 2026-09-14
 
