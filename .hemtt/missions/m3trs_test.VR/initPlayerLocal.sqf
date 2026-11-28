@@ -13,3 +13,7 @@ _player addItemToBackpack "m3trs_m3tr_antenna";
 _player addMagazine "m3trs_mr3000p_battery";
 _player addMagazine ["m3trs_mr3000p_battery", 5];
 _player addMagazine ["m3trs_m3tr_battery", 5];
+
+// ACRE2's ground spike antenna with mast, to connect the radios to (ACE3 self interaction >
+// Equipment > place it, then ACE3 interaction on it > connect)
+_player addItem "ACRE_VHF30108";

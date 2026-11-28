@@ -17,6 +17,10 @@
 
 params ["_radioId"];
 
+// The cable of ACRE2's ground spike antenna is on the antenna connector (see common's onGroundSpike)
+private _groundSpike = [_radioId, "getState", "externalAntennaConnected"] call acre_sys_data_fnc_dataEvent;
+if (!isNil "_groundSpike" && {_groundSpike select 0}) exitWith {[]};
+
 private _fitted = [_radioId, "getState", "antenna"] call acre_sys_data_fnc_dataEvent;
 if (isNil "_fitted") then {_fitted = ""};
 private _actions = [];

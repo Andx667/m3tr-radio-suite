@@ -68,10 +68,12 @@ if (acre_sys_core_interference && {count _eventData > 1}) then {
 };
 
 private _sensitivity = getNumber (([_radioId] call FUNC(getRadioConfig)) >> "sensitivityMin");
-// Without an antenna only close signals get through, unless racked (the rack's antenna is used)
+// Without an antenna only close signals get through, unless racked (the rack's antenna is used) or
+// connected to ACRE2's ground spike antenna
 private _antenna = [_radioId, "getState", "antenna"] call acre_sys_data_fnc_dataEvent;
 private _rackPower = [_radioId, "getState", "rackPower"] call acre_sys_data_fnc_dataEvent;
-if (!isNil "_antenna" && {_antenna == ""} && {isNil "_rackPower" || {_rackPower <= 0}}) then {
+private _groundSpike = [_radioId, "getState", "externalAntennaConnected"] call acre_sys_data_fnc_dataEvent;
+if (!isNil "_antenna" && {_antenna == ""} && {isNil "_rackPower" || {_rackPower <= 0}} && {isNil "_groundSpike" || {!(_groundSpike select 0)}}) then {
     _sensitivity = _sensitivity + NO_ANTENNA_RX_PENALTY;
 };
 if (_dbm < _sensitivity + (_rx getVariable ["squelch", 0])) exitWith {
