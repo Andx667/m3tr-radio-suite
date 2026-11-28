@@ -43,6 +43,12 @@
         <Key ID="STR_m3trs_common_Power">
             <English>Power</English>
         </Key>
+        <Key ID="STR_m3trs_common_RackChargeTime">
+            <English>Charge time in a vehicle rack (hours)</English>
+        </Key>
+        <Key ID="STR_m3trs_common_RackChargeTime_Description">
+            <English>How long a vehicle rack takes to charge the empty battery of a mounted radio to full, with or without the engine running. 0: racks don't charge batteries.</English>
+        </Key>
         <Key ID="STR_m3trs_common_RemoveBattery">
             <English>Remove battery (%1%2)</English>
         </Key>

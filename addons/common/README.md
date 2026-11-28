@@ -91,11 +91,12 @@ The code is our own implementation of that interface. ACRE2 and this mod are bot
 - **Settings:** batteries are opt-in.
   - `m3trs_common_batteries` turns them on. It's global and needs a mission restart.
   - Each radio gets its own battery life setting, `m3trs_common_batteryLife_<radio class>`, in hours. They're added in `initSettings.inc.sqf`, with the radio's `m3trs_batteryLife` as the default.
+  - `m3trs_common_rackChargeTime`: hours a vehicle rack takes to charge an empty battery (default 2, 0 off).
 - **Radio config:** `m3trs_battery` (its battery item), `m3trs_batteryLife` (hours) and `m3trs_batteryTransmitFactor` (how many times faster transmitting drains).
 - **Battery items:** a battery item is a magazine (`CfgMagazines`, `count = 100`) whose round count is its charge in percent. So each battery keeps its own charge in inventories and containers, and Arma syncs it.
 - **Charge, without ticking:**
   - Radio data `battery` holds `[item, charge 0-1, CBA_missionTime]`, with the item `""` when the battery is taken out. The charge is the one at that time.
-  - `fnc_getBatteryCharge` works out the current charge. A radio that is on, not in a rack (`rackPower`) and has a battery drains `1 / life` per second.
+  - `fnc_getBatteryCharge` works out the current charge. A radio that is on, not in a rack (`rackPower`) and has a battery drains `1 / life` per second. A racked radio charges `1 / (3600 * m3trs_common_rackChargeTime)` per second up to full, on or off (0: no charging). Mounting and unmounting already store the charge up to then (`fnc_updateBattery`), so the switch between draining and charging needs nothing else.
   - `getState "batteryCharge"` returns that charge (-1 without a battery), so other code doesn't need the radio data.
 - **Keeping machines in step:** ACRE2 replays data events on every machine, so the battery state is one `setState` value computed on the machine that changes it.
   - `fnc_updateBattery` stores the charge up to now before anything that changes whether the battery drains (mounting, unmounting).

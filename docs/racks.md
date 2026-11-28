@@ -19,6 +19,8 @@ One rack, `ACRE_M3TRS_VEHICLE` ("Vehicle Radio Rack"), takes either radio:
 
 The rack uses ACRE2's vehicle antenna. A radio taken out of the rack goes back to its own power (M3TR 20 W, MR3000P 5 W) and antenna.
 
+With [batteries](batteries.md) enabled, a mounted radio runs on vehicle power and the rack charges its battery (2 hours from empty by default, a CBA setting).
+
 The rack classname starts with `ACRE` because ACRE2 only tracks racks and radios with that prefix.
 
 ## Adding racks to vehicles
