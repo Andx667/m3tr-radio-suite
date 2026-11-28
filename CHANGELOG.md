@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-11-28
+
+First published release. Version 0.1.0 was never released; its changes are included here.
+
 ### Added
 
 * MR3000P - Add the MR3000P handheld radio as a placeable object in Eden and Zeus (#3) by Andx
@@ -42,9 +46,3 @@ version, and start a fresh empty [Unreleased] section above it. -->
 ### Fixed
 
 * MR3000P - Fix the battery being narrower than the radio: it now fills the full width below the front, like the real radio (#27) by Andx
-
-## [0.1.0] - 2026-09-14
-
-### Added
-
-- Initial release
