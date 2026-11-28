@@ -316,8 +316,8 @@ def bounds(obj):
     return [min(p[i] for p in points) for i in range(3)], [max(p[i] for p in points) for i in range(3)]
 
 
-def render(obj, path, view, roll=0, size=512):
-    # size: one number for a square picture, or [width, height]
+def render(obj, path, view, roll=0, size=512, extra=()):
+    # size: one number for a square picture, or [width, height]; extra: more objects to frame
     # Orthographic render with the source PBR materials on a transparent background, framed
     # to the model. Returns a function mapping world points to image coordinates (0-1, origin
     # top left) while the camera still exists.
@@ -357,6 +357,9 @@ def render(obj, path, view, roll=0, size=512):
     scene.collection.objects.link(camera)
     scene.camera = camera
     lo, hi = bounds(obj)
+    for other in extra:
+        olo, ohi = bounds(other)
+        lo, hi = [min(a, b) for a, b in zip(lo, olo)], [max(a, b) for a, b in zip(hi, ohi)]
     centre = (Vector(lo) + Vector(hi)) / 2
     camera.location = centre + view * 10
     camera.data.clip_end = 20
@@ -389,6 +392,15 @@ def knob_turn(objects, angle):
     return Matrix.Translation(centre) @ Matrix.Rotation(math.radians(angle), 4, axis) @ Matrix.Translation(-centre)
 
 
+def knob_poses(knob):
+    # One matrix per position: turned by "angles", or moved by "offsets" (metres, e.g. a battery
+    # sliding off)
+    spec = job["gui_knobs"][knob]
+    if "offsets" in spec:
+        return [Matrix.Translation(offset) for offset in spec["offsets"]]
+    return [knob_turn(knob_objects[knob], angle) for angle in spec["angles"]]
+
+
 def render_gui(obj, path):
     # Radio GUI background, plus the click regions as fractions of the image: [x, y, w, h].
     # Knobs get one frame per position: the whole radio with that knob turned. The dialog
@@ -396,14 +408,21 @@ def render_gui(obj, path):
     # background everywhere except the knob, so panel, shadows and odd-shaped pointer knobs
     # all look right. Knob regions must not overlap. Knobs cast no shadow: a turned knob's
     # shadow would change beyond its region and leave a seam at the region's edge.
+    # A "hidden" knob (the MR3000P battery) is left out of the background but still framed, so
+    # the dialog can hide or fade its picture to show the radio without it.
+    hidden = [part for knob, spec in job.get("gui_knobs", {}).items() if spec.get("hidden") for part in knob_objects[knob]]
     for objects in knob_objects.values():
         for part in objects:
             part.visible_shadow = False
-    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=job.get("gui_size", 1024))
+    for part in hidden:
+        part.hide_render = True
+    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=job.get("gui_size", 1024), extra=hidden)
+    for part in hidden:
+        part.hide_render = False
     # A knob's region covers every position it can turn to
-    for knob, spec in job.get("gui_knobs", {}).items():
+    for knob in job.get("gui_knobs", {}):
         points = list(region_points.get(knob, []))
-        region_points[knob] = [knob_turn(knob_objects[knob], a) @ p for a in spec["angles"] for p in points]
+        region_points[knob] = [pose @ p for pose in knob_poses(knob) for p in points]
     regions = {}
     for name, points in region_points.items():
         xs, ys = zip(*(project(p) for p in points))
@@ -414,15 +433,40 @@ def render_gui(obj, path):
     log("regions", regions)
 
     scene = bpy.context.scene
-    for knob, spec in job.get("gui_knobs", {}).items():
-        for index, angle in enumerate(spec["angles"]):
+    camera = scene.camera.data
+    shifts = {}
+    for knob in job.get("gui_knobs", {}):
+        # A region reaching past the picture (a battery sliding off) is rendered with the camera
+        # shifted so it fits; run_gui crops the frames by the shift (fractions of the picture)
+        x, y, w, h = regions[knob]
+        dx = min(0, x) or max(0, x + w - 1)
+        dy = min(0, y) or max(0, y + h - 1)
+        scale = max(scene.render.resolution_x, scene.render.resolution_y)
+        camera.shift_x = dx * scene.render.resolution_x / scale
+        camera.shift_y = -dy * scene.render.resolution_y / scale
+        shifts[knob] = [dx, dy]
+        poses = knob_poses(knob)
+        for index, pose in enumerate(poses):
             for part in knob_objects[knob]:
-                part.matrix_world = knob_turn(knob_objects[knob], angle)
+                part.matrix_world = pose
             scene.render.filepath = f"{os.path.splitext(path)[0]}_{knob}_{index}.png"
             bpy.ops.render.render(write_still=True)
         for part in knob_objects[knob]:
             part.matrix_world.identity()
-    log("knob frames", {k: len(v["angles"]) for k, v in job.get("gui_knobs", {}).items()})
+        if job["gui_knobs"][knob].get("hidden"):
+            # Mask of where the part shows: the rest of the radio as holdout, which cuts it out
+            # where it covers the part (run_gui turns this into the click area)
+            others = [obj] + [o for k, objects in knob_objects.items() if k != knob for o in objects]
+            for other in others:
+                other.is_holdout = True
+            scene.render.filepath = f"{os.path.splitext(path)[0]}_{knob}_mask.png"
+            bpy.ops.render.render(write_still=True)
+            for other in others:
+                other.is_holdout = False
+    camera.shift_x = camera.shift_y = 0
+    with open(os.path.splitext(path)[0] + "_shifts.json", "w") as f:
+        json.dump(shifts, f)
+    log("knob frames", {k: len(knob_poses(k)) for k in job.get("gui_knobs", {})})
 
 
 def apply_arma_materials(obj):

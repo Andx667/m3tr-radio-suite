@@ -38,6 +38,7 @@ PREP(closeGui);
 // Internal
 PREP(applyTransmitPower);
 PREP(attachAntenna);
+PREP(changeBattery);
 PREP(checkBatteries);
 PREP(getBatteryCharge);
 PREP(getBatteryLife);
@@ -62,3 +63,4 @@ PREP(registerPresets);
 PREP(setReceiving);
 PREP(renderGui);
 PREP(onKnob);
+PREP(onBattery);

@@ -24,6 +24,8 @@ class EGVAR(common,RadioDialog);
 class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     m3trs_keys[] = GUI_KEYS;
     m3trs_keyActions[] = KEY_ACTIONS;
+    // The window doesn't show the battery: a panel button changes it
+    m3trs_batteryButton = "swap";
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
@@ -73,6 +75,15 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             h = QUOTE(GUI_POWER_H * BOX_H);
         };
 
+        // Battery quick change: puts the fullest spare in (common's onBattery)
+        class BatteryButton: EGVAR(common,Knob) {
+            idc = IDC_BATTERY;
+            x = QUOTE(BOX_X + GUI_BATTERY_BUTTON_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_BATTERY_BUTTON_Y * BOX_H);
+            w = QUOTE(GUI_BATTERY_BUTTON_W * BOX_W);
+            h = QUOTE(GUI_BATTERY_BUTTON_H * BOX_H);
+            onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
+        };
         class ChannelKnob: EGVAR(common,Knob) {
             idc = IDC_CHANNEL;
             x = QUOTE(BOX_X + GUI_CHANNEL_X * BOX_W);

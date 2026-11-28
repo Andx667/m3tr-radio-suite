@@ -25,6 +25,10 @@
 // the shade that briefly darkens a pressed key
 #define IDC_KEYS 204
 #define IDC_KEY_PRESSED 304
+// Battery picture (MR3000P): its frames slide the battery off when it is swapped (changeBattery)
+#define IDC_BATTERY_PICTURE 305
+// Invisible button over the battery (onBattery): take it out, or put one in
+#define IDC_BATTERY 205
 
 // LCD controls are placed in fractions of the display region. A dialog defines LCD_BOX_X/Y/W/H
 // (its picture box) and LCD_DISPLAY_X/Y/W/H (the display region from its gui_layout.hpp) and

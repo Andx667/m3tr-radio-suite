@@ -68,12 +68,19 @@ MAX_TEXTURE_SIZE = 2048
 # so one addon can hold several radio windows.
 # keys: clickable keys, source object name prefix -> rows of key names (top to bottom, left to
 # right on screen) or "dpad" for a four-way pad; or another model's name to reuse its keys.
+# buttons: other clickable parts, region name -> source object name prefixes. They stay in the
+# picture; gui_layout.hpp gets their region (e.g. the M3TR's battery quick change button).
 # gui_only: the entry only builds a radio window (no textures, model or icon). Each knob
 # is its source objects (name prefixes) and one angle per position, in degrees about the
 # knob's vertical axis, anticlockwise seen from above, relative to the modelled position. The
 # index of a position is the state the radio window shows it for (common renderGui):
 # channel = channel index, volume = volume / 0.2, power = 0 off / 1 on. The display region is
 # found in the render (the lit LCD).
+# A moving part (the MR3000P battery) has "offsets" instead of "angles": one [x, y, z] move in
+# metres per frame of its animation, with "hidden" to leave it out of the background (the
+# dialog shows or fades its picture instead) and "frame_size" for frames larger than 128 px.
+# Its region may reach past the picture; gui_layout.hpp also gets its frame count and, for a
+# hidden part, <part>_visible: where it shows at its first position (the dialog's click area).
 
 # Volume knob without a scale (MR3000P): six positions 30 degrees apart, turning clockwise to
 # go up. Modelled at position 4, ACRE2's default volume (0.8).
@@ -108,6 +115,9 @@ MODELS = {
             "knobs": {
                 "channel": {"objects": ["HandheltRadio.011"], "angles": [-22.5 * i for i in range(16)]},
                 "volume": {"objects": ["HandheltRadio.010"], "angles": VOLUME_ANGLES},
+                # The battery slides down off the body when it is swapped (batteries addon)
+                "battery": {"objects": ["HandheltRadio_low", "HandheltRadio.023"], "hidden": True,
+                            "offsets": [[0, 0, -0.03 * i / 11] for i in range(12)], "frame_size": [512, 256]},
             },
             # Keypad: one object, each key two loose parts (body and face), named by row
             "keys": {
@@ -163,6 +173,9 @@ MODELS = {
                 "RadioMR300.157": [["esc"], ["ent"]],
                 "RadioMR300.158": "dpad",
             },
+            # The round button left of the channel selector, below the earth symbol: the
+            # real one has another use, here it changes the battery (the window doesn't show it)
+            "buttons": {"battery_button": ["RadioMR300.189", "RadioMR300.188"]},
         },
     },
     "m3tr_vehicle": {
@@ -359,7 +372,7 @@ def run_gui(name, spec, data, tmp):
         keys = MODELS[keys]["gui"]["keys"]
     job = dict(spec, parts=gui["parts"], gui_view=gui["view"], gui_knobs=knobs, gui_keys=keys, gui_size=gui.get("size", 1024),
                gui_knob_axis=gui.get("knob_axis", [0, 0, 1]),
-               gui_regions={knob: knob_spec["objects"] for knob, knob_spec in knobs.items()})
+               gui_regions={**{knob: knob_spec["objects"] for knob, knob_spec in knobs.items()}, **gui.get("buttons", {})})
     job["entities"] = os.path.join(ASSETS, "entities")
     job["output"] = job["icon"] = ""
     job["gui"] = os.path.join(tmp, f"{name}_gui.png")
@@ -374,6 +387,8 @@ def run_gui(name, spec, data, tmp):
         raise RuntimeError(f"Blender GUI render failed: {name}")
     with open(os.path.join(tmp, f"{name}_gui.json")) as f:
         regions = json.load(f)
+    with open(os.path.join(tmp, f"{name}_gui_shifts.json")) as f:
+        shifts = json.load(f)
     image = Image.open(job["gui"]).convert("RGBA")
     regions["display"] = find_display(image)
     blank_display(image, regions["display"])
@@ -392,12 +407,16 @@ def run_gui(name, spec, data, tmp):
     os.makedirs(knob_dir, exist_ok=True)
     for knob, knob_spec in knobs.items():
         x, y, w, h = regions[knob]
-        box = (round(x * image.width), round(y * image.height), round((x + w) * image.width), round((y + h) * image.height))
-        for index in range(len(knob_spec["angles"])):
+        # Frames of a region reaching past the picture were rendered shifted by that much
+        dx, dy = shifts[knob]
+        box = (round((x - dx) * image.width), round((y - dy) * image.height), round((x - dx + w) * image.width), round((y - dy + h) * image.height))
+        for index in range(len(knob_spec.get("angles") or knob_spec["offsets"])):
             frame = Image.open(os.path.join(tmp, f"{name}_gui_{knob}_{index}.png")).convert("RGBA")
             png = os.path.join(tmp, f"{knob}_{index}_ca.png")
-            frame.crop(box).resize((128, 128), Image.LANCZOS).save(png)
+            frame.crop(box).resize(tuple(knob_spec.get("frame_size", (128, 128))), Image.LANCZOS).save(png)
             to_paa(png, os.path.join(knob_dir, f"{knob}_{index}_ca.paa"))
+        if knob_spec.get("hidden"):
+            regions[f"{knob}_visible"] = visible_region(knob, regions[knob], shifts[knob], name, tmp)
     lines = [
         "// Generated by tools/build_models.py (gui step) from the GUI render. Don't edit by hand.",
         "// Regions are fractions of the GUI image width (X, W) and height (Y, H); X, Y is the top left.",
@@ -408,6 +427,8 @@ def run_gui(name, spec, data, tmp):
             continue
         for axis, value in zip("XYWH", values):
             lines.append(f"#define {prefix}_{region.upper()}_{axis} {value}")
+        if "offsets" in knobs.get(region, {}):
+            lines.append(f"#define {prefix}_{region.upper()}_FRAMES {len(knobs[region]['offsets'])}")
     if keys:
         # The dialog's key area covers only the keypad (around all keys), so it never lies over
         # a knob's button; the keys are fractions of that area.
@@ -425,6 +446,25 @@ def run_gui(name, spec, data, tmp):
     with open(os.path.join(os.path.dirname(data), gui.get("layout", "gui_layout.hpp")), "w", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
     print("gui regions", regions)
+
+
+def visible_region(knob, region, shift, name, tmp):
+    # Where a hidden part shows at its first position, from its mask render (the rest of the
+    # radio as holdout), for the dialog's click area. Only rows mostly covered count, then the
+    # columns mostly covered within them, so a thin protruding bit (the MR3000P battery's side clip) doesn't stretch the area
+    # over the keys.
+    x, y, w, h = region
+    dx, dy = shift
+    mask = Image.open(os.path.join(tmp, f"{name}_gui_{knob}_mask.png")).convert("RGBA")
+    box = (round((x - dx) * mask.width), round((y - dy) * mask.height), round((x - dx + w) * mask.width), round((y - dy + h) * mask.height))
+    alpha = np.asarray(mask.crop(box), float)[:, :, 3] > 128
+    rows = alpha.sum(axis=1)
+    ys = np.nonzero(rows > rows.max() / 2)[0]
+    cols = alpha[ys[0]:ys[-1] + 1].sum(axis=0)
+    xs = np.nonzero(cols > cols.max() / 2)[0]
+    height, width = alpha.shape
+    return [float(round(x + xs[0] / width * w, 4)), float(round(y + ys[0] / height * h, 4)),
+            float(round((xs[-1] + 1 - xs[0]) / width * w, 4)), float(round((ys[-1] + 1 - ys[0]) / height * h, 4))]
 
 
 def blank_display(image, region):
