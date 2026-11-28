@@ -28,17 +28,17 @@ _hunter setDir 180;
 private _station = createVehicle ["m3trs_m3tr_station", [4000, 4012, 0], [], 0, "CAN_COLLIDE"];
 _station setDir 180;
 
-// Accessory props (decoration only) at the station: the handset and the speaker microphone hang
-// from its sides with attachTo, as in the docs (they're modelled hanging and tip over on the
-// ground); the headset and its stand stand next to it. The props rest on their model origin, so
-// the hanging ones are attached by it: their top sits their height below the attachment point.
-(boundingBoxReal _station) params ["_min", "_max"];
+// Accessory props (decoration only) at the station. The handset and the speaker microphone are
+// modelled as the source scene hung them, cord running sideways to a connector, and their origin
+// is the bottom centre of their whole outline. So these offsets are measured, not general: the
+// station is 0.61 m wide (x +-0.304) and 0.35 m tall; the handset (0.21 m wide) sits flush on its
+// left side seen from the front, cord down to the back; the speaker mic is turned round so its
+// body sits flush on the right side, hanging a little lower (it's 0.4 m tall), cord on the ground.
 private _handset = createVehicle ["m3trs_accessories_handset", [0, 0, 0], [], 0, "CAN_COLLIDE"];
-_handset attachTo [_station, [(_max select 0) + 0.12, 0, (_max select 2) - 0.35]];
-_handset setDir 90;
+_handset attachTo [_station, [0.411, 0, 0.014]];
 private _mic = createVehicle ["m3trs_accessories_speakerMic", [0, 0, 0], [], 0, "CAN_COLLIDE"];
-_mic attachTo [_station, [(_min select 0) - 0.15, 0, (_max select 2) - 0.45]];
-_mic setDir 270;
+_mic attachTo [_station, [-0.439, 0, -0.06]];
+_mic setDir 180;
 createVehicle ["m3trs_accessories_headsetStand", [3998.6, 4012, 0], [], 0, "CAN_COLLIDE"];
 private _headset = createVehicle ["m3trs_accessories_headset", [3998, 4012, 0], [], 0, "CAN_COLLIDE"];
 _headset setDir 180;
