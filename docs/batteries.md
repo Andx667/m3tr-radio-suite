@@ -21,6 +21,7 @@ Each radio only takes its own battery.
 | Batteries | off | Turns batteries on. Changing it needs a mission restart. |
 | MR3000P battery life (hours) | 10 | How long a full battery lasts in a radio that is switched on and only receiving. |
 | M3TR battery life (hours) | 12 | The same for the M3TR. |
+| Charge time in a vehicle rack (hours) | 2 | How long a vehicle rack takes to charge an empty battery to full. 0: racks don't charge. |
 
 The defaults are about the real radios'. Most missions are shorter: lower the battery life to make batteries matter.
 
@@ -30,6 +31,10 @@ The defaults are about the real radios'. Most missions are shorter: lower the ba
 - Transmitting drains it faster: the MR3000P 5 times and the higher-power M3TR 8 times as fast as receiving.
 - A radio that is switched off doesn't drain.
 - A radio mounted in a [vehicle rack](racks.md) runs on vehicle power and doesn't drain either.
+
+## Charging in a vehicle rack
+
+A radio mounted in a vehicle rack charges its battery, engine running or not: with the default setting, an empty battery is full after 2 hours, a half-empty one after 1. The battery bars on the display fill up, and the BAT menu page shows `CHARGING` and the charge, then `BATTERY FULL`. Batteries can only be swapped on carried radios: to charge a spare, put it in a radio, mount that, and take the radio out again once it's charged.
 
 The charge shows on the radio's display: battery bars on the MR3000P, a battery gauge on the M3TR. Below 10% it blinks. When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
 

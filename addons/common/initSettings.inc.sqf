@@ -11,6 +11,17 @@
     true
 ] call CBA_fnc_addSetting;
 
+// How long a vehicle rack takes to charge an empty battery of a mounted radio; 0: no charging.
+// Read by fnc_getBatteryCharge.
+[
+    QGVAR(rackChargeTime),
+    "SLIDER",
+    [LSTRING(RackChargeTime), LSTRING(RackChargeTime_Description)],
+    [LSTRING(SettingsCategory), LSTRING(BatteriesCategory)],
+    [0, 24, 2, 1],
+    1
+] call CBA_fnc_addSetting;
+
 // Battery life per radio with a battery, default from its config (real-life value). Read by
 // fnc_getBatteryLife.
 {
