@@ -27,8 +27,9 @@ params ["_radioId", "_radioData", "_index", "_channel"];
 
 if (isNil "_channel") exitWith {nil};
 private _power = _radioData getVariable ["rackPower", 0];
-// A racked radio uses the rack's antenna, so a missing antenna only matters when carried
-if (_power <= 0 && {(_radioData getVariable ["antenna", "fitted"]) == ""}) then {_power = NO_ANTENNA_POWER};
+// A racked radio uses the rack's antenna, so a missing antenna only matters when carried and not
+// connected to ACRE2's ground spike antenna
+if (_power <= 0 && {(_radioData getVariable ["antenna", "fitted"]) == ""} && {!((_radioData getVariable ["externalAntennaConnected", [false]]) select 0)}) then {_power = NO_ANTENNA_POWER};
 private _frequency = ((_radioData getVariable ["frequencies", []]) select {_x select 0 == _index}) param [0, [0, 0]] select 1;
 private _tone = ((_radioData getVariable ["tones", []]) select {_x select 0 == _index}) param [0, [0, -1]] select 1;
 if (_power <= 0 && {_frequency <= 0} && {_tone < 0}) exitWith {_channel};

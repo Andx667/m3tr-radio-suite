@@ -50,4 +50,13 @@ class CfgAcreComponents {
         compatibleRadios[] = {"ACRE_M3TRS_MR3000P", "ACRE_M3TRS_M3TR"};
         m3trs_isAntenna = 1;
     };
+
+    // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, like ACRE2's
+    // handhelds and manpacks: it's TNC like the radio's antenna connector. See common's README.
+    class ACRE_243CM_VHF_TNC: ACRE_BaseAntenna {
+        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
+    };
+    class ACRE_643CM_VHF_TNC: ACRE_BaseAntenna {
+        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
+    };
 };
