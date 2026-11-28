@@ -3,27 +3,35 @@
     <Package name="m3tr">
         <Key ID="STR_m3trs_m3tr_Antenna_DescriptionShort">
             <English>Antenna for the M3TR</English>
+            <German>Antenne für das M3TR</German>
         </Key>
         <Key ID="STR_m3trs_m3tr_Antenna_DisplayName">
             <English>M3TR Antenna</English>
+            <German>M3TR-Antenne</German>
         </Key>
         <Key ID="STR_m3trs_m3tr_Battery_DescriptionShort">
             <English>Battery for the M3TR</English>
+            <German>Akku für das M3TR</German>
         </Key>
         <Key ID="STR_m3trs_m3tr_Battery_DisplayName">
             <English>M3TR Battery</English>
+            <German>M3TR-Akku</German>
         </Key>
         <Key ID="STR_m3trs_m3tr_DescriptionShort">
             <English>Manpack radio</English>
+            <German>Tornisterfunkgerät</German>
         </Key>
         <Key ID="STR_m3trs_m3tr_DisplayName">
             <English>M3TR</English>
+            <German>M3TR</German>
         </Key>
         <Key ID="STR_m3trs_m3tr_Station_DisplayName">
             <English>M3TR Radio Station</English>
+            <German>M3TR-Funkstation</German>
         </Key>
         <Key ID="STR_m3trs_m3tr_Vehicle_DisplayName">
             <English>Vehicle Radio Rack</English>
+            <German>Fahrzeug-Funkanlage</German>
         </Key>
     </Package>
 </Project>

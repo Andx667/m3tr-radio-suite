@@ -3,18 +3,23 @@
     <Package name="batteries">
         <Key ID="STR_m3trs_batteries_Battery">
             <English>Battery: %1</English>
+            <German>Akku: %1</German>
         </Key>
         <Key ID="STR_m3trs_batteries_InsertBattery">
             <English>Insert battery (%1%2)</English>
+            <German>Akku einsetzen (%1%2)</German>
         </Key>
         <Key ID="STR_m3trs_batteries_NoBattery">
             <English>none</English>
+            <German>keiner</German>
         </Key>
         <Key ID="STR_m3trs_batteries_RemoveBattery">
             <English>Remove battery (%1%2)</English>
+            <German>Akku entnehmen (%1%2)</German>
         </Key>
         <Key ID="STR_m3trs_batteries_SwapBattery">
             <English>Swap to battery (%1%2)</English>
+            <German>Tauschen gegen Akku (%1%2)</German>
         </Key>
     </Package>
 </Project>

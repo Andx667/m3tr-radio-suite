@@ -3,18 +3,23 @@
     <Package name="antennas">
         <Key ID="STR_m3trs_antennas_Antenna">
             <English>Antenna: %1</English>
+            <German>Antenne: %1</German>
         </Key>
         <Key ID="STR_m3trs_antennas_AttachAntenna">
             <English>Attach %1</English>
+            <German>%1 anbringen</German>
         </Key>
         <Key ID="STR_m3trs_antennas_NoAntenna">
             <English>none</English>
+            <German>keine</German>
         </Key>
         <Key ID="STR_m3trs_antennas_RemoveAntenna">
             <English>Remove %1</English>
+            <German>%1 abnehmen</German>
         </Key>
         <Key ID="STR_m3trs_antennas_SwapAntenna">
             <English>Swap to %1</English>
+            <German>Tauschen gegen %1</German>
         </Key>
     </Package>
 </Project>
