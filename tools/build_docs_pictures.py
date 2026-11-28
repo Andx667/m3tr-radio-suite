@@ -8,7 +8,8 @@ Each picture is the radio's window as the game shows it: the window picture, its
 battery pictures and the LCD's home screen in Arma's LCD14 font, with labels in the style of the
 R&S brochure: a blue heading and a short text at the side, and a thin line from there to the
 control (straight, or with one turn). Positions come from the generated gui_layout.hpp, so the
-lines follow the build. Needs Pillow, Arma 3 Tools (ImageToPAA, BankRev, see build_models.py), the
+lines follow the build. Each picture is written twice on a transparent background, in the
+colours of the docs' light and dark theme (<radio>_controls.png, <radio>_controls_dark.png). Needs Pillow, Arma 3 Tools (ImageToPAA, BankRev, see build_models.py), the
 game (ARMA3, for the font) and Windows' Arial.
 """
 
@@ -28,7 +29,10 @@ ARMA3 = os.environ.get("ARMA3", r"E:\SteamLibrary\steamapps\common\Arma 3")
 BANKREV = os.path.join(bm.A3_TOOLS, "BankRev", "BankRev.exe")
 OUT = os.path.join(bm.ROOT, "docs", "images")
 FONT, FONT_BOLD = r"C:\Windows\Fonts\arial.ttf", r"C:\Windows\Fonts\arialbd.ttf"
-BLUE, BLACK, LCD = (0, 150, 214), (0, 0, 0), (48, 51, 92)
+LCD = (48, 51, 92)
+# File suffix -> heading and ink colour: the docs theme's link blues (docs/stylesheets/extra.css)
+# with black, and for the dark theme (shown with #only-dark) its lighter blue with light grey
+VARIANTS = {"": ((26, 117, 168), (20, 20, 20)), "_dark": ((88, 182, 228), (215, 218, 205))}
 # Window picture scale, label column width, line width
 SCALE, COLUMN, LINE = 1.5, 330, 2
 
@@ -239,26 +243,35 @@ def build(name):
     above = max([0] + [text_height(t) - ((ly * H - box[1]) * SCALE) + 10 for _, ly, _, t, _, _ in labels])
     below = max([0] + [((ly * H - box[1]) * SCALE) - radio.height + 16 for _, ly, _, _, _, _ in labels])
     top = round(max(above, 20))
-    canvas = Image.new("RGB", (radio.width + 2 * COLUMN, round(top + radio.height + max(below, 20))), (255, 255, 255))
-    canvas.paste(radio, (COLUMN, top), radio)
-    draw = ImageDraw.Draw(canvas)
+    size = (radio.width + 2 * COLUMN, round(top + radio.height + max(below, 20)))
+    # Headings and ink (text, lines) as masks, coloured per variant below
+    headings, ink = Image.new("L", size), Image.new("L", size)
+    draw_headings, draw_ink = ImageDraw.Draw(headings), ImageDraw.Draw(ink)
     for side, line_y, heading, text, tx, ty in labels:
         x, y = to_canvas(tx, ty)
         _, ly = to_canvas(0, line_y)
-        edge = 12 if side == "left" else canvas.width - 12
-        # Heading and text above the line, at the outer edge like the brochure
+        edge = 12 if side == "left" else size[0] - 12
+        # Heading and text above the line, at the outer edge
         anchor = "ls" if side == "left" else "rs"
         align = "left" if side == "left" else "right"
         lines = text.split("\n") if text else []
         base = ly - 8 - 21 * len(lines)
-        draw.text((edge, base), heading, font=heading_font, fill=BLUE, anchor=anchor)
+        draw_headings.text((edge, base), heading, font=heading_font, fill=255, anchor=anchor)
         for i, line in enumerate(lines):
-            draw.text((edge, base + 21 * (i + 1)), line, font=text_font, fill=BLACK, anchor=anchor, align=align)
-        draw.line([(edge, ly), (x, ly), (x, y)], fill=BLACK, width=LINE)
+            draw_ink.text((edge, base + 21 * (i + 1)), line, font=text_font, fill=255, anchor=anchor, align=align)
+        draw_ink.line([(edge, ly), (x, ly), (x, y)], fill=255, width=LINE)
     os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, f"{name}_controls.png")
-    canvas.save(path, optimize=True)
-    print(path, canvas.size)
+    for suffix, (heading_color, ink_color) in VARIANTS.items():
+        # Transparent, so the picture sits on the docs page's own background
+        canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+        canvas.alpha_composite(radio, (COLUMN, top))
+        for mask, color in ((ink, ink_color), (headings, heading_color)):
+            layer = Image.new("RGBA", size, color)
+            layer.putalpha(mask)
+            canvas.alpha_composite(layer)
+        path = os.path.join(OUT, f"{name}_controls{suffix}.png")
+        canvas.save(path, optimize=True)
+        print(path, canvas.size)
 
 
 def main():

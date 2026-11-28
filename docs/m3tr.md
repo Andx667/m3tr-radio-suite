@@ -8,7 +8,8 @@ The M3TR works like the ACRE2 radios: pick it up, select it with the ACRE2 radio
 
 In the radio window (the control panel seen from above):
 
-![The M3TR radio window with its controls](images/m3tr_controls.png)
+![The M3TR radio window with its controls](images/m3tr_controls.png#only-light)
+![The M3TR radio window with its controls](images/m3tr_controls_dark.png#only-dark)
 
 | Control | Left click | Right click |
 |---|---|---|
