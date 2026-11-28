@@ -34,7 +34,7 @@ Besides the home screen, the radio has six menu pages. The page number shows top
 | FREQ | Type a new frequency for the current channel as six digits (MHz with three decimals, for example `045500` for 45.500 MHz) and press ENT. The radio then sends and receives on it on that channel for the rest of the mission, for everyone who uses this radio. Other radios keep their frequency, so set it on every radio of the net. Only frequencies in the radio's band are accepted (30 to 512 MHz). |
 | TONE | The current channel's CTCSS tone: type it as four digits (Hz with one decimal, for example `2503` for 250.3 Hz) or `0` for off, and press ENT. Only the 50 standard CTCSS tones are accepted. With a tone the radio sends it and only hears transmissions that carry the same tone. Off by default. |
 | BAT | Battery charge and how long it lasts. In a rack: vehicle power and the battery charging. |
-| ANT | The fitted antenna, or none (very short range only). In a rack: the vehicle antenna. |
+| ANT | The fitted antenna, or none (very short range only). In a rack: the vehicle antenna. On the ground spike antenna: GROUND SPIKE. |
 | LINK | The power the radio transmits with and the strength of the signal it receives (or last heard). |
 
 | Key | Action |
