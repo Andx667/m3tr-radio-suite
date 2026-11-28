@@ -8,8 +8,8 @@
     <a href="https://github.com/Andx667/m3tr-radio-suite/issues">
         <img src="https://img.shields.io/github/issues-raw/Andx667/m3tr-radio-suite.svg?style=flat-square&label=Issues" alt="M3TR Radio Suite Issues">
     </a>
-    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=0">
-        <img src="https://img.shields.io/steam/downloads/0.svg?style=flat-square&label=Downloads" alt="M3TR Radio Suite Downloads">
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3847288712">
+        <img src="https://img.shields.io/steam/downloads/3847288712.svg?style=flat-square&label=Downloads" alt="M3TR Radio Suite Downloads">
     </a>
     <a href="https://github.com/Andx667/m3tr-radio-suite/blob/main/LICENSE">
         <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="M3TR Radio Suite License">
@@ -26,7 +26,7 @@ __M3TR Radio Suite__ (M3TRS) is an ACRE2 radio suite built around the M3TR famil
 The project is entirely __open-source__ and any contributions are welcome.
 
 Documentation: <https://andx667.github.io/m3tr-radio-suite/>
-Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=0>
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3847288712>
 Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features
