@@ -64,4 +64,3 @@ PREP(setReceiving);
 PREP(renderGui);
 PREP(onKnob);
 PREP(onBattery);
-PREP(onGroundSpike);

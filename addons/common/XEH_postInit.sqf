@@ -1,20 +1,6 @@
 #include "script_component.hpp"
 
-// ACRE2's ground spike antenna connects on the server; onGroundSpike takes the fitted antenna off.
-// ACRE2's own event (see README), whose handler ACRE2 adds in its preInit, so this runs after it.
-if (isServer) then {
-    ["acre_sys_gsa_connectGsa", {_this call FUNC(onGroundSpike)}] call CBA_fnc_addEventHandler;
-};
-
 if (!hasInterface) exitWith {};
-
-// On the machine of the player who connected the ground spike antenna, where the antenna item goes
-[QGVAR(antennaRemovedForGroundSpike), {
-    params ["_radioId", "_unit"];
-    private _antenna = [_radioId, "getState", "antenna"] call acre_sys_data_fnc_dataEvent;
-    if !([_radioId, _unit] call FUNC(removeAntenna)) exitWith {};
-    [format [LLSTRING(AntennaRemovedForGroundSpike), getText (configFile >> "CfgWeapons" >> _antenna >> "displayName")]] call CBA_fnc_notify;
-}] call CBA_fnc_addEventHandler;
 
 // ACRE2's generic radio sounds, used for PTT, reception and knob clicks
 {
