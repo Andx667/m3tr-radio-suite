@@ -8,3 +8,6 @@ releases
 
 # docs build
 site/
+
+# sources
+*.pdf
