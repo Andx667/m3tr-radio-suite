@@ -31,6 +31,6 @@ The MR3000P handheld radio. In-game names use the real radio names, as ACRE2 doe
 
 ## Known limits
 
-- One texture state only: the display uses the lit texture and has no emissive glow.
+- One texture state only: the model's display is always blank and unlit (the base colour texture; the source's emissive texture with the lit reading isn't used, and the rvmat has no glow). The inventory pictures show it lit: they're rendered with the source materials.
 - No Eden preview image (`editorPreview`).
 - No named selections or animations yet: the models always show the antenna, also when it was taken off.

@@ -65,7 +65,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `Ampfilter_First`, `Ampfilter_Second` | `Ampfilter_*` (4096²) | Vehicle mount |
 | `Telephone`, `HandRadio`, `Headphones`, `HeadphoneHolder` | matching textures (4096²) | Accessories |
 
-The `_ON`/`_OFF` materials are the powered and unpowered display variants. They're the obvious candidates for a hidden-selection texture swap when a radio is switched on.
+The `_ON`/`_OFF` materials are the powered and unpowered display variants. They differ only in emission strength and share the same textures; the base colour shows a blank, unlit display, the emissive texture the lit reading. The in-game models use the base colour only, so their displays always look off; a lit display would need the emissive texture in its own material (e.g. a hidden-selection swap).
 
 ## Building the in-game models
 
