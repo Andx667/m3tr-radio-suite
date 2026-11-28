@@ -91,11 +91,12 @@ MODELS = {
         "component": "mr3000p",
         "materials": {"HandheltRadio": "m3trs_mr3000p"},
         "mass": 1.0,
-        # The battery slides into the body shell, the antenna sits on the TNC connector at
-        # the top left (seen from the front).
+        # The battery slides into the body shell, flush with its sides (as wide as the shell, see
+        # assets/README.md), the antenna sits on the TNC connector at the top left (seen from the
+        # front).
         "parts": [
             ["mr3000p_body", [0, 0, 0]],
-            ["mr3000p_battery", [-0.0033, -0.0004, 0]],
+            ["mr3000p_battery", [-0.0053, -0.0004, 0]],
             ["mr3000p_antenna_short", [-0.0353, -0.0081, 0.1848]],
         ],
         # Source objects drawn as a simple cylinder in the low LODs (see build_models_blender.py)
@@ -107,7 +108,7 @@ MODELS = {
         "gui": {
             "parts": [
                 ["mr3000p_body", [0, 0, 0]],
-                ["mr3000p_battery", [-0.0033, -0.0004, 0]],
+                ["mr3000p_battery", [-0.0053, -0.0004, 0]],
             ],
             "view": [0, 1, 0.5],
             # Left and right knurled knobs on top, seen from the front. Endless knobs: the

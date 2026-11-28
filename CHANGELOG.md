@@ -37,6 +37,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * Change the license from MIT to GPL-3.0, like ACRE2 (#14) by Andx
 * Main - Change the mod's name to M3TR Radio Suite: the prefix is now `m3trs`, so all classnames, functions, events and settings change (e.g. `ACRE_TRS_MR3000P` is now `ACRE_M3TRS_MR3000P`) (#19) by Andx
 
+### Fixed
+
+* MR3000P - Fix the battery being narrower than the radio: it now fills the full width below the front, like the real radio (#27) by Andx
+
 ## [0.1.0] - 2026-09-14
 
 ### Added
