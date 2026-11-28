@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="m3trs">
     <Package name="common">
+        <Key ID="STR_m3trs_common_AntennaRemovedForGroundSpike">
+            <English>%1 removed to connect the ground spike antenna</English>
+            <German>%1 abgenommen, um die BBA anzuschließen</German>
+        </Key>
         <Key ID="STR_m3trs_common_Batteries">
             <English>Batteries</English>
             <German>Akkus</German>

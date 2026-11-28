@@ -20,6 +20,9 @@
 params ["_radioId", "_unit", "_antenna"];
 
 if !(_antenna in (items _unit)) exitWith {false};
+// The cable of ACRE2's ground spike antenna is on the antenna connector
+private _groundSpike = [_radioId, "getState", "externalAntennaConnected"] call acre_sys_data_fnc_dataEvent;
+if (!isNil "_groundSpike" && {_groundSpike select 0}) exitWith {false};
 
 private _old = [_radioId, "getState", "antenna"] call acre_sys_data_fnc_dataEvent;
 _unit removeItem _antenna;
@@ -27,11 +30,6 @@ if (!isNil "_old" && {_old != ""}) then {
     [_unit, _old] call FUNC(giveItem);
 };
 
-// While ACRE2's ground spike antenna is connected it holds the connector: only remember the antenna,
-// onGroundSpikeDisconnected fits it when the cable comes off
-private _groundSpike = [_radioId, "getState", "externalAntennaConnected"] call acre_sys_data_fnc_dataEvent;
-if (isNil "_groundSpike" || {!(_groundSpike select 0)}) then {
-    [_radioId, 0, _antenna, call acre_main_fnc_fastHashCreate, true] call acre_sys_components_fnc_attachSimpleComponent;
-};
+[_radioId, 0, _antenna, call acre_main_fnc_fastHashCreate, true] call acre_sys_components_fnc_attachSimpleComponent;
 [_radioId, "setState", ["antenna", _antenna]] call acre_sys_data_fnc_dataEvent;
 true

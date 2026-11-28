@@ -31,6 +31,6 @@ A radio mounted in a [vehicle rack](racks.md) uses the vehicle's antenna, so its
 
 Both radios connect to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast), like ACRE2's own handhelds and manpacks: place the antenna, then ACE3 interaction on it > connect your radio. The radio then transmits and receives from the antenna, higher up and with its gain, which gives a fixed post more range without a vehicle. It keeps its own transmit power (MR3000P 5 W, M3TR 20 W).
 
-- It also works with the radio's own antenna taken off.
-- Swapping the radio's antenna while it is connected changes the antenna it gets back when the cable comes off.
-- When the cable comes off (disconnected, picked up, or walked away too far), the radio has its own antenna again, the one that was fitted before or swapped in meanwhile.
+- Connecting takes the radio's antenna off, because the cable goes on the antenna connector: the antenna goes into your inventory (or on the ground if there's no room).
+- While connected, no antenna can be attached.
+- When the cable comes off (disconnected, picked up, or walked away too far), the radio has no antenna. Attach one again (*Radios* > the radio > *Antenna: none*, see above).
