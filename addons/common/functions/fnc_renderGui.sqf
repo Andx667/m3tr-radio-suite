@@ -2,7 +2,7 @@
 /*
  * Author: Andx
  * Updates the radio dialog: LCD (layout and fields of the current menu page, see menuHome), knob
- * positions and knob tooltips.
+ * positions, knob tooltips, and the battery picture and its button.
  *
  * Arguments:
  * 0: Radio dialog <DISPLAY> (default: the open radio dialog)
@@ -72,5 +72,26 @@ if (_knobImages != "") then {
         [IDC_VOLUME_PICTURE, "volume", round (_volume / VOLUME_STEP)],
         [IDC_POWER_PICTURE, "power", parseNumber _on]
     ];
+};
+// Battery picture (MR3000P): shown while a battery is in; changeBattery runs it while animating.
+// The battery button (onBattery) takes the battery out or puts the fullest carried one in.
+private _batteryButton = _display displayCtrl IDC_BATTERY;
+if (!isNull _batteryButton) then {
+    private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent;
+    if !(GVAR(batteryAnimating)) then {
+        (_display displayCtrl IDC_BATTERY_PICTURE) ctrlShow (_charge >= 0);
+    };
+    private _clickable = GVAR(batteries) && {_radioId in ([player] call FUNC(getCarriedRadios))};
+    _batteryButton ctrlShow _clickable;
+    if (!_clickable) exitWith {};
+    private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "m3trs_battery");
+    private _counts = ((magazinesAmmo player) select {(_x select 0) == _battery}) apply {_x select 1};
+    private _slot = getText (configFile >> getText (GVAR(currentGuiConfig) >> "m3trs_dialog") >> "m3trs_batteryButton") == "slot";
+    _batteryButton ctrlSetTooltip (switch (true) do {
+        case (_slot && {_charge >= 0}): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};
+        case (_counts isEqualTo []): {LLSTRING(NoSpareBattery)};
+        case (_charge >= 0): {format [LLSTRING(SwapBattery), selectMax _counts, "%"]};
+        default {format [LLSTRING(InsertBattery), selectMax _counts, "%"]};
+    });
 };
 (_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), [LLSTRING(Off), LLSTRING(On)] select _on];

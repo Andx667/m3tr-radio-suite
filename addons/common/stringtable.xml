@@ -8,7 +8,7 @@
             <English>Batteries</English>
         </Key>
         <Key ID="STR_m3trs_common_Batteries_Description">
-            <English>Radios run on batteries that drain while switched on, faster while transmitting. An empty radio switches off until its battery is swapped (ACE3 self interaction &gt; Radios). Radios in a vehicle rack run on vehicle power.</English>
+            <English>Radios run on batteries that drain while switched on, faster while transmitting. An empty radio switches off until its battery is swapped (in the radio window, or ACE3 self interaction &gt; Radios). Radios in a vehicle rack run on vehicle power.</English>
         </Key>
         <Key ID="STR_m3trs_common_BatteryEmpty">
             <English>%1 battery empty</English>
@@ -28,6 +28,12 @@
         <Key ID="STR_m3trs_common_ChannelDescription">
             <English>Channel %1</English>
         </Key>
+        <Key ID="STR_m3trs_common_InsertBattery">
+            <English>Insert battery (%1%2)</English>
+        </Key>
+        <Key ID="STR_m3trs_common_NoSpareBattery">
+            <English>No spare battery</English>
+        </Key>
         <Key ID="STR_m3trs_common_Off">
             <English>Off</English>
         </Key>
@@ -37,8 +43,14 @@
         <Key ID="STR_m3trs_common_Power">
             <English>Power</English>
         </Key>
+        <Key ID="STR_m3trs_common_RemoveBattery">
+            <English>Remove battery (%1%2)</English>
+        </Key>
         <Key ID="STR_m3trs_common_SettingsCategory">
             <English>M3TR Radio Suite</English>
+        </Key>
+        <Key ID="STR_m3trs_common_SwapBattery">
+            <English>Swap to battery (%1%2)</English>
         </Key>
     </Package>
 </Project>

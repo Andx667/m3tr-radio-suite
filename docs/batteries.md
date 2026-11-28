@@ -3,7 +3,7 @@
 Each radio comes with a full battery. With batteries enabled, the battery drains while the radio is switched on, and an empty radio switches off until its battery is swapped.
 
 !!! info "Requirements"
-    Batteries are off by default: enable them in the CBA settings. Swapping batteries is done through the [ACE3](https://github.com/acemod/ACE3) interaction menu; without ACE3, a radio's battery can't be changed.
+    Batteries are off by default: enable them in the CBA settings. Batteries can be swapped in the radio window, or through the [ACE3](https://github.com/acemod/ACE3) interaction menu, which also lets you pick which battery.
 
 | Battery | Classname | Fits | Battery life (default) |
 |---|---|---|---|
@@ -39,6 +39,15 @@ Open ACE3 self interaction (default <kbd>Ctrl</kbd>+<kbd>Win</kbd>) > *Radios* (
 
 - *Remove battery* takes the battery out and puts it in your inventory (on the ground if you have no room). Without a battery the radio is off.
 - *Insert battery* / *Swap to battery* puts in a battery you carry, one entry per charge level, fullest first. A battery already in the radio goes back to your inventory with its charge.
+
+On the MR3000P, these open the radio window and you see the battery slide off and the new one slide on. Closing the window early still swaps the battery.
+
+### In the radio window
+
+- **MR3000P:** click the battery (the black block at the bottom) to take it out. Click the empty space where it was to put in the fullest battery you carry.
+- **M3TR:** the window doesn't show the battery. The round button left of the channel selector is a quick change: it puts in the fullest battery you carry, also when the radio is off with an empty battery.
+
+The tooltip shows what a click does. To put in a particular battery, use the ACE3 entries above.
 
 ## Spare batteries
 

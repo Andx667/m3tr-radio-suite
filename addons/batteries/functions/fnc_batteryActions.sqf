@@ -26,7 +26,7 @@ private _actions = [];
 if (_charge >= 0) then {
     private _action = [QGVAR(remove), format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"], _picture, {
         params ["", "", "_radioId"];
-        [_radioId, ACE_player] call EFUNC(common,removeBattery);
+        [_radioId, {_this call EFUNC(common,removeBattery)}, [_radioId, ACE_player]] call EFUNC(common,changeBattery);
     }, {true}, {}, _radioId] call ace_interact_menu_fnc_createAction;
     _actions pushBack [_action, [], ACE_player];
 };
@@ -40,7 +40,7 @@ _counts sort false;
     private _action = [format [QGVAR(insert_%1), _x], format [_text, _x, "%"], _picture, {
         params ["", "", "_params"];
         _params params ["_radioId", "_count"];
-        [_radioId, ACE_player, _count] call EFUNC(common,insertBattery);
+        [_radioId, {_this call EFUNC(common,insertBattery)}, [_radioId, ACE_player, _count]] call EFUNC(common,changeBattery);
     }, {true}, {}, [_radioId, _x]] call ace_interact_menu_fnc_createAction;
     _actions pushBack [_action, [], ACE_player];
 } forEach _counts;

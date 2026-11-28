@@ -16,6 +16,7 @@ In the radio window (the control panel seen from above):
 | VOL knob (top left) | Volume up | Volume down |
 | OFF / RX / RX-TX switch (middle) | Switch on | Switch off |
 | Channel selector (bottom) | Next channel | Previous channel |
+| Round button left of the channel selector | Battery quick change: puts in the fullest battery you carry | |
 
 The channel selector points at 1 to 9 for channels 1 to 9 and at MORE for channels 10 to 16; the display always shows the exact channel.
 

@@ -18,6 +18,7 @@ GVAR(radioClasses) = (configProperties [configFile >> "CfgAcreComponents", "isCl
 
 if (hasInterface) then {
     GVAR(currentRadioId) = "";
+    GVAR(batteryAnimating) = false;
     GVAR(lcdControls) = [];
     // Radio menu pages, see fnc_menuHome; the order is the order of the pages on the radio
     GVAR(menuOrder) = ["home", "channel", "frequency", "tone", "battery", "antenna", "link"];
