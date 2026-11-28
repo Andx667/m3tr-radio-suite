@@ -32,11 +32,11 @@ The defaults are about the real radios'. Most missions are shorter: lower the ba
 - A radio that is switched off doesn't drain.
 - A radio mounted in a [vehicle rack](racks.md) runs on vehicle power and doesn't drain either.
 
+The charge shows on the radio's display: battery bars on the MR3000P, a battery gauge on the M3TR. Below 10% it blinks. When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
+
 ## Charging in a vehicle rack
 
 A radio mounted in a vehicle rack charges its battery, engine running or not: with the default setting, an empty battery is full after 2 hours, a half-empty one after 1. The battery bars on the display fill up, and the BAT menu page shows `CHARGING` and the charge, then `BATTERY FULL`. Batteries can only be swapped on carried radios: to charge a spare, put it in a radio, mount that, and take the radio out again once it's charged.
-
-The charge shows on the radio's display: battery bars on the MR3000P, a battery gauge on the M3TR. Below 10% it blinks. When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
 
 ## Swapping
 
@@ -50,7 +50,7 @@ On the MR3000P, these open the radio window and you see the battery slide off an
 ### In the radio window
 
 - **MR3000P:** click the battery (the black block at the bottom) to take it out. Click the empty space where it was to put in the fullest battery you carry.
-- **M3TR:** the window doesn't show the battery. The round button left of the channel selector is a quick change: it puts in the fullest battery you carry, also when the radio is off with an empty battery.
+- **M3TR:** the window doesn't show the battery. The round button left of the rotary switch (channel selector) is a quick change: it puts in the fullest battery you carry, also when the radio is off with an empty battery.
 
 The tooltip shows what a click does. To put in a particular battery, use the ACE3 entries above.
 
@@ -64,4 +64,4 @@ player addMagazine ["m3trs_mr3000p_battery", 50];      // half charged
 _crate addMagazineCargoGlobal ["m3trs_m3tr_battery", 4];
 ```
 
-Batteries can't be recharged yet.
+Spare batteries are charged in a radio mounted in a vehicle rack, see above.

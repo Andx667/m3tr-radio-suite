@@ -1,6 +1,6 @@
 # M3TR Radio Suite
 
-**M3TR Radio Suite** (M3TRS) an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
+**M3TR Radio Suite** (M3TRS) is an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
 
 The project is entirely open-source and any contributions are welcome.
 
@@ -9,7 +9,8 @@ The project is entirely open-source and any contributions are welcome.
 
 ## Features
 
-- Handheld radio for ACRE2 (in development)
-- Swappable antennas (with ACE3)
-- Batteries that drain, optional (swapping with ACE3)
-- Rack-mounted vehicle and station radio (in development)
+- [MR3000P](mr3000p.md) handheld and [M3TR](m3tr.md) manpack radio for ACRE2, with clickable radio windows: knobs, keys and a display like the real radios'
+- Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), battery, antenna and link status
+- [Vehicle racks](racks.md) for both radios, and a placeable M3TR radio station
+- Swappable [antennas](antennas.md) (with ACE3)
+- Optional [batteries](batteries.md) that drain, swapped in the radio window or with ACE3, and charged in vehicle racks
