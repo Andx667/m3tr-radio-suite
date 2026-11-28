@@ -19,21 +19,26 @@
     <img src="https://img.shields.io/github/actions/workflow/status/Andx667/m3tr-radio-suite/validate.yml?style=flat-square&label=Validate" alt="Validate">
 </p>
 
-__Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2).
+__Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional: it adds antenna swapping, picking a specific battery and ACRE2's rack interaction.
 
-__M3TR Radio Suite__ (M3TRS) an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
+__M3TR Radio Suite__ (M3TRS) is an ACRE2 radio suite built around the M3TR family of military radios: the MR3000P handheld and the M3TR manpack, which also mounts in vehicles and as a radio station.
 
 The project is entirely __open-source__ and any contributions are welcome.
 
+Documentation: <https://andx667.github.io/m3tr-radio-suite/>
 Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=0>
 Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features
 
-- Handheld radio for ACRE2 (in development)
-- Swappable antennas (with ACE3)
-- Batteries that drain, optional (swapping with ACE3)
-- Rack-mounted vehicle and station radio (in development)
+- MR3000P handheld and M3TR manpack radio for ACRE2, with radio windows like the real radios': turning knobs, clickable keys and a working display
+- Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), battery, antenna and link status
+- Vehicle racks for both radios (M3TR at 50 W in its vehicle mount, MR3000P at 10 W) and a placeable M3TR radio station
+- Swappable antennas that change the radio's range
+- Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3, and charged in vehicle racks
+- Inventory items and placeable props for Eden and Zeus
+
+See the [documentation](https://andx667.github.io/m3tr-radio-suite/) for how to use the radios, settings and mission setup.
 
 ## Contributing
 

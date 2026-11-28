@@ -1,18 +1,23 @@
 # M3TR Radio Suite
 
-**M3TR Radio Suite** (M3TRS) an ACRE2 radio suite built around one family of military radios: a handheld radio with swappable antennas and usable batteries, and a rack-mounted vehicle and station radio.
+**M3TR Radio Suite** (M3TRS) is an ACRE2 radio suite built around the M3TR family of military radios: the MR3000P handheld and the M3TR manpack, which also mounts in vehicles and as a radio station.
 
 # Requirements
 
 - [CBA_A3](https://github.com/CBATeam/CBA_A3)
 - [ACRE2](https://github.com/IDI-Systems/acre2)
+- Optional: [ACE3](https://github.com/acemod/ACE3), for antenna swapping, picking a specific battery and ACRE2's rack interaction
 
 # Features
 
-- Handheld radio for ACRE2 (in development)
-- Swappable antennas (in development)
-- Usable batteries (in development)
-- Rack-mounted vehicle and station radio (in development)
+- MR3000P handheld and M3TR manpack radio for ACRE2, with radio windows like the real radios': turning knobs, clickable keys and a working display
+- Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), battery, antenna and link status
+- Vehicle racks for both radios (M3TR at 50 W in its vehicle mount, MR3000P at 10 W) and a placeable M3TR radio station
+- Swappable antennas that change the radio's range
+- Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3, and charged in vehicle racks
+- Inventory items and placeable props for Eden and Zeus
+
+How to use the radios, settings and mission setup: [Documentation](https://andx667.github.io/m3tr-radio-suite/)
 
 *The preview and gallery images are renders of the mod's models, not in-game footage.*
 
