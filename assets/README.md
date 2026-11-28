@@ -35,7 +35,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | File | What it is | Parts | Faces | Size W×D×H (m) | Source objects |
 |---|---|---|---|---|---|
 | `mr3000p_body.blend` | MR3000P handheld without battery and antenna | 23 | 7,461 | 0.103 × 0.044 × 0.186 | upright `HandheltRadio*_low.004` copy, minus the parts below |
-| `mr3000p_battery.blend` | MR3000P battery pack (bottom section of the handheld) | 2 | 260 | 0.076 × 0.041 × 0.062 | `HandheltRadio_low.004`, `HandheltRadio.023_low.004` |
+| `mr3000p_battery.blend` | MR3000P battery pack (bottom section of the handheld) | 2 | 362 | 0.094 × 0.041 × 0.062 | `HandheltRadio_low.004`, `HandheltRadio.023_low.004`; the pack below z 0.0335 widened to the body shell's width plus 0.6 mm (the source pack is narrower than the shell, the real one fills the width under the green front), with a step up to the unchanged part that slides into the radio |
 | `mr3000p_antenna_short.blend` | Short flexible antenna (about 0.42 m) | 1 | 730 | 0.025 × 0.025 × 0.419 | `HandheltRadio.028_low.004` |
 | `m3tr_antenna_whip.blend` | Long whip antenna (about 0.75 m) on its base adapter | 5 | 3,064 | 0.078 × 0.043 × 0.746 | `HandheltRadio.026/.030–.033_low.001` (the copy mounted on the M3TR) |
 | `m3tr_radio.blend` | M3TR transceiver, upright as carried, control panel on top | 48 | 13,438 | 0.352 × 0.125 × 0.374 | `RadioMR300*` copy standing on its battery, without the battery |
