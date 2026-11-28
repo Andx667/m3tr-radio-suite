@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-11-28
+
 ### Added
 
 * MR3000P, M3TR - Add support for ACRE2's ground spike antenna (VHF30108) (#39) by Andx
