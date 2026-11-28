@@ -1,9 +1,6 @@
 # M3TR
 
-A military manpack VHF transceiver on its battery, with a long antenna, working as an ACRE2 radio.
-
-!!! note "In development"
-    The M3TR works as an ACRE2 radio with preset channels. Channel programming comes later.
+A military manpack VHF/UHF transceiver on its battery, with a long antenna, working as an ACRE2 radio.
 
 ## Using the radio
 
@@ -11,14 +8,16 @@ The M3TR works like the ACRE2 radios: pick it up, select it with the ACRE2 radio
 
 In the radio window (the control panel seen from above):
 
+![The M3TR radio window with its controls](images/m3tr_controls.png)
+
 | Control | Left click | Right click |
 |---|---|---|
-| VOL knob (top left) | Volume up | Volume down |
-| OFF / RX / RX-TX switch (middle) | Switch on | Switch off |
-| Channel selector (bottom) | Next channel | Previous channel |
-| Round button left of the channel selector | Battery quick change: puts in the fullest battery you carry | |
+| Volume control (VOL, top) | Volume up | Volume down |
+| Mode switch (OFF / RX / RX-TX, middle) | Switch on | Switch off |
+| Rotary switch (channel selector, bottom) | Next channel | Previous channel |
+| Round button left of the rotary switch | Battery quick change: puts in the fullest battery you carry | |
 
-The channel selector points at 1 to 9 for channels 1 to 9 and at MORE for channels 10 to 16; the display always shows the exact channel.
+The rotary switch points at 1 to 9 for channels 1 to 9 and at MORE for channels 10 to 16; the display always shows the exact channel.
 
 The display looks like the real radio's: the channel, a signal bar (full while receiving) and the battery, the frequency with RX or TX, the transmit power, and the mode. It is blank when the radio is off. All keys can be clicked; see *Menu* below.
 
@@ -32,9 +31,9 @@ Besides the home screen, the radio has six menu pages. The page number shows top
 |---|---|
 | CHAN | Type a channel number and press ENT to switch to it. |
 | FREQ | Type a new frequency for the current channel as six digits (MHz with three decimals, for example `045500` for 45.500 MHz) and press ENT. The radio then sends and receives on it on that channel for the rest of the mission, for everyone who uses this radio. Other radios keep their frequency, so set it on every radio of the net. Only frequencies in the radio's band are accepted (30 to 512 MHz). |
-| TONE | The current channel's CTCSS tone: type it as four digits (Hz with one decimal, for example `2503` for 250.3 Hz) or `0` for off, and press ENT. With a tone the radio sends it and only hears transmissions that carry the same tone. Off by default. |
-| BAT | Battery charge and how long it lasts, or vehicle power in a rack. |
-| ANT | The fitted antenna, or none (very short range only). |
+| TONE | The current channel's CTCSS tone: type it as four digits (Hz with one decimal, for example `2503` for 250.3 Hz) or `0` for off, and press ENT. Only the 50 standard CTCSS tones are accepted. With a tone the radio sends it and only hears transmissions that carry the same tone. Off by default. |
+| BAT | Battery charge and how long it lasts. In a rack: vehicle power and the battery charging. |
+| ANT | The fitted antenna, or none (very short range only). In a rack: the vehicle antenna. |
 | LINK | The power the radio transmits with and the strength of the signal it receives (or last heard). |
 
 | Key | Action |
@@ -76,7 +75,7 @@ private _radio = ["ACRE_M3TRS_M3TR"] call acre_api_fnc_getRadioByType;
 ["ACRE_M3TRS_M3TR", "default", 1, "frequencyRX", 45.125] call acre_api_fnc_setPresetChannelField;
 ```
 
-Presets are per radio type: change the MR3000P's too if both should stay in the same net. Changing the channels of a radio that is already in play isn't supported yet.
+Presets are per radio type: change the MR3000P's too if both should stay in the same net. In game, players change a channel's frequency and tone on the FREQ and TONE menu pages. Changing the channels of a radio that is already in play by script isn't supported.
 
 ## Inventory items
 
