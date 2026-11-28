@@ -14,3 +14,4 @@ The project is entirely open-source and any contributions are welcome.
 - [Vehicle racks](racks.md) for both radios, and a placeable M3TR radio station
 - Swappable [antennas](antennas.md) (with ACE3)
 - Optional [batteries](batteries.md) that drain, swapped in the radio window or with ACE3, and charged in vehicle racks
+- [Accessories](accessories.md) as props: handset, speaker microphone, headset and headset stand

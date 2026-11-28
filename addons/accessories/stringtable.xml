@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="m3trs">
+    <Package name="accessories">
+        <Key ID="STR_m3trs_accessories_Handset">
+            <English>Radio Handset</English>
+            <German>Funkhörer</German>
+        </Key>
+        <Key ID="STR_m3trs_accessories_Headset">
+            <English>Radio Headset</English>
+            <German>Funk-Sprechgarnitur</German>
+        </Key>
+        <Key ID="STR_m3trs_accessories_HeadsetStand">
+            <English>Headset Stand</English>
+            <German>Kopfhörerständer</German>
+        </Key>
+        <Key ID="STR_m3trs_accessories_SpeakerMic">
+            <English>Speaker Microphone</English>
+            <German>Lautsprechermikrofon</German>
+        </Key>
+    </Package>
+</Project>
