@@ -31,7 +31,7 @@
         </Key>
         <Key ID="STR_m3trs_m3tr_Vehicle_DisplayName">
             <English>Vehicle Radio Rack</English>
-            <German>Fahrzeug-Funkhalterung</German>
+            <German>Fahrzeug-Funkanlage</German>
         </Key>
     </Package>
 </Project>

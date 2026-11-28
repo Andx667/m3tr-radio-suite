@@ -31,7 +31,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * MR3000P, M3TR - Add battery swapping in the radio window, also without ACE3: on the MR3000P click the battery to take it out and the empty slot to put in the fullest spare, with the battery sliding off and on (also from ACE3); on the M3TR a panel button swaps to the fullest spare (#25) by Andx
 * MR3000P, M3TR - Add battery charging in vehicle racks, with a charge time setting (#26) by Andx
 * Main - Add the mod's logo and launcher picture (#21) by Andx
-* MR3000P, M3TR - Add a German translation (#PR) by Andx
+* MR3000P, M3TR - Add a German translation (#32) by Andx
 
 ### Changed
 

@@ -11,7 +11,7 @@
         </Key>
         <Key ID="STR_m3trs_common_Batteries_Description">
             <English>Radios run on batteries that drain while switched on, faster while transmitting. An empty radio switches off until its battery is swapped (in the radio window, or ACE3 self interaction &gt; Radios). Radios in a vehicle rack run on vehicle power.</English>
-            <German>Funkgeräte laufen mit Akkus, die sich im eingeschalteten Zustand entladen, beim Senden schneller. Ein leeres Funkgerät schaltet sich ab, bis sein Akku getauscht wird (im Fenster des Funkgeräts oder über die ACE3-Selbstinteraktion im Funkmenü von ACRE2). Funkgeräte in einer Fahrzeughalterung laufen mit Bordstrom.</German>
+            <German>Funkgeräte laufen mit Akkus, die sich im eingeschalteten Zustand entladen, beim Senden schneller. Ein leeres Funkgerät schaltet sich ab, bis sein Akku getauscht wird (im Fenster des Funkgeräts oder über ACE3-Selbstinteraktion &gt; Funkgeräte). In Fahrzeuge eingebaute Funkgeräte laufen mit Bordstrom.</German>
         </Key>
         <Key ID="STR_m3trs_common_BatteryEmpty">
             <English>%1 battery empty</English>
@@ -24,14 +24,6 @@
         <Key ID="STR_m3trs_common_BatteryLife_Description">
             <English>How long a full battery lasts in a radio that is switched on and only receiving. The default is about the real radio's.</English>
             <German>Wie lange ein voller Akku in einem eingeschalteten Funkgerät hält, das nur empfängt. Der Standardwert entspricht etwa dem des echten Geräts.</German>
-        </Key>
-        <Key ID="STR_m3trs_common_ChangeChannel">
-            <English>Channel</English>
-            <German>Kanal</German>
-        </Key>
-        <Key ID="STR_m3trs_common_ChangeVolume">
-            <English>Volume</English>
-            <German>Lautstärke</German>
         </Key>
         <Key ID="STR_m3trs_common_ChannelDescription">
             <English>Channel %1</English>
@@ -59,11 +51,11 @@
         </Key>
         <Key ID="STR_m3trs_common_RackChargeTime">
             <English>Charge time in a vehicle rack (hours)</English>
-            <German>Ladezeit in einer Fahrzeughalterung (Stunden)</German>
+            <German>Ladezeit in einer Fahrzeug-Funkanlage (Stunden)</German>
         </Key>
         <Key ID="STR_m3trs_common_RackChargeTime_Description">
             <English>How long a vehicle rack takes to charge the empty battery of a mounted radio to full, with or without the engine running. 0: racks don't charge batteries.</English>
-            <German>Wie lange eine Fahrzeughalterung braucht, um den leeren Akku eines eingebauten Funkgeräts voll zu laden, mit oder ohne laufenden Motor. 0: Halterungen laden keine Akkus.</German>
+            <German>Wie lange eine Fahrzeug-Funkanlage braucht, um den leeren Akku eines eingebauten Funkgeräts voll zu laden, mit oder ohne laufenden Motor. 0: Anlagen laden keine Akkus.</German>
         </Key>
         <Key ID="STR_m3trs_common_RemoveBattery">
             <English>Remove battery (%1%2)</English>

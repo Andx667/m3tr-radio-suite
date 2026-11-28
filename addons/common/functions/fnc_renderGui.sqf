@@ -58,8 +58,9 @@ if (_on) then {
     };
 } forEach GVAR(lcdControls);
 
-(_display displayCtrl IDC_CHANNEL) ctrlSetTooltip format ["%1: %2", LLSTRING(ChangeChannel), _channel + 1];
-(_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", LLSTRING(ChangeVolume), round (_volume * 100), "%"];
+// ACRE2's own tooltip texts, so they read (and translate) like on its radios
+(_display displayCtrl IDC_CHANNEL) ctrlSetTooltip format ["%1: %2", localize "STR_ACRE_sys_radio_ui_CurrentChannel", _channel + 1];
+(_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", localize "STR_ACRE_sys_radio_ui_CurrentVolume", round (_volume * 100), "%"];
 // Knob pictures, one per position (tools/build_models.py gui step). Only radios with a
 // separate power switch have the power controls; displayCtrl returns null otherwise.
 private _knobImages = getText (GVAR(currentGuiConfig) >> "m3trs_knobImages");
