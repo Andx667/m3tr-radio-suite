@@ -1,4 +1,5 @@
-// Test mission for the vehicle racks: two vanilla BLUFOR vehicles 20 m north of the player.
+// Test mission for the vehicle racks and props: two vanilla BLUFOR vehicles 20 m north of the
+// player, the radio station between them with the accessory props.
 // The racks are added here with ACRE2's API; the mod itself adds no racks to any vehicle.
 // ACRE2's rack interaction (mounting, using a rack from a seat) needs ACE3.
 
@@ -26,3 +27,18 @@ _hunter setDir 180;
 // usable on foot with ACE3 interaction on the station > Racks
 private _station = createVehicle ["m3trs_m3tr_station", [4000, 4012, 0], [], 0, "CAN_COLLIDE"];
 _station setDir 180;
+
+// Accessory props (decoration only) at the station. The handset and the speaker microphone are
+// modelled as the source scene hung them, cord running sideways to a connector, and their origin
+// is the bottom centre of their whole outline. So these offsets are measured, not general: the
+// station is 0.61 m wide (x +-0.304) and 0.35 m tall; the handset (0.21 m wide) sits flush on its
+// left side seen from the front, cord down to the back; the speaker mic is turned round so its
+// body sits flush on the right side, hanging a little lower (it's 0.4 m tall), cord on the ground.
+private _handset = createVehicle ["m3trs_accessories_handset", [0, 0, 0], [], 0, "CAN_COLLIDE"];
+_handset attachTo [_station, [0.411, 0, 0.014]];
+private _mic = createVehicle ["m3trs_accessories_speakerMic", [0, 0, 0], [], 0, "CAN_COLLIDE"];
+_mic attachTo [_station, [-0.439, 0, -0.06]];
+_mic setDir 180;
+createVehicle ["m3trs_accessories_headsetStand", [3998.6, 4012, 0], [], 0, "CAN_COLLIDE"];
+private _headset = createVehicle ["m3trs_accessories_headset", [3998, 4012, 0], [], 0, "CAN_COLLIDE"];
+_headset setDir 180;

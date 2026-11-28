@@ -32,6 +32,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * MR3000P, M3TR - Add battery charging in vehicle racks, with a charge time setting (#26) by Andx
 * Main - Add the mod's logo and launcher picture (#21) by Andx
 * MR3000P, M3TR - Add a German translation (#32) by Andx
+* Accessories - Add a radio handset, speaker microphone, headset and headset stand as props for Eden and Zeus (#34) by Andx
 
 ### Changed
 

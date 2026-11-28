@@ -42,6 +42,10 @@ TEXTURE_SETS = {
     "m3trs_m3tr_panel": ("m3tr", "Radio_2"),
     "m3trs_m3tr_ampfilter1": ("m3tr", "Ampfilter_First"),
     "m3trs_m3tr_ampfilter2": ("m3tr", "Ampfilter_Second"),
+    "m3trs_accessories_handset": ("accessories", "Telephone"),
+    "m3trs_accessories_speaker_mic": ("accessories", "HandRadio"),
+    "m3trs_accessories_headset": ("accessories", "Headphones"),
+    "m3trs_accessories_headset_stand": ("accessories", "HeadphoneHolder"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -61,7 +65,9 @@ MAX_TEXTURE_SIZE = 2048
 # lods: [[resolution, decimate ratio], ...] instead of the default visual LODs (VISUAL_LODS in
 # build_models_blender.py), for models too big for the default lowest LOD to cast a shadow.
 # icon_view: direction from the model to the camera for the inventory picture; icon_roll
-# turns the picture by that many degrees.
+# turns the picture by that many degrees. icon: False for models without one (props).
+# shadow_box: False leaves out the shadow box, for thin props whose box would cast a solid
+# rectangle; they cast their shadow from the lowest visual LOD.
 # gui: radio GUI background: the parts to show, the camera direction and the knobs. Optional:
 # size [width, height] for a wide picture (default 1024 square), layout (header file name,
 # default gui_layout.hpp), prefix (macro prefix, default GUI) and knob_dir (default knobs),
@@ -239,6 +245,43 @@ MODELS = {
         "icon_view": [0, 0.3, 1],
         "icon_roll": 45,
     },
+    # Accessories from the source pack: decoration props only, no function
+    "handset": {
+        "component": "accessories",
+        "materials": {"Telephone": "m3trs_accessories_handset"},
+        "mass": 0.5,
+        "parts": [["handset", [0, 0, 0]]],
+        "recenter": True,
+        "icon": False,
+        "shadow_box": False,
+    },
+    "speaker_mic": {
+        "component": "accessories",
+        "materials": {"HandRadio": "m3trs_accessories_speaker_mic"},
+        "mass": 0.4,
+        "parts": [["speaker_mic", [0, 0, 0]]],
+        "recenter": True,
+        "icon": False,
+        "shadow_box": False,
+    },
+    "headset": {
+        "component": "accessories",
+        "materials": {"Headphones": "m3trs_accessories_headset"},
+        "mass": 0.3,
+        "parts": [["headset", [0, 0, 0]]],
+        "recenter": True,
+        "icon": False,
+        "shadow_box": False,
+    },
+    "headset_stand": {
+        "component": "accessories",
+        "materials": {"HeadphoneHolder": "m3trs_accessories_headset_stand"},
+        "mass": 0.4,
+        "parts": [["headset_stand", [0, 0, 0]]],
+        "recenter": True,
+        "icon": False,
+        "shadow_box": False,
+    },
     "m3tr_station": {
         "component": "m3tr",
         "materials": {
@@ -337,7 +380,7 @@ def run_blender(name, spec, data, steps, tmp):
     job = dict(spec)
     job["entities"] = os.path.join(ASSETS, "entities")
     job["output"] = os.path.join(data, f"{name}.p3d") if "model" in steps else ""
-    job["icon"] = os.path.join(tmp, f"{name}_icon.png") if "icon" in steps else ""
+    job["icon"] = os.path.join(tmp, f"{name}_icon.png") if "icon" in steps and spec.get("icon", True) else ""
     # The radio window is built by run_gui; the spec's "gui" entry isn't a path for Blender here
     job["gui"] = ""
     job["materials"] = {}

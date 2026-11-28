@@ -34,7 +34,7 @@ The M3TR manpack transceiver. In-game names use the real radio names, as ACRE2 d
 ## Known limits
 
 - One texture state only: the model's display is always blank and unlit (the base colour texture; the source's emissive texture with the lit reading isn't used, and the rvmat has no glow). The inventory pictures show it lit: they're rendered with the source materials.
-- No Eden preview image (`editorPreview`).
+- Eden previews (`editorPreview`, `data/ui/editorPreviews/<classname>.jpg`) are rendered by `hemtt photoshoot`, see the accessories README.
 - No named selections or animations yet.
 - The power switch is on/off only; the RX (receive-only) position isn't simulated.
 - The source didn't record where the antenna was mounted. The position comes from matching the 40 mm spacing of the antenna and cap to the two connectors at the -X end.

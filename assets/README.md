@@ -63,7 +63,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `HandheltRadio` / `HandheltRadio_OFF` | `HandheltRadio_*` (2048², with emissive for the display) | MR3000P body, battery, antennas |
 | `Corpus_high`, `Radio_2`, `Radio_2_ON` | `Corpus_high_*`, `Radio_2_*` (2048², `Radio_2` with emissive) | M3TR radio, M3TR battery |
 | `Ampfilter_First`, `Ampfilter_Second` | `Ampfilter_*` (4096²) | Vehicle mount |
-| `Telephone`, `HandRadio`, `Headphones`, `HeadphoneHolder` | matching textures (4096²) | Accessories |
+| `Telephone`, `HandRadio`, `Headphones`, `HeadphoneHolder` | matching textures (4096²) | Accessory props (`addons/accessories`) |
 
 The `_ON`/`_OFF` materials are the powered and unpowered display variants. They differ only in emission strength and share the same textures; the base colour shows a blank, unlit display, the emissive texture the lit reading. The in-game models use the base colour only, so their displays always look off; a lit display would need the emissive texture in its own material (e.g. a hidden-selection swap).
 

@@ -7,6 +7,9 @@ class CfgVehicles {
         scopeCurator = 2;
         displayName = CSTRING(DisplayName);
         model = QPATHTOF(data\m3trs_m3tr.p3d);
+        // Rendered by hemtt photoshoot (see README); each class sets its own, as photoshoot
+        // only looks at a class's own entries
+        editorPreview = QPATHTOF(data\ui\editorPreviews\m3trs_m3tr_prop.jpg);
         icon = "iconObject_1x2";
         editorSubcategory = "EdSubcat_Electronics";
         mapSize = 0.4;
@@ -21,6 +24,7 @@ class CfgVehicles {
         scopeCurator = 2;
         displayName = CSTRING(Station_DisplayName);
         model = QPATHTOF(data\m3trs_m3tr_station.p3d);
+        editorPreview = QPATHTOF(data\ui\editorPreviews\m3trs_m3tr_station.jpg);
         icon = "iconObject_1x1";
         editorSubcategory = "EdSubcat_Electronics";
         mapSize = 0.6;
