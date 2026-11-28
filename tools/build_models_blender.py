@@ -528,7 +528,10 @@ def main():
         make_lod(obj, LOD_VISUAL, resolution)
 
     hull = job.get("hull") or [bounds(visual)]
-    make_lod(boxes("shadow", hull + ([job["antenna"]] if job.get("antenna") else [])), LOD_SHADOW, 0)
+    # Thin props (cords, a stand) get no shadow box: it would cast a solid rectangle the size of
+    # their footprint. Their shadow comes from the lowest visual LOD.
+    if job.get("shadow_box", True):
+        make_lod(boxes("shadow", hull + ([job["antenna"]] if job.get("antenna") else [])), LOD_SHADOW, 0)
     make_lod(boxes("geometry", hull, job["mass"]), LOD_GEOMETRY, props=(("autocenter", "0"),))
     make_lod(boxes("physx", hull), LOD_PHYSX)
     make_lod(boxes("fire", hull), LOD_FIRE)

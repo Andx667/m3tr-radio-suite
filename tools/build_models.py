@@ -66,6 +66,8 @@ MAX_TEXTURE_SIZE = 2048
 # build_models_blender.py), for models too big for the default lowest LOD to cast a shadow.
 # icon_view: direction from the model to the camera for the inventory picture; icon_roll
 # turns the picture by that many degrees. icon: False for models without one (props).
+# shadow_box: False leaves out the shadow box, for thin props whose box would cast a solid
+# rectangle; they cast their shadow from the lowest visual LOD.
 # gui: radio GUI background: the parts to show, the camera direction and the knobs. Optional:
 # size [width, height] for a wide picture (default 1024 square), layout (header file name,
 # default gui_layout.hpp), prefix (macro prefix, default GUI) and knob_dir (default knobs),
@@ -251,6 +253,7 @@ MODELS = {
         "parts": [["handset", [0, 0, 0]]],
         "recenter": True,
         "icon": False,
+        "shadow_box": False,
     },
     "speaker_mic": {
         "component": "accessories",
@@ -259,6 +262,7 @@ MODELS = {
         "parts": [["speaker_mic", [0, 0, 0]]],
         "recenter": True,
         "icon": False,
+        "shadow_box": False,
     },
     "headset": {
         "component": "accessories",
@@ -267,6 +271,7 @@ MODELS = {
         "parts": [["headset", [0, 0, 0]]],
         "recenter": True,
         "icon": False,
+        "shadow_box": False,
     },
     "headset_stand": {
         "component": "accessories",
@@ -275,6 +280,7 @@ MODELS = {
         "parts": [["headset_stand", [0, 0, 0]]],
         "recenter": True,
         "icon": False,
+        "shadow_box": False,
     },
     "m3tr_station": {
         "component": "m3tr",
