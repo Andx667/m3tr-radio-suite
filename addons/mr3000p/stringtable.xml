@@ -3,21 +3,27 @@
     <Package name="mr3000p">
         <Key ID="STR_m3trs_mr3000p_Antenna_DescriptionShort">
             <English>Short flexible antenna for the MR3000P</English>
+            <German>Kurze flexible Antenne für das MR3000P</German>
         </Key>
         <Key ID="STR_m3trs_mr3000p_Antenna_DisplayName">
             <English>MR3000P Antenna</English>
+            <German>MR3000P-Antenne</German>
         </Key>
         <Key ID="STR_m3trs_mr3000p_Battery_DescriptionShort">
             <English>Battery for the MR3000P</English>
+            <German>Akku für das MR3000P</German>
         </Key>
         <Key ID="STR_m3trs_mr3000p_Battery_DisplayName">
             <English>MR3000P Battery</English>
+            <German>MR3000P-Akku</German>
         </Key>
         <Key ID="STR_m3trs_mr3000p_DescriptionShort">
             <English>Handheld radio</English>
+            <German>Handfunkgerät</German>
         </Key>
         <Key ID="STR_m3trs_mr3000p_DisplayName">
             <English>MR3000P</English>
+            <German>MR3000P</German>
         </Key>
     </Package>
 </Project>
