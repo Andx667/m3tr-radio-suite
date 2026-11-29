@@ -49,6 +49,7 @@ RADIOS = {
                    "secure": "NO", "squelch": "OFF", "power": "5W", "batteryBars": 4},
         "labels": [
             ["left", "channel", "Channel selector", "Left click next, right click\nprevious channel", "channel"],
+            ["right", 0.03, "Antenna connector", "Click to take the antenna off;\nwithout one, fit a spare", "antenna_button"],
             ["right", "volume", "Volume", "Left click up, right click down;\nall the way down switches off", "volume"],
             ["left", "display", "Display", "Home screen and menu pages", "display"],
             ["left", "gap:sel", "SEL", "Next menu page", "key:sel"],
@@ -64,10 +65,12 @@ RADIOS = {
         "addon": "m3tr",
         "dialog": "lcd.hpp",
         "values": {"channel2": "01", "signalLevel": 0.0, "battery": 0.75, "frequency": "40.000", "rxtx": "RX", "modulation": "FM",
-                   "power": "20W", "secure": "NO"},
+                   "power": "10W", "secure": "NO"},
         "labels": [
             ["left", 0.22, "Volume control", "Left click up, right click down", "volume", [0.012, 0]],
             ["left", 0.27, "Mode switch", "Left click on, right click off", "power", [-0.012, 0]],
+            ["left", "gps_button", "GPS socket", "Click to plug in or unplug\nthe GPS antenna", "gps_button"],
+            ["left", "antenna_button", "Antenna connector (ANT)", "Click to take the antenna off;\nwithout one, fit a spare", "antenna_button"],
             ["left", 0.75, "Rotary switch", "Channels 1-9; MORE for 10-16", "channel"],
             ["left", 0.80, "Battery quick change", "Puts in your fullest spare battery", "battery_button"],
             ["right", 0.22, "Clear or discard input", "CLR/ESC: delete digit, back to home", "key:esc", [-0.006, 0]],
@@ -177,8 +180,10 @@ def window_picture(name, spec, font, tmp):
     region = {r: [regions[f"GUI_{r.upper()}_{a}"] for a in "XYWH"] for r in region}
     picture = to_png(os.path.join(ui, f"m3trs_{name}_gui_ca.paa"), os.path.join(tmp, "gui.png"))
     size = picture.size
-    # Knobs at their default position (channel 1, volume 0.8, on) and the battery in
-    layers = [("channel", "channel_0"), ("volume", "volume_4"), ("power", "power_1"), ("battery", "battery_0")]
+    # Knobs at their default position (channel 1, volume 0.8, on), the battery in and the antenna
+    # fitted (radios come without the GPS antenna, so its socket stays free)
+    layers = [("channel", "channel_0"), ("volume", "volume_4"), ("power", "power_1"), ("battery", "battery_0"),
+              ("antenna_overlay", "antenna_overlay_0")]
     canvas = Image.new("RGBA", (size[0], round(size[1] * 1.25)), (0, 0, 0, 0))
     canvas.alpha_composite(picture)
     for key, frame in layers:
