@@ -9,6 +9,11 @@ GVAR(radioClasses) = (configProperties [configFile >> "CfgAcreComponents", "isCl
     configName _x != QGVAR(radioBase)
 };
 
+// Deprecated radio items and their successors (m3trs_replacedBy), swapped in players' inventories
+GVAR(replacedItems) = ("getText (_x >> 'm3trs_replacedBy') != '' && {getNumber (_x >> 'acre_isUnique') != 1}" configClasses (configFile >> "CfgWeapons")) apply {
+    [configName _x, getText (_x >> "m3trs_replacedBy")]
+};
+
 // Every machine needs the presets: ACRE2 initialises radios from them.
 {
     [configName _x, getNumber (_x >> "m3trs_transmitPower")] call FUNC(registerPresets);
