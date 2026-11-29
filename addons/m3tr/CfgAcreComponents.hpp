@@ -41,6 +41,8 @@ class CfgAcreComponents {
         m3trs_frequencyMax = 512;
         // The manpack has its own power switch
         m3trs_volumeIsPower = 0;
+        // Built-in GPS receiver that needs the GPS antenna on its GPS socket, like the real radio
+        m3trs_gpsAntenna = QGVAR(gpsAntenna);
     };
 
     // HF/VHF version (R&S MR300xH): the same radio with its own band, 1.5 to 108 MHz like the

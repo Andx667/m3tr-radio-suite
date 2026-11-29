@@ -33,7 +33,7 @@ It transmits with 10 W, the real radio's maximum, more than the MR3000P's 5 W.
 
 ## Menu
 
-Besides the home screen, the radio has seven menu pages. The page number shows top right (for example `2/8`).
+Besides the home screen, the radio has eight menu pages. The page number shows top right (for example `2/9`).
 
 | Page | What it does |
 |---|---|
@@ -43,6 +43,7 @@ Besides the home screen, the radio has seven menu pages. The page number shows t
 | AUDIO | Headset or loudspeaker: press ENT to switch. On the loudspeaker, everyone nearby hears what the radio receives, at the radio's position: from the carrier, a vehicle with the radio in its rack, or a radio station. Walls and closed vehicles muffle it. Headset by default. |
 | BAT | Battery charge and how long it lasts. In a rack: vehicle power and the battery charging. |
 | ANT | The fitted antenna, or none (very short range only). In a rack: the vehicle antenna. On the ground spike antenna: GROUND SPIKE. |
+| GPS | The radio's grid and altitude. The manpack has a GPS receiver but needs the [GPS antenna](antennas.md#gps-antenna) plugged in for a fix; without it the page shows NO FIX. In a rack or radio station it uses the vehicle antenna's GPS. |
 | LINK | The power the radio transmits with and the strength of the signal it receives (or last heard). |
 
 | Key | Action |
@@ -94,6 +95,7 @@ Presets are per radio type: change the other radios' too (MR3000H, MR3000P) if t
 | `ACRE_M3TRS_MR3000H` | MR3000H | 120 |
 | `m3trs_m3tr_battery` | M3TR Battery | 40 |
 | `m3trs_m3tr_antenna` | M3TR Antenna | 5 |
+| `m3trs_m3tr_gpsAntenna` | M3TR GPS Antenna | 4 |
 
 The radios' classnames start with `ACRE` because ACRE2 only recognises radios with that prefix.
 

@@ -27,6 +27,16 @@ A radio without an antenna still works, but only at very short range: it transmi
 
 A radio mounted in a [vehicle rack](racks.md) uses the vehicle's antenna, so its own antenna doesn't matter while it is mounted.
 
+## GPS antenna
+
+The manpacks (MR3000U, MR3000H) have a GPS receiver with its own socket next to the antenna socket. It needs the M3TR GPS Antenna (`m3trs_m3tr_gpsAntenna`) plugged in to get a fix; the radio then shows its grid and altitude on the GPS menu page. The MR3000P has GPS built in and needs nothing. In a vehicle rack or radio station the manpacks use the vehicle antenna's GPS.
+
+With [ACE3](https://github.com/acemod/ACE3): self interaction > *Radios* > your manpack > *GPS: ...* shows whether the GPS antenna is plugged in. Inside, *Attach M3TR GPS Antenna* plugs in one you carry, *Remove M3TR GPS Antenna* puts it back in your inventory (on the ground if you have no room). It stays on the radio when the radio is dropped or handed over. Radios come without one.
+
+```sqf
+player addItem "m3trs_m3tr_gpsAntenna";
+```
+
 ## Ground spike antenna
 
 All radios connect to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast), like ACRE2's own handhelds and manpacks: place the antenna, then ACE3 interaction on it > connect your radio. The radio then transmits and receives from the antenna, higher up and with its gain, which gives a fixed post more range without a vehicle. It keeps its own transmit power (MR3000P 5 W, MR3000U and MR3000H 10 W).

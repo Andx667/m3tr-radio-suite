@@ -9,6 +9,10 @@
             <English>Attach %1</English>
             <German>%1 anbringen</German>
         </Key>
+        <Key ID="STR_m3trs_antennas_Gps">
+            <English>GPS: %1</English>
+            <German>GPS: %1</German>
+        </Key>
         <Key ID="STR_m3trs_antennas_NoAntenna">
             <English>none</English>
             <German>keine</German>

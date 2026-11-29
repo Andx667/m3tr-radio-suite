@@ -14,6 +14,7 @@ The ACRE2 radio implementation shared by all M3TRS radios (MR3000P, M3TR). A rad
    - `m3trs_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
    - `m3trs_knobImages`: format string for its knob pictures (`%1` knob, `%2` position), usually `QPATHTOF(data\ui\knobs\%1_%2_ca.paa)`
    - `m3trs_battery`, `m3trs_batteryLife`, `m3trs_batteryTransmitFactor`: its battery, see *Batteries*
+   - `m3trs_gpsBuiltIn`, `m3trs_gpsAntenna`: its GPS, see *GPS*
 4. Dialog: inherits `m3trs_common_RadioDialog`, with a picture, LCD controls (`m3trs_common_LcdText`, `LcdSegment`, `LcdBar`, placed with `LCD_POS`), `m3trs_common_Knob` controls and the key area (`m3trs_common_KeyArea`, `KeyPressed`, `m3trs_keys[] = GUI_KEYS`), all placed from the radio's generated `gui_layout.hpp`. All radio dialogs share the IDD and IDCs in `script_radio.hpp` (`IDC_CHANNEL`, `IDC_VOLUME`, `IDC_POWER`, ...); a radio only adds the controls it has.
 
 `XEH_preInit` registers the presets of every `CfgAcreComponents` class with `m3trs_isRadio = 1` and adds its battery life setting, so radio addons need no scripts.
@@ -49,6 +50,7 @@ The ACRE2 radio implementation shared by all M3TRS radios (MR3000P, M3TR). A rad
 | AUDIO | `fnc_menuAudio` | `enter` switches between headset and loudspeaker: synced radio state `speaker`, read by `fnc_isExternalAudio` |
 | BAT | `fnc_menuBattery` | none: charge and time left, or vehicle power |
 | ANT | `fnc_menuAntenna` | none: fitted antenna, none, the rack's, or the ground spike antenna |
+| GPS | `fnc_menuGps` | none: grid and altitude from `fnc_getGpsPosition`, or no fix |
 | LINK | `fnc_menuLink` | none: transmit power, received or last signal in dBm (`handleMultipleTransmissions` keeps it as scratch `signal`) |
 
 **Frequencies and tones.** FREQ only accepts frequencies in the radio's band (`m3trs_frequencyMin` / `m3trs_frequencyMax`, MHz), TONE only the standard CTCSS tones (`CTCSS_TONES`, stored as the list's own value so it compares equal with ACRE2's radios). Channel hashes can't be sent over the network, so the changes are the radio states `frequencies` (`[channel index, MHz]`) and `tones` (`[channel index, Hz]`, 0 = off), set with `setState`, so every machine and JIP get them. `fnc_applyTransmitPower` gives the channel a local copy with that frequency (TX and RX) and tone (`CTCSSTx` and `CTCSSRx`), like it does for rack power. Presets have no tone; ACRE2's own radios send and require 250.3 Hz by default, so talking to them needs that tone set on TONE. ACRE2's `setChannelData` stays unsupported.
@@ -78,6 +80,11 @@ A battery button (`IDC_BATTERY`) calls `fnc_onBattery`; the dialog's `m3trs_batt
 ### Lit display
 
 Objects can show their racked radio on their model: the M3TR radio station's display is lit while its radio is on. The object's config has a hidden selection 0 (`hiddenSelectionsTextures` / `hiddenSelectionsMaterials`: off) and `m3trs_displayLit[] = {texture, material}` (on). `fnc_updateDisplay` sets one or the other with the local `setObjectTexture` / `setObjectMaterial`. It runs from `setOnOffState` for a racked radio (ACRE2 replays that event on every machine, so nothing extra is sent), and from `fnc_initDisplay` (client `InitPost`), which waits until the object's rack radio exists (`acre_api_fnc_getVehicleRacks`, `acre_api_fnc_getMountedRackRadio`, `acre_sys_radio_fnc_radioExists`) and shows its current state, for players there from the start and JIP. Objects without `m3trs_displayLit` are left alone.
+
+### GPS
+
+- A radio's GPS has a fix if it is built in (`m3trs_gpsBuiltIn = 1`, the MR3000P), its GPS antenna is plugged in (radio state `gpsAntenna`: the item, or `""`), or it is in a rack (`rackPower`: the vehicle antenna has a GPS base, as on the real manpacks). `fnc_getGpsPosition` returns the radio object's position ASL then (carrier, vehicle or station), `[]` otherwise.
+- `m3trs_gpsAntenna` names the item a radio takes (the manpacks: `m3trs_m3tr_gpsAntenna`). `fnc_attachGpsAntenna` and `fnc_removeGpsAntenna` move it between the unit's inventory and the radio state, like the antenna functions; the ACE3 entries are in the `antennas` addon. The state is synced radio data, so the antenna stays with the radio when it changes hands.
 
 ### ACRE2 internals used
 

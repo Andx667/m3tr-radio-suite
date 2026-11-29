@@ -37,6 +37,8 @@ class CfgAcreComponents {
         m3trs_frequencyMax = 146;
         // The MR3000P has no separate power switch: volume all the way down is off
         m3trs_volumeIsPower = 1;
+        // GPS built in, like the real radio ("GPS position report")
+        m3trs_gpsBuiltIn = 1;
     };
 
     // Short flexible antenna (about 0.42 m). Gain: ACRE2's SEM-52 short antenna (0.4 m, 30-90 MHz).

@@ -50,6 +50,20 @@ class CfgWeapons {
 
     M3TRS_RADIO_IDS_AS(ACRE_M3TRS_M3TR,ACRE_M3TRS_MR3000U)
 
+    // GPS antenna for the manpacks' GPS socket (common's attachGpsAntenna, m3trs_gpsAntenna)
+    class GVAR(gpsAntenna): CBA_MiscItem {
+        author = AUTHOR;
+        scope = 2;
+        scopeCurator = 2;
+        displayName = CSTRING(GpsAntenna_DisplayName);
+        descriptionShort = CSTRING(GpsAntenna_DescriptionShort);
+        model = QPATHTOF(data\m3trs_m3tr_gps.p3d);
+        picture = QPATHTOF(data\ui\m3trs_m3tr_gps_ca.paa);
+        class ItemInfo: CBA_MiscItem_ItemInfo {
+            mass = 4;
+        };
+    };
+
     class GVAR(antenna): CBA_MiscItem {
         author = AUTHOR;
         scope = 2;
