@@ -33,7 +33,7 @@ The rotary switch points at 1 to 9 for channels 1 to 9 and at MORE for channels 
 
 The window shows the antenna (seen from above, its foot) and the GPS antenna on their sockets while they are connected, and the bare sockets otherwise.
 
-The display looks like the real radio's: the channel, a signal bar (full while receiving) and the battery, the frequency with RX or TX, the transmit power, and the mode. It is blank when the radio is off. All keys can be clicked; see *Menu* below.
+The display looks like the real radio's: the channel, a signal bar (full while receiving) and the battery, the frequency with RX or TX, the transmit power, and the modulation (FM). It is blank when the radio is off. All keys can be clicked; see *Menu* below.
 
 It transmits with 10 W, the real radio's maximum, more than the MR3000P's 5 W.
 
@@ -113,7 +113,7 @@ _crate addMagazineCargoGlobal ["m3trs_m3tr_battery", 4];
 player addMagazine ["m3trs_m3tr_battery", 50]; // a half-charged battery
 ```
 
-The radio comes with its antenna fitted; spare antennas can be swapped in with ACE3, see [Antennas](antennas.md). It also comes with a full battery; batteries only drain when enabled in the settings, see [Batteries](batteries.md). A battery is a magazine whose round count is its charge in percent.
+The radio comes with its antenna fitted; spare antennas can be swapped in the radio window or with ACE3, see [Antennas](antennas.md). It also comes with a full battery; batteries only drain when enabled in the settings, see [Batteries](batteries.md). A battery is a magazine whose round count is its charge in percent.
 
 ## Placing it
 
