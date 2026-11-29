@@ -36,6 +36,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 ### Fixed
 
 * M3TR - Fix the vehicle window (racks, radio station) looking dim and grey, and its amplifier's UHF/VHF/POWER connectors missing (#54) by Andx
+* MR3000P, M3TR - Fix channels with a changed frequency or tone, and racked radios, suddenly losing their frequency (0.000 MHz) and power during a mission (#61) by Andx
 
 ## [0.10.0] - 2026-11-28
 
