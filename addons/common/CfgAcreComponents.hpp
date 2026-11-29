@@ -19,6 +19,9 @@ class CfgAcreComponents {
     //   m3trs_battery         - its battery (CfgMagazines, round count = charge in percent)
     //   m3trs_batteryLife     - battery life in hours while on, default of its CBA setting
     //   m3trs_batteryTransmitFactor - how many times faster transmitting drains the battery
+    //   m3trs_gpsBuiltIn      - 1 if its GPS always has a fix (GPS menu page)
+    //   m3trs_gpsAntenna      - the GPS antenna item its GPS needs for a fix, "" for none; in a
+    //                         rack it uses the vehicle antenna's GPS
     class GVAR(radioBase): GVAR(radioBase0) {
         isAcre = 1;
         m3trs_isRadio = 1;
@@ -32,6 +35,8 @@ class CfgAcreComponents {
         m3trs_battery = "";
         m3trs_batteryLife = 10;
         m3trs_batteryTransmitFactor = 1;
+        m3trs_gpsBuiltIn = 0;
+        m3trs_gpsAntenna = "";
 
         class InterfaceClasses {
             CfgAcreDataInterface = "DefaultRadioInterface";

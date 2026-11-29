@@ -141,9 +141,9 @@ MODELS = {
             "HandheltRadio": "m3trs_mr3000p",
         },
         "mass": 6.0,
-        # The radio stands on the battery. The antenna file holds the whip and a capped
-        # connector 40 mm apart; they go on the two connectors at the -X end of the top
-        # panel (whip on the small one, cap on the large toothed one).
+        # The radio stands on the battery, the whip on the small connector at the -X end of the
+        # top panel (ANT). The large toothed one next to it (GPS) stays free: the GPS antenna
+        # that sat on it in the source is its own item (m3tr_gps).
         "parts": [
             ["m3tr_battery", [0, 0, 0]],
             ["m3tr_radio", [0, 0, 0.1249]],
@@ -238,12 +238,20 @@ MODELS = {
         "component": "m3tr",
         "materials": {"HandheltRadio": "m3trs_mr3000p"},
         "mass": 0.3,
-        # Only the whip, lying on its side. The capped connector in the same entity belongs on
-        # the radio.
-        "parts": [["m3tr_antenna_whip", [0, 0, 0], [0, 90, 0], ["HandheltRadio.026"]]],
+        # The whip, lying on its side
+        "parts": [["m3tr_antenna_whip", [0, 0, 0], [0, 90, 0]]],
         "recenter": True,
         "icon_view": [0, 0.3, 1],
         "icon_roll": 45,
+    },
+    # GPS antenna for the manpacks' GPS socket: dome on a square base with its plug, standing
+    "m3tr_gps": {
+        "component": "m3tr",
+        "materials": {"HandheltRadio": "m3trs_mr3000p"},
+        "mass": 0.2,
+        "parts": [["gps_antenna", [0, 0, 0]]],
+        "recenter": True,
+        "icon_view": [-0.6, 1, 1.2],
     },
     # Accessories from the source pack: decoration props only, no function
     "handset": {

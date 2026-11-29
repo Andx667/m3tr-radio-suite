@@ -17,6 +17,14 @@
             <English>M3TR Battery</English>
             <German>M3TR-Akku</German>
         </Key>
+        <Key ID="STR_m3trs_m3tr_GpsAntenna_DescriptionShort">
+            <English>GPS antenna for the M3TR manpack radios' GPS socket</English>
+            <German>GPS-Antenne für die GPS-Buchse der M3TR-Tornisterfunkgeräte</German>
+        </Key>
+        <Key ID="STR_m3trs_m3tr_GpsAntenna_DisplayName">
+            <English>M3TR GPS Antenna</English>
+            <German>M3TR-GPS-Antenne</German>
+        </Key>
         <Key ID="STR_m3trs_m3tr_MR3000H_DescriptionShort">
             <English>HF/VHF manpack radio (M3TR)</English>
             <German>KW/UKW-Tornisterfunkgerät (M3TR)</German>
