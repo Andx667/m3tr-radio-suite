@@ -87,7 +87,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         };
         class PowerPicture: RscPicture {
             idc = IDC_POWER_PICTURE;
-            text = QPATHTOF(data\ui\knobs\power_1_ca.paa);
+            text = QPATHTOF(data\ui\knobs\power_2_ca.paa);
             x = QUOTE(BOX_X + GUI_POWER_X * BOX_W);
             y = QUOTE(BOX_Y + GUI_POWER_Y * BOX_H);
             w = QUOTE(GUI_POWER_W * BOX_W);

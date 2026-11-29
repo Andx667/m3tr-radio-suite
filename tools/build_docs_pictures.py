@@ -68,7 +68,7 @@ RADIOS = {
                    "power": "10W", "secure": "NO"},
         "labels": [
             ["left", 0.22, "Volume control", "Left click up, right click down", "volume", [0.012, 0]],
-            ["left", 0.27, "Mode switch", "Left click on, right click off", "power", [-0.012, 0]],
+            ["left", 0.27, "Mode switch", "OFF / RX / RX-TX: left up, right down", "power", [-0.012, 0]],
             ["left", "gps_button", "GPS socket", "Click to plug in or unplug\nthe GPS antenna", "gps_button"],
             ["left", "antenna_button", "Antenna connector (ANT)", "Click to take the antenna off;\nwithout one, fit a spare", "antenna_button"],
             ["left", 0.75, "Rotary switch", "Channels 1-9; MORE for 10-16", "channel"],
@@ -182,7 +182,7 @@ def window_picture(name, spec, font, tmp):
     size = picture.size
     # Knobs at their default position (channel 1, volume 0.8, on), the battery in and the antenna
     # fitted (radios come without the GPS antenna, so its socket stays free)
-    layers = [("channel", "channel_0"), ("volume", "volume_4"), ("power", "power_1"), ("battery", "battery_0"),
+    layers = [("channel", "channel_0"), ("volume", "volume_4"), ("power", "power_2"), ("battery", "battery_0"),
               ("antenna_overlay", "antenna_overlay_0")]
     canvas = Image.new("RGBA", (size[0], round(size[1] * 1.25)), (0, 0, 0, 0))
     canvas.alpha_composite(picture)

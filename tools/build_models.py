@@ -184,12 +184,13 @@ MODELS = {
             # Angles measured from the panel markings in a top-down render:
             # - Channel selector: marks every 30 degrees clockwise MAN, 1-9, MORE, modelled at
             #   1. Channels 1-9 use positions 1-9, channels 10-16 rest on MORE.
-            # - Power switch: modelled at RX/TX; RX is 28 and OFF 58 degrees anticlockwise.
+            # - Power switch: modelled at RX-TX; RX is 28 and OFF 58 degrees anticlockwise.
+            #   Positions OFF, RX, RX-TX (see fnc_onKnob).
             # - VOL: the volume arc runs clockwise from 7 degrees anticlockwise of the modelled
             #   pointer (quiet end) to 77 degrees clockwise of it (loud end).
             "knobs": {
                 "channel": {"objects": ["RadioMR300.160"], "angles": [-30 * min(i, 9) for i in range(16)]},
-                "power": {"objects": ["RadioMR300.194"], "angles": [58, 0]},
+                "power": {"objects": ["RadioMR300.194"], "angles": [58, 28, 0]},
                 "volume": {"objects": ["RadioMR300.159"], "angles": [round(7 - 16.8 * i, 1) for i in range(6)]},
                 # Overlays: antenna on ANT and GPS antenna on the GPS socket, seen from above
                 "antenna_overlay": {"objects": ["HandheltRadio.026"], "offsets": [[0, 0, 0]], "hidden": True, "frame": False},
