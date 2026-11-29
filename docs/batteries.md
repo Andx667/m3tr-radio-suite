@@ -25,6 +25,9 @@ Each radio only takes its own battery.
 
 The defaults are about the real radios'. Most missions are shorter: lower the battery life to make batteries matter.
 
+!!! note "Accelerated time of day"
+    Battery life and charge time count mission time, not the time of day. If the mission speeds up the day (`setTimeMultiplier`, e.g. the server's time acceleration), a battery still lasts the set hours of real time. With ×10 acceleration, a 10-hour battery lasts 100 in-game hours. To get a battery life in in-game hours, divide by the multiplier: about 1 hour for 10 in-game hours at ×10. `skipTime` doesn't drain or charge batteries either.
+
 ## How batteries drain
 
 - A battery drains while its radio is switched on.
