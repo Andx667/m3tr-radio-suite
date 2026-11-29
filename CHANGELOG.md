@@ -30,7 +30,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Fixed
 
-* M3TR - Fix the vehicle window (racks, radio station) looking dim and grey (#54) by Andx
+* M3TR - Fix the vehicle window (racks, radio station) looking dim and grey, and its amplifier's UHF/VHF/POWER connectors missing (#54) by Andx
 
 ## [0.10.0] - 2026-11-28
 
