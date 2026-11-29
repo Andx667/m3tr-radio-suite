@@ -62,7 +62,7 @@ class GVAR(VehicleDialog): EGVAR(common,RadioDialog) {
         };
         class PowerPicture: RscPicture {
             idc = IDC_POWER_PICTURE;
-            text = QPATHTOF(data\ui\knobs_vehicle\power_1_ca.paa);
+            text = QPATHTOF(data\ui\knobs_vehicle\power_2_ca.paa);
             x = QUOTE(VBOX_X + GUI_VEHICLE_POWER_X * VBOX_W);
             y = QUOTE(VBOX_Y + GUI_VEHICLE_POWER_Y * VBOX_H);
             w = QUOTE(GUI_VEHICLE_POWER_W * VBOX_W);

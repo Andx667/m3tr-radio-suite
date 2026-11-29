@@ -24,6 +24,9 @@ private _radioId = GVAR(currentRadioId);
 private _on = ([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) == 1;
 private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
 private _volume = [_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent;
+// Mode switch: 0 OFF, 1 RX (receive only), 2 RX-TX
+private _rxOnly = [_radioId, "getState", "rxOnly"] call acre_sys_data_fnc_dataEvent;
+private _mode = [0, [2, 1] select (!isNil "_rxOnly" && {_rxOnly})] select _on;
 
 // The dialog's LCD controls, looked up once per dialog (openGui clears the list)
 if (GVAR(lcdControls) isEqualTo []) then {
@@ -71,7 +74,7 @@ if (_knobImages != "") then {
     } forEach [
         [IDC_CHANNEL_PICTURE, "channel", _channel],
         [IDC_VOLUME_PICTURE, "volume", round (_volume / VOLUME_STEP)],
-        [IDC_POWER_PICTURE, "power", parseNumber _on]
+        [IDC_POWER_PICTURE, "power", _mode]
     ];
 };
 // Battery picture (MR3000P): shown while a battery is in; changeBattery runs it while animating.
@@ -135,4 +138,4 @@ if (!isNull _gpsButton) then {
         default {format [LLSTRING(AttachItem), getText (configFile >> "CfgWeapons" >> _item >> "displayName")]};
     });
 };
-(_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), [LLSTRING(Off), LLSTRING(On)] select _on];
+(_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), [LLSTRING(Off), LLSTRING(ReceiveOnly), LLSTRING(On)] select _mode];

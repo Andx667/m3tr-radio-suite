@@ -77,6 +77,10 @@
             <English>How long a vehicle rack takes to charge the empty battery of a mounted radio to full, with or without the engine running. 0: racks don't charge batteries.</English>
             <German>Wie lange eine Fahrzeug-Funkanlage braucht, um den leeren Akku eines eingebauten Funkgeräts voll zu laden, mit oder ohne laufenden Motor. 0: Anlagen laden keine Akkus.</German>
         </Key>
+        <Key ID="STR_m3trs_common_ReceiveOnly">
+            <English>Receive only</English>
+            <German>Nur Empfang</German>
+        </Key>
         <Key ID="STR_m3trs_common_RemoveBattery">
             <English>Remove battery (%1%2)</English>
             <German>Akku entnehmen (%1%2)</German>
