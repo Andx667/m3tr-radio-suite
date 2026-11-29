@@ -5,6 +5,10 @@
             <English>%1 removed to connect the ground spike antenna</English>
             <German>%1 abgenommen, um die BBA anzuschließen</German>
         </Key>
+        <Key ID="STR_m3trs_common_AttachItem">
+            <English>Attach %1</English>
+            <German>%1 anbringen</German>
+        </Key>
         <Key ID="STR_m3trs_common_Batteries">
             <English>Batteries</English>
             <German>Akkus</German>
@@ -33,9 +37,21 @@
             <English>Channel %1</English>
             <German>Kanal %1</German>
         </Key>
+        <Key ID="STR_m3trs_common_GroundSpikeConnected">
+            <English>Connected to the ground spike antenna</English>
+            <German>An der BBA angeschlossen</German>
+        </Key>
         <Key ID="STR_m3trs_common_InsertBattery">
             <English>Insert battery (%1%2)</English>
             <German>Akku einsetzen (%1%2)</German>
+        </Key>
+        <Key ID="STR_m3trs_common_NoGpsAntenna">
+            <English>No GPS antenna to attach</English>
+            <German>Keine GPS-Antenne zum Anbringen</German>
+        </Key>
+        <Key ID="STR_m3trs_common_NoSpareAntenna">
+            <English>No antenna to attach</English>
+            <German>Keine Antenne zum Anbringen</German>
         </Key>
         <Key ID="STR_m3trs_common_NoSpareBattery">
             <English>No spare battery</English>
@@ -64,6 +80,10 @@
         <Key ID="STR_m3trs_common_RemoveBattery">
             <English>Remove battery (%1%2)</English>
             <German>Akku entnehmen (%1%2)</German>
+        </Key>
+        <Key ID="STR_m3trs_common_RemoveItem">
+            <English>Remove %1</English>
+            <German>%1 abnehmen</German>
         </Key>
         <Key ID="STR_m3trs_common_SettingsCategory">
             <English>M3TR Radio Suite</English>

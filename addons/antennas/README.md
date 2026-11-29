@@ -2,7 +2,7 @@
 
 Swapping radio antennas in game. The antenna logic itself (components, radio state, range without an antenna) is in `m3trs_common`; this addon is the player side, built on the ACE3 interaction menu.
 
-It needs ACE3 and is loaded only when ACE3 is (`skipWhenMissingDependencies`). Without ACE3, radios keep their own antenna and everything else works.
+It needs ACE3 and is loaded only when ACE3 is (`skipWhenMissingDependencies`). Without ACE3, antennas and the GPS antenna are still swapped in the radio windows (`m3trs_common_fnc_onConnector`); the ACE3 entries add picking a particular antenna.
 
 ## How it works
 

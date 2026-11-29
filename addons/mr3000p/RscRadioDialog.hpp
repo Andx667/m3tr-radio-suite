@@ -127,6 +127,16 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             h = QUOTE(GUI_BATTERY_VISIBLE_H * BOX_H);
             onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
         };
+        // Antenna connector on top: take the antenna off or fit one (common's onConnector). Its
+        // region touches the volume knob's; defined before the knobs, so they keep the overlap
+        class AntennaButton: EGVAR(common,Knob) {
+            idc = IDC_ANTENNA;
+            x = QUOTE(BOX_X + GUI_ANTENNA_BUTTON_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_ANTENNA_BUTTON_Y * BOX_H);
+            w = QUOTE(GUI_ANTENNA_BUTTON_W * BOX_W);
+            h = QUOTE(GUI_ANTENNA_BUTTON_H * BOX_H);
+            onMouseButtonUp = QUOTE(_this call EFUNC(common,onConnector));
+        };
         class ChannelKnob: EGVAR(common,Knob) {
             idc = IDC_CHANNEL;
             x = QUOTE(BOX_X + GUI_CHANNEL_X * BOX_W);

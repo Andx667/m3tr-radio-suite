@@ -72,4 +72,5 @@ PREP(setReceiving);
 PREP(renderGui);
 PREP(onKnob);
 PREP(onBattery);
+PREP(onConnector);
 PREP(onGroundSpike);

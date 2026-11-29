@@ -95,4 +95,35 @@ if (!isNull _batteryButton) then {
         default {format [LLSTRING(InsertBattery), selectMax _counts, "%"]};
     });
 };
+// Antenna connector and GPS socket (onConnector): only for carried radios, a racked one uses the
+// rack's antenna
+private _carried = _radioId in ([player] call FUNC(getCarriedRadios));
+private _antennaButton = _display displayCtrl IDC_ANTENNA;
+if (!isNull _antennaButton) then {
+    _antennaButton ctrlShow _carried;
+    if (!_carried) exitWith {};
+    private _fitted = [_radioId, "getState", "antenna"] call acre_sys_data_fnc_dataEvent;
+    if (isNil "_fitted") then {_fitted = ""};
+    private _groundSpike = [_radioId, "getState", "externalAntennaConnected"] call acre_sys_data_fnc_dataEvent;
+    private _spare = (items player) select {getNumber (configFile >> "CfgAcreComponents" >> _x >> "m3trs_isAntenna") == 1};
+    _antennaButton ctrlSetTooltip (switch (true) do {
+        case (!isNil "_groundSpike" && {_groundSpike select 0}): {LLSTRING(GroundSpikeConnected)};
+        case (_fitted != ""): {format [LLSTRING(RemoveItem), getText (configFile >> "CfgWeapons" >> _fitted >> "displayName")]};
+        case (_spare isEqualTo []): {LLSTRING(NoSpareAntenna)};
+        default {format [LLSTRING(AttachItem), getText (configFile >> "CfgWeapons" >> (_spare select 0) >> "displayName")]};
+    });
+};
+private _gpsButton = _display displayCtrl IDC_GPS;
+if (!isNull _gpsButton) then {
+    _gpsButton ctrlShow _carried;
+    if (!_carried) exitWith {};
+    private _attached = [_radioId, "getState", "gpsAntenna"] call acre_sys_data_fnc_dataEvent;
+    if (isNil "_attached") then {_attached = ""};
+    private _item = getText (([_radioId] call FUNC(getRadioConfig)) >> "m3trs_gpsAntenna");
+    _gpsButton ctrlSetTooltip (switch (true) do {
+        case (_attached != ""): {format [LLSTRING(RemoveItem), getText (configFile >> "CfgWeapons" >> _attached >> "displayName")]};
+        case (_item == "" || {!(_item in (items player))}): {LLSTRING(NoGpsAntenna)};
+        default {format [LLSTRING(AttachItem), getText (configFile >> "CfgWeapons" >> _item >> "displayName")]};
+    });
+};
 (_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), [LLSTRING(Off), LLSTRING(On)] select _on];

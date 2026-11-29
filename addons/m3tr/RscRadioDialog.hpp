@@ -84,6 +84,23 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             h = QUOTE(GUI_BATTERY_BUTTON_H * BOX_H);
             onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
         };
+        // Antenna connector and GPS socket: take off or fit the antenna / GPS antenna
+        // (common's onConnector)
+        class AntennaButton: EGVAR(common,Knob) {
+            idc = IDC_ANTENNA;
+            x = QUOTE(BOX_X + GUI_ANTENNA_BUTTON_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_ANTENNA_BUTTON_Y * BOX_H);
+            w = QUOTE(GUI_ANTENNA_BUTTON_W * BOX_W);
+            h = QUOTE(GUI_ANTENNA_BUTTON_H * BOX_H);
+            onMouseButtonUp = QUOTE(_this call EFUNC(common,onConnector));
+        };
+        class GpsButton: AntennaButton {
+            idc = IDC_GPS;
+            x = QUOTE(BOX_X + GUI_GPS_BUTTON_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_GPS_BUTTON_Y * BOX_H);
+            w = QUOTE(GUI_GPS_BUTTON_W * BOX_W);
+            h = QUOTE(GUI_GPS_BUTTON_H * BOX_H);
+        };
         class ChannelKnob: EGVAR(common,Knob) {
             idc = IDC_CHANNEL;
             x = QUOTE(BOX_X + GUI_CHANNEL_X * BOX_W);
