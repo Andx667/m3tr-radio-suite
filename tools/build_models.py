@@ -71,7 +71,8 @@ MAX_TEXTURE_SIZE = 2048
 # gui: radio GUI background: the parts to show, the camera direction and the knobs. Optional:
 # size [width, height] for a wide picture (default 1024 square), layout (header file name,
 # default gui_layout.hpp), prefix (macro prefix, default GUI) and knob_dir (default knobs),
-# so one addon can hold several radio windows.
+# so one addon can hold several radio windows; light [x, y, z], the direction from the model to
+# the sun, for views the default sun (from above) barely reaches.
 # keys: clickable keys, source object name prefix -> rows of key names (top to bottom, left to
 # right on screen) or "dpad" for a four-way pad; or another model's name to reuse its keys.
 # buttons: other clickable parts, region name -> source object name prefixes. They stay in the
@@ -199,6 +200,10 @@ MODELS = {
             # Straight from the front, no parallax on the knobs; the tiny +Z only orients the
             # camera.
             "view": [0, 1, 0.0001],
+            # The default sun turned with the radio (its rotation above), so the radio's panel is lit
+            # as in its own window and both look alike. The default sun comes from above and barely
+            # reaches the mount's upright front, which left the window dark and flat.
+            "light": [0.087, 0.694, -0.715],
             "size": [2048, 1024],
             "layout": "gui_layout_vehicle.hpp",
             "prefix": "GUI_VEHICLE",
@@ -475,7 +480,7 @@ def run_gui(name, spec, data, tmp):
     if isinstance(keys, str):
         keys = MODELS[keys]["gui"]["keys"]
     job = dict(spec, parts=gui["parts"], gui_view=gui["view"], gui_knobs=knobs, gui_keys=keys, gui_size=gui.get("size", 1024),
-               gui_knob_axis=gui.get("knob_axis", [0, 0, 1]),
+               gui_knob_axis=gui.get("knob_axis", [0, 0, 1]), gui_light=gui.get("light"),
                gui_regions={**{knob: knob_spec["objects"] for knob, knob_spec in knobs.items()}, **gui.get("buttons", {})})
     job["entities"] = os.path.join(ASSETS, "entities")
     job["output"] = job["icon"] = ""

@@ -316,8 +316,10 @@ def bounds(obj):
     return [min(p[i] for p in points) for i in range(3)], [max(p[i] for p in points) for i in range(3)]
 
 
-def render(obj, path, view, roll=0, size=512, extra=()):
-    # size: one number for a square picture, or [width, height]; extra: more objects to frame
+def render(obj, path, view, roll=0, size=512, extra=(), light=None):
+    # size: one number for a square picture, or [width, height]; extra: more objects to frame;
+    # light: direction from the model to the sun, for views the default sun (from above) barely
+    # reaches
     # Orthographic render with the source PBR materials on a transparent background, framed
     # to the model. Returns a function mapping world points to image coordinates (0-1, origin
     # top left) while the camera still exists.
@@ -348,6 +350,8 @@ def render(obj, path, view, roll=0, size=512, extra=()):
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
     sun.data.energy = 3
     sun.rotation_euler = Euler((math.radians(40), math.radians(-25), math.radians(20)))
+    if light:
+        sun.rotation_euler = (-Vector(light).normalized()).to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(sun)
 
     view = Vector(view).normalized()
@@ -416,7 +420,8 @@ def render_gui(obj, path):
             part.visible_shadow = False
     for part in hidden:
         part.hide_render = True
-    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=job.get("gui_size", 1024), extra=hidden)
+    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=job.get("gui_size", 1024), extra=hidden,
+                     light=job.get("gui_light"))
     for part in hidden:
         part.hide_render = False
     # A knob's region covers every position it can turn to
