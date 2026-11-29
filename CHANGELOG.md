@@ -20,7 +20,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * M3TR - Add a lit display to the radio station while its radio is on (#49) by Andx
 * MR3000P, M3TR - Add a GPS menu page and the M3TR GPS Antenna for the manpacks' GPS socket (#51) by Andx
 * MR3000P, M3TR - Add clickable antenna connectors and GPS socket to the radio windows, so antennas are swapped without ACE3 (#52) by Andx
-* M3TR - Add pictures of the connected antenna and GPS antenna to the manpack radio window (#55) by Andx
+* MR3000P, M3TR - Add pictures of the connected antenna (and the manpacks' GPS antenna) to the radio windows (#55) by Andx
 
 ### Changed
 
