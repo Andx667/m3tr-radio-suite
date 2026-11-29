@@ -21,7 +21,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * MR3000P, M3TR - Add a GPS menu page and the M3TR GPS Antenna for the manpacks' GPS socket (#51) by Andx
 * MR3000P, M3TR - Add clickable antenna connectors and GPS socket to the radio windows, so antennas are swapped without ACE3 (#52) by Andx
 * MR3000P, M3TR - Add pictures of the connected antenna (and the manpacks' GPS antenna) to the radio windows (#55) by Andx
-* MR3000P, M3TR - Add the grid of the station last heard to the LINK menu page, from its radio's GPS position report (#53) by Andx
+* MR3000P, M3TR - Add the grid of the station last heard to the LINK menu page, from its radio's GPS position report (#57) by Andx
 
 ### Changed
 
