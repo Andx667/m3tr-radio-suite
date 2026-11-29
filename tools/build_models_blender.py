@@ -316,8 +316,10 @@ def bounds(obj):
     return [min(p[i] for p in points) for i in range(3)], [max(p[i] for p in points) for i in range(3)]
 
 
-def render(obj, path, view, roll=0, size=512, extra=()):
-    # size: one number for a square picture, or [width, height]; extra: more objects to frame
+def render(obj, path, view, roll=0, size=512, extra=(), light=None):
+    # size: one number for a square picture, or [width, height]; extra: more objects to frame;
+    # light: direction from the model to the sun, for views the default sun (from above) barely
+    # reaches
     # Orthographic render with the source PBR materials on a transparent background, framed
     # to the model. Returns a function mapping world points to image coordinates (0-1, origin
     # top left) while the camera still exists.
@@ -348,6 +350,8 @@ def render(obj, path, view, roll=0, size=512, extra=()):
     sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
     sun.data.energy = 3
     sun.rotation_euler = Euler((math.radians(40), math.radians(-25), math.radians(20)))
+    if light:
+        sun.rotation_euler = (-Vector(light).normalized()).to_track_quat("-Z", "Y").to_euler()
     scene.collection.objects.link(sun)
 
     view = Vector(view).normalized()
@@ -418,7 +422,8 @@ def render_gui(obj, path):
         part.hide_render = True
     framed = [part for knob, spec in job.get("gui_knobs", {}).items() if spec.get("hidden") and spec.get("frame", True)
               for part in knob_objects[knob]]
-    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=job.get("gui_size", 1024), extra=framed)
+    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=job.get("gui_size", 1024), extra=framed,
+                     light=job.get("gui_light"))
     for part in hidden:
         part.hide_render = False
     # A knob's region covers every position it can turn to
@@ -608,7 +613,10 @@ def main():
         if obj.type == "MESH" and PART_ATTRIBUTE in obj.data.attributes:
             obj.data.attributes.remove(obj.data.attributes[PART_ATTRIBUTE])
 
+    # Meshes only: the icon render, in the same run, leaves its sun and camera in the scene
     for obj in bpy.context.scene.objects:
+        if obj.type != "MESH":
+            continue
         log(obj.name, "lod", obj.a3ob_properties_object.lod, "res", obj.a3ob_properties_object.resolution,
             "faces", len(obj.data.polygons))
 

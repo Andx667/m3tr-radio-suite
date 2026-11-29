@@ -31,6 +31,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 * M3TR - Deprecate the classname `ACRE_M3TRS_M3TR`: it still works and gives MR3000Us; use `ACRE_M3TRS_MR3000U` (#50) by Andx
 
+### Fixed
+
+* M3TR - Fix the vehicle window (racks, radio station) looking dim and grey, and its amplifier's UHF/VHF/POWER connectors missing (#54) by Andx
+
 ## [0.10.0] - 2026-11-28
 
 ### Added
