@@ -75,6 +75,10 @@ A battery button (`IDC_BATTERY`) calls `fnc_onBattery`; the dialog's `m3trs_batt
 - Without an antenna the ACRE2 component stays on the connector, because ACRE2's signal code needs one. Instead the radio transmits with `NO_ANTENNA_POWER` (`fnc_applyTransmitPower`) and its receiver loses `NO_ANTENNA_RX_PENALTY` dB (`fnc_handleMultipleTransmissions`): a very short range radio. A racked radio uses the rack's antenna and power, so a missing antenna doesn't matter there.
 - ACRE2's ground spike antenna (VHF30108): the radios patch themselves into its antenna classes' `compatibleRadios[]` (`ACRE_243CM_VHF_TNC`, `ACRE_643CM_VHF_TNC`, in their `CfgAcreComponents.hpp`). ACRE2 then force-attaches its antenna to connector 0 and sets the radio state `externalAntennaConnected` (`[connected, antenna object]`). The cable goes on the antenna connector: `fnc_onGroundSpike` (server, after ACRE2's handler of `acre_sys_gsa_connectGsa`) checks ACRE2 really connected it and sends `m3trs_common_antennaRemovedForGroundSpike` to the connecting player, whose machine takes the fitted antenna off with `fnc_removeAntenna` (the item needs the unit local). While connected, the no-antenna penalties don't apply and `fnc_attachAntenna` refuses. On disconnecting, ACRE2 fits the radio's default component (its `disconnectServer` needs an antenna in `defaultComponents[]`, so it can't be left empty); the `antenna` state stays `""`, so the radio has no antenna, as after `fnc_removeAntenna`.
 
+### Lit display
+
+Objects can show their racked radio on their model: the M3TR radio station's display is lit while its radio is on. The object's config has a hidden selection 0 (`hiddenSelectionsTextures` / `hiddenSelectionsMaterials`: off) and `m3trs_displayLit[] = {texture, material}` (on). `fnc_updateDisplay` sets one or the other with the local `setObjectTexture` / `setObjectMaterial`. It runs from `setOnOffState` for a racked radio (ACRE2 replays that event on every machine, so nothing extra is sent), and from `fnc_initDisplay` (client `InitPost`), which waits until the object's rack radio exists (`acre_api_fnc_getVehicleRacks`, `acre_api_fnc_getMountedRackRadio`, `acre_sys_radio_fnc_radioExists`) and shows its current state, for players there from the start and JIP. Objects without `m3trs_displayLit` are left alone.
+
 ### ACRE2 internals used
 
 ACRE2 has no public API for implementing radios; its own guide ("Creating New Radio") builds radios on these functions, all marked `Public: No`. This is a deliberate exception to the "public functions only" rule. Check them when updating ACRE2:
@@ -84,7 +88,7 @@ ACRE2 has no public API for implementing radios; its own guide ("Creating New Ra
 - `acre_sys_sounds_fnc_loadSound`, `playSound`; `acre_main_fnc_fastHashCreate`, `fastHashCopy`
 - Antennas: `acre_sys_components_fnc_attachSimpleComponent`; gain files under `\idi\acre\addons\sys_antenna\binary\`
 - Ground spike antenna: the CBA event `acre_sys_gsa_connectGsa` (server), the radio state `externalAntennaConnected`, and in config the antenna classes `ACRE_243CM_VHF_TNC` / `ACRE_643CM_VHF_TNC` with `compatibleRadios[]`
-- Racks: `acre_sys_rack_fnc_getRackFromRadio`, `getMountedRadio`, and in config `getState`, `setState`, `initializeRack`, `attachComponent`; `acre_sys_components_fnc_attachComplexComponent`
+- Racks: `acre_sys_rack_fnc_getRackFromRadio`, `getMountedRadio`, `getVehicleFromRack`, and in config `getState`, `setState`, `initializeRack`, `attachComponent`; `acre_sys_components_fnc_attachComplexComponent`
 - Settings `acre_sys_core_defaultRadioVolume`, `fullDuplex`, `interference`
 
 The code is our own implementation of that interface. ACRE2 and this mod are both GPL-3.0; code adapted from ACRE2 keeps its original author in the function header.

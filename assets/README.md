@@ -65,7 +65,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `Ampfilter_First`, `Ampfilter_Second` | `Ampfilter_*` (4096²) | Vehicle mount |
 | `Telephone`, `HandRadio`, `Headphones`, `HeadphoneHolder` | matching textures (4096²) | Accessory props (`addons/accessories`) |
 
-The `_ON`/`_OFF` materials are the powered and unpowered display variants. They differ only in emission strength and share the same textures; the base colour shows a blank, unlit display, the emissive texture the lit reading. The in-game models use the base colour only, so their displays always look off; a lit display would need the emissive texture in its own material (e.g. a hidden-selection swap).
+The `_ON`/`_OFF` materials are the powered and unpowered display variants. They differ only in emission strength and share the same textures; the base colour shows a blank, unlit display, the emissive texture the lit reading. The in-game models use the base colour only, so their displays look off. The exception is the M3TR radio station: a model's `display` entry in `tools/build_models.py` cuts its display out of the source texture into two small textures, unlit (base colour) and lit (the emissive reading over it), with a plain and a glowing rvmat, and puts the display faces in a `display` named selection with their own UVs, which the game swaps while the radio is on.
 
 ## Building the in-game models
 

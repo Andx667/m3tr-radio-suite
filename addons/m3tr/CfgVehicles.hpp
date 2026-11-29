@@ -28,6 +28,15 @@ class CfgVehicles {
         icon = "iconObject_1x1";
         editorSubcategory = "EdSubcat_Electronics";
         mapSize = 0.6;
+        // The M3TR's display (model.cfg section), lit while its radio is on: common's
+        // updateDisplay swaps in m3trs_displayLit (texture, material)
+        hiddenSelections[] = {"display"};
+        hiddenSelectionsTextures[] = {QPATHTOF(data\m3trs_m3tr_station_display_co.paa)};
+        hiddenSelectionsMaterials[] = {QPATHTOF(data\m3trs_m3tr_station_display.rvmat)};
+        m3trs_displayLit[] = {
+            QPATHTOF(data\m3trs_m3tr_station_display_lit_co.paa),
+            QPATHTOF(data\m3trs_m3tr_station_display_lit.rvmat)
+        };
 
         class AcreRacks {
             class Rack_1 {

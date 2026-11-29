@@ -87,6 +87,7 @@ private _station = createVehicle ["m3trs_m3tr_station", getPosATL player, [], 0,
 - The radio can't be taken out.
 - Switch its radio to the loudspeaker on the AUDIO menu page so everyone at the station hears the net.
 - Its rack sets itself up once the first player is in the mission. Its channels come from that player's preset, like a vehicle's racks.
+- Its display is lit while its radio is on, so you can see from a distance whether the station is switched on.
 
 ## Using a rack
 
