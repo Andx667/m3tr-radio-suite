@@ -132,7 +132,7 @@ The object is a physics item. It falls and tumbles like other small vanilla item
 
 ## Old classname
 
-Before version 0.11.0 the manpack was one radio, `ACRE_M3TRS_M3TR`. That classname is deprecated and will be removed in the next major version:
+Before version 1.0.0 the manpack was one radio, `ACRE_M3TRS_M3TR`. That classname is deprecated and will be removed in version 2.0.0:
 
 - Units, crates, saved loadouts and vehicle racks (`mountedRadio`) with `ACRE_M3TRS_M3TR` still work: a player's old radio is swapped for an MR3000U as soon as it is in their inventory (with a warning in the RPT), and racks get an MR3000U. It no longer shows in the Arsenal or Zeus.
 - Scripts that address radios by type need the new classname: `acre_api_fnc_setPreset`, `acre_api_fnc_setPresetChannelField` and `acre_api_fnc_getRadioByType` with `ACRE_M3TRS_M3TR` don't reach them. Use `ACRE_M3TRS_MR3000U`.
