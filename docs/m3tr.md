@@ -1,15 +1,22 @@
-# M3TR
+# MR3000U and MR3000H
 
-A military manpack VHF/UHF transceiver on its battery, with a long antenna, working as an ACRE2 radio.
+The manpack radios of the R&S M3TR family, on their battery and with a long antenna, working as ACRE2 radios. They come in two versions that look and work the same and only differ in their band:
+
+| Radio | Classname | Band |
+|---|---|---|
+| MR3000U | `ACRE_M3TRS_MR3000U` | VHF/UHF, 25 to 512 MHz |
+| MR3000H | `ACRE_M3TRS_MR3000H` | HF/VHF, 1.5 to 108 MHz |
+
+ACRE2 doesn't model HF propagation, so on the MR3000H frequencies below 30 MHz behave like VHF. M3TR is the name of the whole radio family (with the [MR3000P](mr3000p.md) handheld); battery, antenna and radio station keep that name.
 
 ## Using the radio
 
-The M3TR works like the ACRE2 radios: pick it up, select it with the ACRE2 radio keys and talk with your PTT key. Open it with ACRE2's *Open radio* key. As a manpack radio, other players next to you can use it through ACRE2's external radio use.
+The manpacks work like the ACRE2 radios: pick it up, select it with the ACRE2 radio keys and talk with your PTT key. Open it with ACRE2's *Open radio* key. As a manpack radio, other players next to you can use it through ACRE2's external radio use.
 
 In the radio window (the control panel seen from above):
 
-![The M3TR radio window with its controls](images/m3tr_controls.png#only-light)
-![The M3TR radio window with its controls](images/m3tr_controls_dark.png#only-dark)
+![The manpack radio window with its controls](images/m3tr_controls.png#only-light)
+![The manpack radio window with its controls](images/m3tr_controls_dark.png#only-dark)
 
 | Control | Left click | Right click |
 |---|---|---|
@@ -22,7 +29,7 @@ The rotary switch points at 1 to 9 for channels 1 to 9 and at MORE for channels 
 
 The display looks like the real radio's: the channel, a signal bar (full while receiving) and the battery, the frequency with RX or TX, the transmit power, and the mode. It is blank when the radio is off. All keys can be clicked; see *Menu* below.
 
-It transmits with 20 W, more than the MR3000P's 5 W.
+It transmits with 10 W, the real radio's maximum, more than the MR3000P's 5 W.
 
 ## Menu
 
@@ -31,7 +38,7 @@ Besides the home screen, the radio has seven menu pages. The page number shows t
 | Page | What it does |
 |---|---|
 | CHAN | Type a channel number and press ENT to switch to it. |
-| FREQ | Type a new frequency for the current channel as six digits (MHz with three decimals, for example `045500` for 45.500 MHz) and press ENT. The radio then sends and receives on it on that channel for the rest of the mission, for everyone who uses this radio. Other radios keep their frequency, so set it on every radio of the net. Only frequencies in the radio's band are accepted (30 to 512 MHz). |
+| FREQ | Type a new frequency for the current channel as six digits (MHz with three decimals, for example `045500` for 45.500 MHz) and press ENT. The radio then sends and receives on it on that channel for the rest of the mission, for everyone who uses this radio. Other radios keep their frequency, so set it on every radio of the net. Only frequencies in the radio's band are accepted (MR3000U 25 to 512 MHz, MR3000H 1.5 to 108 MHz, typed as `001500` for 1.5 MHz). |
 | TONE | The current channel's CTCSS tone: type it as four digits (Hz with one decimal, for example `2503` for 250.3 Hz) or `0` for off, and press ENT. Only the 50 standard CTCSS tones are accepted. With a tone the radio sends it and only hears transmissions that carry the same tone. Off by default. |
 | AUDIO | Headset or loudspeaker: press ENT to switch. On the loudspeaker, everyone nearby hears what the radio receives, at the radio's position: from the carrier, a vehicle with the radio in its rack, or a radio station. Walls and closed vehicles muffle it. Headset by default. |
 | BAT | Battery charge and how long it lasts. In a rack: vehicle power and the battery charging. |
@@ -53,7 +60,7 @@ The radios talk to ACRE2's own FM radios (AN/PRC-152, AN/PRC-148, AN/PRC-117F) w
 
 ## Channels and presets
 
-The M3TR has the same channels as the [MR3000P](mr3000p.md), so both are in the same net by default: 16 channels, 0.5 MHz apart, FM and unencrypted.
+Both manpacks have the same channels as the [MR3000P](mr3000p.md), so all three are in the same net by default: 16 channels, 0.5 MHz apart, FM and unencrypted.
 
 | Preset | Channel 1 | Channel 16 |
 |---|---|---|
@@ -65,34 +72,35 @@ The M3TR has the same channels as the [MR3000P](mr3000p.md), so both are in the 
 Missions use ACRE2's own functions, for example:
 
 ```sqf
-// Give the BLUFOR preset to every M3TR (run on all machines, before radios are handed out)
-["ACRE_M3TRS_M3TR", "default3"] call acre_api_fnc_setPreset;
+// Give the BLUFOR preset to every MR3000U (run on all machines, before radios are handed out)
+["ACRE_M3TRS_MR3000U", "default3"] call acre_api_fnc_setPreset;
 
-// Select channel 5 on the player's M3TR
-private _radio = ["ACRE_M3TRS_M3TR"] call acre_api_fnc_getRadioByType;
+// Select channel 5 on the player's MR3000U
+private _radio = ["ACRE_M3TRS_MR3000U"] call acre_api_fnc_getRadioByType;
 [_radio, 5] call acre_api_fnc_setRadioChannel;
 
 // Channel 1 of the default preset on 45.125 MHz (before radios are handed out)
-["ACRE_M3TRS_M3TR", "default", 1, "frequencyTX", 45.125] call acre_api_fnc_setPresetChannelField;
-["ACRE_M3TRS_M3TR", "default", 1, "frequencyRX", 45.125] call acre_api_fnc_setPresetChannelField;
+["ACRE_M3TRS_MR3000U", "default", 1, "frequencyTX", 45.125] call acre_api_fnc_setPresetChannelField;
+["ACRE_M3TRS_MR3000U", "default", 1, "frequencyRX", 45.125] call acre_api_fnc_setPresetChannelField;
 ```
 
-Presets are per radio type: change the MR3000P's too if both should stay in the same net. In game, players change a channel's frequency and tone on the FREQ and TONE menu pages. Changing the channels of a radio that is already in play by script isn't supported.
+Presets are per radio type: change the other radios' too (MR3000H, MR3000P) if they should stay in the same net. In game, players change a channel's frequency and tone on the FREQ and TONE menu pages. Changing the channels of a radio that is already in play by script isn't supported.
 
 ## Inventory items
 
 | Classname | Name | Mass |
 |---|---|---|
-| `ACRE_M3TRS_M3TR` | M3TR | 120 |
+| `ACRE_M3TRS_MR3000U` | MR3000U | 120 |
+| `ACRE_M3TRS_MR3000H` | MR3000H | 120 |
 | `m3trs_m3tr_battery` | M3TR Battery | 40 |
 | `m3trs_m3tr_antenna` | M3TR Antenna | 5 |
 
-The radio's classname starts with `ACRE` because ACRE2 only recognises radios with that prefix.
+The radios' classnames start with `ACRE` because ACRE2 only recognises radios with that prefix.
 
 They are available in the Arsenal and can be added to units and containers by script:
 
 ```sqf
-player addItem "ACRE_M3TRS_M3TR";
+player addItem "ACRE_M3TRS_MR3000U";
 _crate addMagazineCargoGlobal ["m3trs_m3tr_battery", 4];
 player addMagazine ["m3trs_m3tr_battery", 50]; // a half-charged battery
 ```
@@ -103,7 +111,7 @@ The radio comes with its antenna fitted; spare antennas can be swapped in with A
 
 | Classname | Where to find it |
 |---|---|
-| `m3trs_m3tr_prop` | Eden and Zeus: *Things > Electronics > M3TR* |
+| `m3trs_m3tr_prop` | Eden and Zeus: *Things > Electronics > MR3000U* |
 | `m3trs_m3tr_station` | Eden and Zeus: *Things > Electronics > M3TR Radio Station*, a usable radio, see [Radio station](racks.md#radio-station) |
 
 It can also be created by script:
@@ -113,3 +121,11 @@ private _radio = createVehicle ["m3trs_m3tr_prop", getPosATL player, [], 0, "CAN
 ```
 
 The object is a physics item. It falls and tumbles like other small vanilla items. It is a decoration only, not a working radio.
+
+## Old classname
+
+Before version 0.11.0 the manpack was one radio, `ACRE_M3TRS_M3TR`. That classname is deprecated and will be removed in the next major version:
+
+- Units, crates, saved loadouts and vehicle racks (`mountedRadio`) with `ACRE_M3TRS_M3TR` still work: a player's old radio is swapped for an MR3000U as soon as it is in their inventory (with a warning in the RPT), and racks get an MR3000U. It no longer shows in the Arsenal or Zeus.
+- Scripts that address radios by type need the new classname: `acre_api_fnc_setPreset`, `acre_api_fnc_setPresetChannelField` and `acre_api_fnc_getRadioByType` with `ACRE_M3TRS_M3TR` don't reach them. Use `ACRE_M3TRS_MR3000U`.
+- The battery life setting is now per version (*MR3000U battery life*, *MR3000H battery life*); a value set for the old *M3TR battery life* no longer applies.

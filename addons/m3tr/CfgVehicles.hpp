@@ -5,7 +5,7 @@ class CfgVehicles {
         author = AUTHOR;
         scope = 2;
         scopeCurator = 2;
-        displayName = CSTRING(DisplayName);
+        displayName = CSTRING(MR3000U_DisplayName);
         model = QPATHTOF(data\m3trs_m3tr.p3d);
         // Rendered by hemtt photoshoot (see README); each class sets its own, as photoshoot
         // only looks at a class's own entries
@@ -40,7 +40,7 @@ class CfgVehicles {
 
         class AcreRacks {
             class Rack_1 {
-                displayName = CSTRING(DisplayName);
+                displayName = CSTRING(MR3000U_DisplayName);
                 shortName = "M3TR";
                 componentName = QUOTE(RACK_CLASS);
                 // Anyone on foot within ACRE2's external rack distance (10 m)

@@ -16,11 +16,17 @@ version, and start a fresh empty [Unreleased] section above it. -->
 ### Added
 
 * MR3000P, M3TR - Add a loudspeaker mode on the AUDIO menu page, so everyone nearby hears the radio (#48) by Andx
+* M3TR - Add the MR3000H, the HF/VHF version of the manpack (1.5 to 108 MHz) (#50) by Andx
 * M3TR - Add a lit display to the radio station while its radio is on (#49) by Andx
 
 ### Changed
 
 * MR3000P - Change the lower end of the frequency band to 25 MHz, like the real radio (#47) by Andx
+* M3TR - Change the manpack's name to MR3000U (VHF/UHF, now 25 to 512 MHz) and its transmit power to 10 W, like the real radio (#50) by Andx
+
+### Deprecated
+
+* M3TR - Deprecate the classname `ACRE_M3TRS_M3TR`: it still works and gives MR3000Us; use `ACRE_M3TRS_MR3000U` (#50) by Andx
 
 ## [0.10.0] - 2026-11-28
 

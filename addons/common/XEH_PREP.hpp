@@ -59,6 +59,7 @@ PREP(menuTone);
 PREP(onKey);
 PREP(removeAntenna);
 PREP(removeBattery);
+PREP(replaceDeprecatedItems);
 PREP(updateBattery);
 PREP(updateDisplay);
 PREP(getRadioConfig);
