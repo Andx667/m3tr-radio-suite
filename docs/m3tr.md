@@ -29,6 +29,8 @@ In the radio window (the control panel seen from above):
 
 The rotary switch points at 1 to 9 for channels 1 to 9 and at MORE for channels 10 to 16; the display always shows the exact channel.
 
+The window shows the antenna (seen from above, its foot) and the GPS antenna on their sockets while they are connected, and the bare sockets otherwise.
+
 The display looks like the real radio's: the channel, a signal bar (full while receiving) and the battery, the frequency with RX or TX, the transmit power, and the mode. It is blank when the radio is off. All keys can be clicked; see *Menu* below.
 
 It transmits with 10 W, the real radio's maximum, more than the MR3000P's 5 W.

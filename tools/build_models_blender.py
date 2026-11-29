@@ -416,7 +416,9 @@ def render_gui(obj, path):
             part.visible_shadow = False
     for part in hidden:
         part.hide_render = True
-    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=job.get("gui_size", 1024), extra=hidden)
+    framed = [part for knob, spec in job.get("gui_knobs", {}).items() if spec.get("hidden") and spec.get("frame", True)
+              for part in knob_objects[knob]]
+    project = render(obj, path, job.get("gui_view", (0, 1, 0.5)), size=job.get("gui_size", 1024), extra=framed)
     for part in hidden:
         part.hide_render = False
     # A knob's region covers every position it can turn to
