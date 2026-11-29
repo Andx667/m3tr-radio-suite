@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Added
+
+* MR3000P, M3TR - Add a loudspeaker mode on the AUDIO menu page, so everyone nearby hears the radio (#48) by Andx
+
 ## [0.10.0] - 2026-11-28
 
 ### Added
