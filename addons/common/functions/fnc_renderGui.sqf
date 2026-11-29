@@ -98,6 +98,15 @@ if (!isNull _batteryButton) then {
 // Antenna connector and GPS socket (onConnector): only for carried radios, a racked one uses the
 // rack's antenna
 private _carried = _radioId in ([player] call FUNC(getCarriedRadios));
+// Antenna and GPS antenna pictures on their connectors while connected. Without the
+// antenna state a radio still has its own antenna (see menuAntenna), without the GPS one none.
+{
+    _x params ["_idc", "_state", "_default"];
+    private _picture = _display displayCtrl _idc;
+    if (isNull _picture) then {continue};
+    private _item = [_radioId, "getState", _state] call acre_sys_data_fnc_dataEvent;
+    _picture ctrlShow (if (isNil "_item") then {_default} else {_item != ""});
+} forEach [[IDC_ANTENNA_PICTURE, "antenna", true], [IDC_GPS_PICTURE, "gpsAntenna", false]];
 private _antennaButton = _display displayCtrl IDC_ANTENNA;
 if (!isNull _antennaButton) then {
     _antennaButton ctrlShow _carried;

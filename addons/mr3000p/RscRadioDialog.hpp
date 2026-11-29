@@ -99,6 +99,17 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             h = QUOTE(GUI_KEYPAD_H * BOX_H);
         };
 
+        // The background shows the connector free: this shows the antenna on it while fitted,
+        // running out of the top of the window (common's renderGui)
+        class AntennaPicture: RscPicture {
+            idc = IDC_ANTENNA_PICTURE;
+            text = QPATHTOF(data\ui\knobs\antenna_overlay_0_ca.paa);
+            x = QUOTE(BOX_X + GUI_ANTENNA_OVERLAY_X * BOX_W);
+            y = QUOTE(BOX_Y + GUI_ANTENNA_OVERLAY_Y * BOX_H);
+            w = QUOTE(GUI_ANTENNA_OVERLAY_W * BOX_W);
+            h = QUOTE(GUI_ANTENNA_OVERLAY_H * BOX_H);
+        };
+
         // Knob pictures (one per position, set by renderGui) under the invisible knob buttons
         class ChannelPicture: RscPicture {
             idc = IDC_CHANNEL_PICTURE;

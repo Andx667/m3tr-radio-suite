@@ -88,6 +88,10 @@ MAX_TEXTURE_SIZE = 2048
 # dialog shows or fades its picture instead) and "frame_size" for frames larger than 128 px.
 # Its region may reach past the picture; gui_layout.hpp also gets its frame count and, for a
 # hidden part, <part>_visible: where it shows at its first position (the dialog's click area).
+# A hidden part with "frame": False doesn't count for the picture's framing (an overlay that
+# reaches far out, like a whip seen from above), and with "clip": True its region is cut to the
+# picture, so it runs out of the window (the MR3000P's antenna). A window whose knobs name
+# another model takes only its turning knobs, not its hidden parts.
 
 # Volume knob without a scale (MR3000P): six positions 30 degrees apart, turning clockwise to
 # go up. Modelled at position 4, ACRE2's default volume (0.8).
@@ -113,9 +117,11 @@ MODELS = {
         # From high up, so the upright antenna doesn't shrink the radio in the picture
         "icon_view": [-0.6, 1, 2.2],
         "gui": {
+            # The antenna as in the model: an overlay the window shows while it is fitted
             "parts": [
                 ["mr3000p_body", [0, 0, 0]],
                 ["mr3000p_battery", [-0.0053, -0.0004, 0]],
+                ["mr3000p_antenna_short", [-0.0353, -0.0081, 0.1848]],
             ],
             "view": [0, 1, 0.5],
             # Left and right knurled knobs on top, seen from the front. Endless knobs: the
@@ -126,12 +132,15 @@ MODELS = {
                 # The battery slides down off the body when it is swapped (batteries addon)
                 "battery": {"objects": ["HandheltRadio_low", "HandheltRadio.023"], "hidden": True,
                             "offsets": [[0, 0, -0.03 * i / 11] for i in range(12)], "frame_size": [512, 256]},
+                # The antenna on its connector, running out of the top of the window
+                "antenna_overlay": {"objects": ["HandheltRadio.028"], "offsets": [[0, 0, 0]], "hidden": True,
+                                    "frame": False, "clip": True},
             },
             # Keypad: one object, each key two loose parts (body and face), named by row
             "keys": {
                 "HandheltRadio.003": [["cal", "syn", "up"], ["aut", "sel", "down"], ["alr", "pwr", "spc"], ["esc", "set", "ent"]],
             },
-            # The antenna connector on top (the window shows the radio without its antenna)
+            # The antenna connector on top (the background shows it without the antenna)
             "buttons": {"antenna_button": ["HandheltRadio.007", "HandheltRadio.027"]},
         },
     },
@@ -160,7 +169,14 @@ MODELS = {
         "antenna": [[-0.1555, -0.0162, 0.4559], [-0.1305, 0.0088, 1.1955]],
         "icon_view": [-0.6, 1, 2.2],
         "gui": {
-            "parts": [["m3tr_radio", [0, 0, 0]]],
+            # The whip and the GPS antenna on their connectors, as in the manpack model (radio
+            # here at the origin, there on its battery): overlays the window shows while they
+            # are connected
+            "parts": [
+                ["m3tr_radio", [0, 0, 0]],
+                ["m3tr_antenna_whip", [-0.1361, 0.0187, 0.3251], -96.9],
+                ["gps_antenna", [-0.1341, 0.0355, 0.325], -96.9],
+            ],
             # The control panel on top, seen straight down. A slanted view shifts the tall
             # pointer knobs' tops against the panel markings (parallax); the tiny -Y offset
             # only orients the camera so the labels read upright.
@@ -175,6 +191,10 @@ MODELS = {
                 "channel": {"objects": ["RadioMR300.160"], "angles": [-30 * min(i, 9) for i in range(16)]},
                 "power": {"objects": ["RadioMR300.194"], "angles": [58, 0]},
                 "volume": {"objects": ["RadioMR300.159"], "angles": [round(7 - 16.8 * i, 1) for i in range(6)]},
+                # Overlays: antenna on ANT and GPS antenna on the GPS socket, seen from above
+                "antenna_overlay": {"objects": ["HandheltRadio.026"], "offsets": [[0, 0, 0]], "hidden": True, "frame": False},
+                "gps_overlay": {"objects": ["HandheltRadio.030", "HandheltRadio.031", "HandheltRadio.032", "HandheltRadio.033"],
+                                "offsets": [[0, 0, 0]], "hidden": True, "frame": False},
             },
             # Number keys, CLR/ESC above ENT, and the four-way pad. CLR/ESC is "esc" like the
             # MR3000P's ESC, so menus handle both radios alike.
@@ -491,7 +511,7 @@ def run_gui(name, spec, data, tmp):
     knobs = gui["knobs"]
     if isinstance(knobs, str):
         # Another model's knobs (same radio in a different view)
-        knobs = MODELS[knobs]["gui"]["knobs"]
+        knobs = {k: v for k, v in MODELS[knobs]["gui"]["knobs"].items() if not v.get("hidden")}
     keys = gui.get("keys", {})
     if isinstance(keys, str):
         keys = MODELS[keys]["gui"]["keys"]
