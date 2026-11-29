@@ -10,7 +10,7 @@ Get it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetail
 ## Features
 
 - [MR3000P](mr3000p.md) handheld and [M3TR](m3tr.md) manpack radio for ACRE2, with clickable radio windows: knobs, keys and a display like the real radios'
-- Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), battery, antenna and link status
+- Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), headset or loudspeaker, battery, antenna and link status
 - [Vehicle racks](racks.md) for both radios, and a placeable M3TR radio station
 - Swappable [antennas](antennas.md) (with ACE3)
 - Optional [batteries](batteries.md) that drain, swapped in the radio window or with ACE3, and charged in vehicle racks

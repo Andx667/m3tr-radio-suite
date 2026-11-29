@@ -47,6 +47,7 @@ PREP(giveItem);
 PREP(initStation);
 PREP(insertBattery);
 PREP(menuAntenna);
+PREP(menuAudio);
 PREP(menuBattery);
 PREP(menuChannel);
 PREP(menuFrequency);
