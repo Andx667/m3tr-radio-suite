@@ -4,13 +4,13 @@
 // ACRE2's rack interaction (mounting, using a rack from a seat) needs ACE3.
 
 // Prowler: ACRE2 gives it no racks of its own, so only ours are on it. Two vehicle racks for driver
-// and front passenger: one with an M3TR mounted, one empty for the player's MR3000P or M3TR.
+// and front passenger: one with an MR3000U mounted, one empty for the player's other radios.
 private _prowler = createVehicle ["B_LSV_01_unarmed_F", [3990, 4020, 0], [], 0, "NONE"];
 _prowler setDir 180;
 // The third argument forces the rack initialisation: ACRE2 otherwise initialises a vehicle's
 // racks only when someone gets in, and refuses to add racks before that. The initialisation
 // isn't finished right away, so further racks wait for it instead of forcing it again.
-[_prowler, ["ACRE_M3TRS_VEHICLE", "Rack 1", "R1", true, ["driver", ["cargo", 0]], [], "ACRE_M3TRS_M3TR", [], []], true] call acre_api_fnc_addRackToVehicle;
+[_prowler, ["ACRE_M3TRS_VEHICLE", "Rack 1", "R1", true, ["driver", ["cargo", 0]], [], "ACRE_M3TRS_MR3000U", [], []], true] call acre_api_fnc_addRackToVehicle;
 [{
     [_this] call acre_api_fnc_areVehicleRacksInitialized
 }, {

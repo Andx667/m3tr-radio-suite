@@ -1,8 +1,9 @@
 params ["_player"];
 
-// Both radios to carry, mount and compare: the M3TR needs a backpack
-_player addBackpack "B_AssaultPack_rgr";
-_player addItemToBackpack "ACRE_M3TRS_M3TR";
+// All radios to carry, mount and compare: the manpacks need a big backpack (120 each)
+_player addBackpack "B_Carryall_oli";
+_player addItemToBackpack "ACRE_M3TRS_MR3000U";
+_player addItemToBackpack "ACRE_M3TRS_MR3000H";
 _player addItem "ACRE_M3TRS_MR3000P";
 
 // Spare antennas to swap (ACE3 self interaction > Radios > <radio> > Antenna)
