@@ -303,10 +303,24 @@ MODELS = {
         # About 35k faces: one level more than the radios, so the lowest (shadow) level stays
         # under the face count Arma accepts for shadows
         "lods": [[1, 1.0], [2, 0.3], [4, 0.1], [8, 0.025]],
+        # The M3TR's display, lit while the station's radio is on (hidden selection, see
+        # build_display)
+        "display": {
+            "material": "Radio_2_ON",
+            "source": "Radio_2",
+            "box": [1933, 1044, 2048, 1312],
+            "size": [128, 256],
+            "selection": "display",
+        },
     },
 }
 
 STEPS = ("textures", "model", "icon", "gui")
+
+# Lit display: emissive pixels brighter than this (0-255) show the reading over the base colour;
+# the lit rvmat's emmisive[] strength
+DISPLAY_LIT_THRESHOLD = 30
+DISPLAY_GLOW = 5
 
 STAGE = """class Stage{n} {{
     texture = "{tex}";
@@ -376,6 +390,50 @@ def build_rvmat(name, component, data):
         f.write(text)
 
 
+def build_display(name, spec, component, data, tmp):
+    # A model's lit display (spec "display"): its part of the source texture ("box", pixels from
+    # the top left) cut out at "size", unlit from the base colour and lit with the emissive
+    # texture's reading on top, plus a plain and a glowing rvmat. The model's display faces are
+    # mapped onto the whole of this small texture (build_models_blender.split_display).
+    display = spec["display"]
+    images = {}
+    for kind in ("baseColor", "emissive"):
+        image = Image.open(os.path.join(ASSETS, "textures", f"{display['source']}_{kind}.png")).convert("RGB")
+        images[kind] = np.asarray(image.crop(display["box"]).resize(display["size"], Image.LANCZOS), np.uint8)
+    lit = np.where(images["emissive"].max(axis=2, keepdims=True) > DISPLAY_LIT_THRESHOLD, images["emissive"], images["baseColor"])
+    for suffix, pixels in (("", images["baseColor"]), ("_lit", lit)):
+        texture = f"{name}_display{suffix}"
+        png = os.path.join(tmp, f"{texture}_co.png")
+        Image.fromarray(pixels, "RGB").save(png)
+        to_paa(png, os.path.join(data, f"{texture}_co.paa"))
+        glow = DISPLAY_GLOW if suffix else 0
+        text = (
+            "ambient[] = {1, 1, 1, 1};\ndiffuse[] = {1, 1, 1, 1};\nforcedDiffuse[] = {0, 0, 0, 0};\n"
+            f"emmisive[] = {{{glow}, {glow}, {glow}, 1}};\nspecular[] = {{0.2, 0.2, 0.2, 1}};\n"
+            'specularPower = 40;\nPixelShaderID = "Normal";\nVertexShaderID = "Basic";\n'
+        )
+        with open(os.path.join(data, f"{texture}.rvmat"), "w", newline="\n") as f:
+            f.write(text)
+
+
+def display_job(name, spec):
+    # The display's source material, its box in Blender UVs (origin bottom left) and its
+    # unlit texture/rvmat pair, for build_models_blender.py
+    display = spec["display"]
+    x0, y0, x1, y1 = display["box"]
+    width, height = Image.open(os.path.join(ASSETS, "textures", f"{display['source']}_baseColor.png")).size
+    component = spec["component"]
+    return {
+        "material": display["material"],
+        "selection": display["selection"],
+        "uv_box": [x0 / width, 1 - y1 / height, x1 / width, 1 - y0 / height],
+        "pair": [
+            pbo_path(component, "data", f"{name}_display_co.paa"),
+            pbo_path(component, "data", f"{name}_display.rvmat"),
+        ],
+    }
+
+
 def run_blender(name, spec, data, steps, tmp):
     job = dict(spec)
     job["entities"] = os.path.join(ASSETS, "entities")
@@ -383,6 +441,8 @@ def run_blender(name, spec, data, steps, tmp):
     job["icon"] = os.path.join(tmp, f"{name}_icon.png") if "icon" in steps and spec.get("icon", True) else ""
     # The radio window is built by run_gui; the spec's "gui" entry isn't a path for Blender here
     job["gui"] = ""
+    if "display" in spec:
+        job["display"] = display_job(name, spec)
     job["materials"] = {}
     for source, texture_set in spec["materials"].items():
         component = TEXTURE_SETS[texture_set][0]
@@ -599,6 +659,8 @@ def main(names, steps):
                 for texture_set in owned:
                     build_textures(texture_set, TEXTURE_SETS[texture_set][1], data, tmp)
                     build_rvmat(texture_set, component, data)
+                if "display" in spec:
+                    build_display(f"m3trs_{name}", spec, component, data, tmp)
             if "model" in steps or "icon" in steps:
                 run_blender(f"m3trs_{name}", spec, data, steps, tmp)
             if "gui" in steps and "gui" in spec:

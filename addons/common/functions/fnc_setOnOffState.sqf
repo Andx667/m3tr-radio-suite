@@ -1,7 +1,8 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Switches the radio on or off. ACRE2 radio interface.
+ * Switches the radio on or off. A racked radio also lights or darkens its object's display
+ * (updateDisplay). ACRE2 radio interface.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -29,3 +30,10 @@ if (GVAR(batteries)) then {
     };
 };
 _radioData setVariable ["radioOn", _eventData];
+
+// A racked radio's object may show it on its model (the radio station's display)
+if (hasInterface && {(_radioData getVariable ["rackPower", 0]) > 0}) then {
+    private _rackId = [_radioId] call acre_sys_rack_fnc_getRackFromRadio;
+    private _object = [_rackId] call acre_sys_rack_fnc_getVehicleFromRack;
+    if (!isNull _object) then {[_object, _eventData == 1] call FUNC(updateDisplay)};
+};
