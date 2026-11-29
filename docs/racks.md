@@ -2,22 +2,19 @@
 
 Vehicle racks let crews use an MR3000P, MR3000U or MR3000H mounted in a vehicle: more transmit power and the vehicle's antenna. They use ACRE2's rack system, so mounting, seats, intercom and transmitting work like ACRE2's own racks.
 
-!!! note "In development"
-    The racks are new and not yet tested in multiplayer.
-
 !!! info "Requirements"
     ACRE2's rack interaction (mounting and unmounting radios, using a rack from a seat) needs the [ACE3](https://github.com/acemod/ACE3) interaction menu.
 
 ## Racks
 
-One rack, `ACRE_M3TRS_VEHICLE` ("Vehicle Radio Rack"), takes either radio:
+One rack, `ACRE_M3TRS_VEHICLE` ("Vehicle Radio Rack"), takes all three radios:
 
 | Mounted radio | Transmit power | Radio window |
 |---|---|---|
-| M3TR (`ACRE_M3TRS_M3TR`), in the rack's mount with amplifier | 50 W | The M3TR in its vehicle mount, next to the amplifier |
+| MR3000U, MR3000H (`ACRE_M3TRS_MR3000U`, `ACRE_M3TRS_MR3000H`), in the rack's mount with amplifier | 50 W | The radio in its vehicle mount, next to the amplifier |
 | MR3000P (`ACRE_M3TRS_MR3000P`), in a vehicle adapter | 10 W | The MR3000P's normal window |
 
-The M3TR's mode switch in the vehicle mount works as on the manpack, including the receive-only RX position, see [MR3000U and MR3000H](m3tr.md).
+The manpacks' mode switch in the vehicle mount works as on the carried radio, including the receive-only RX position, see [MR3000U and MR3000H](m3tr.md).
 
 The rack uses ACRE2's vehicle antenna. A radio taken out of the rack goes back to its own power (MR3000U and MR3000H 10 W, MR3000P 5 W) and antenna.
 
@@ -56,11 +53,11 @@ Add `"m3trs_m3tr"` (the addon with the rack) to your `requiredAddons[]`. Use a c
 
 ### In a mission
 
-ACRE2's API adds racks at mission time. Run it on the server. The third argument forces the vehicle's rack initialisation: ACRE2 otherwise initialises racks only when someone gets in, and refuses to add racks to a vehicle before that.
+ACRE2's API adds racks at mission time. Run it on the server. The third argument forces the vehicle's rack initialisation: ACRE2 otherwise initialises racks only when someone gets in, and refuses to add racks to a vehicle before that. The fourth argument picks the player who sets the rack up; `{true}` takes any. Without it ACRE2 logs a warning in the RPT for every rack on vehicles without a rack preset.
 
 ```sqf
 // A rack with an MR3000U mounted, for driver and commander
-[_vehicle, ["ACRE_M3TRS_VEHICLE", "Radio", "Rad", false, ["driver", "commander"], [], "ACRE_M3TRS_MR3000U", [], ["intercom_1"]], true] call acre_api_fnc_addRackToVehicle;
+[_vehicle, ["ACRE_M3TRS_VEHICLE", "Radio", "Rad", false, ["driver", "commander"], [], "ACRE_M3TRS_MR3000U", [], ["intercom_1"]], true, {true}] call acre_api_fnc_addRackToVehicle;
 ```
 
 The initialisation isn't finished right away. To add more racks to the same vehicle, wait for it instead of forcing it again; a rack added before it is finished is refused:
@@ -70,7 +67,7 @@ The initialisation isn't finished right away. To add more racks to the same vehi
 [{
     [_this] call acre_api_fnc_areVehicleRacksInitialized
 }, {
-    [_this, ["ACRE_M3TRS_VEHICLE", "Dash", "Dash", true, ["driver", ["cargo", 0]], [], "", [], []], false] call acre_api_fnc_addRackToVehicle;
+    [_this, ["ACRE_M3TRS_VEHICLE", "Dash", "Dash", true, ["driver", ["cargo", 0]], [], "", [], []], false, {true}] call acre_api_fnc_addRackToVehicle;
 }, _vehicle] call CBA_fnc_waitUntilAndExecute;
 ```
 

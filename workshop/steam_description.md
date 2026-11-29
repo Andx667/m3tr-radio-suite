@@ -1,19 +1,21 @@
 # M3TR Radio Suite
 
-**M3TR Radio Suite** (M3TRS) is an ACRE2 radio suite built around the M3TR family of military radios: the MR3000P handheld and the M3TR manpack, which also mounts in vehicles and as a radio station.
+**M3TR Radio Suite** (M3TRS) is an ACRE2 radio suite built around the M3TR family of military radios: the MR3000P handheld and the MR3000U and MR3000H manpacks, which also mount in vehicles and as a radio station.
 
 # Requirements
 
 - [CBA_A3](https://github.com/CBATeam/CBA_A3)
 - [ACRE2](https://github.com/IDI-Systems/acre2)
-- Optional: [ACE3](https://github.com/acemod/ACE3), for antenna swapping, picking a specific battery and ACRE2's rack interaction
+- Optional: [ACE3](https://github.com/acemod/ACE3), for picking a specific antenna or battery and ACRE2's rack interaction
 
 # Features
 
 - MR3000P handheld and MR3000U / MR3000H manpack radios (VHF/UHF and HF/VHF) of the R&S M3TR family for ACRE2, with radio windows like the real radios': turning knobs, clickable keys and a working display
-- Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), battery, antenna and link status
+- Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), headset or loudspeaker, battery, antenna, GPS position and link status
+- GPS built into the MR3000P, and a GPS antenna for the manpacks; the LINK page shows the grid of the station last heard
+- Receive-only (RX) position on the manpacks' mode switch
 - Vehicle racks for all radios (manpacks at 50 W in their vehicle mount, MR3000P at 10 W) and a placeable M3TR radio station
-- Swappable antennas that change the radio's range
+- Swappable antennas that change the radio's range, swapped in the radio window or with ACE3
 - Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3, and charged in vehicle racks
 - Inventory items and placeable props for Eden and Zeus
 
