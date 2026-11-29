@@ -81,7 +81,12 @@ if (_dbm < _sensitivity + (_rx getVariable ["squelch", 0])) exitWith {
     []
 };
 
-// For the LINK menu page
+// For the LINK menu page. The GPS position report is taken once at the start of a transmission,
+// as the real radios send it; the transmitter's radio data is synced, so it costs no traffic.
 [_radioId, "signal", _dbm] call acre_sys_data_fnc_setScratchData;
+if (!([_radioId, "receiving", false] call acre_sys_data_fnc_getScratchData) || {[_radioId, "heardId", ""] call acre_sys_data_fnc_getScratchData != _txId}) then {
+    [_radioId, "heardId", _txId] call acre_sys_data_fnc_setScratchData;
+    [_radioId, "heardPosition", [_txId] call FUNC(getGpsPosition)] call acre_sys_data_fnc_setScratchData;
+};
 [_radioId, true] call FUNC(setReceiving);
 [_best]

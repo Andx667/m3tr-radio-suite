@@ -48,7 +48,7 @@ Besides the home screen, the radio has eight menu pages. The page number shows t
 | BAT | Battery charge and how long it lasts. In a rack: vehicle power and the battery charging. |
 | ANT | The fitted antenna, or none (very short range only). In a rack: the vehicle antenna. On the ground spike antenna: GROUND SPIKE. |
 | GPS | The radio's grid and altitude. The manpack has a GPS receiver but needs the [GPS antenna](antennas.md#gps-antenna) plugged in for a fix; without it the page shows NO FIX. In a rack or radio station it uses the vehicle antenna's GPS. |
-| LINK | The power the radio transmits with and the strength of the signal it receives (or last heard). |
+| LINK | The power the radio transmits with (RACK when mounted), the strength of the signal it receives (or last heard), and where the last heard station was: its radios send their GPS position at the start of each transmission, shown as FROM GRID 041087, or FROM NO GPS if that radio had no GPS fix (or isn't an M3TR radio). |
 
 | Key | Action |
 |---|---|
