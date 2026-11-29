@@ -1,6 +1,6 @@
 # Vehicle Racks
 
-Vehicle racks let crews use an MR3000P or M3TR mounted in a vehicle: more transmit power and the vehicle's antenna. They use ACRE2's rack system, so mounting, seats, intercom and transmitting work like ACRE2's own racks.
+Vehicle racks let crews use an MR3000P, MR3000U or MR3000H mounted in a vehicle: more transmit power and the vehicle's antenna. They use ACRE2's rack system, so mounting, seats, intercom and transmitting work like ACRE2's own racks.
 
 !!! note "In development"
     The racks are new and not yet tested in multiplayer.
@@ -17,7 +17,7 @@ One rack, `ACRE_M3TRS_VEHICLE` ("Vehicle Radio Rack"), takes either radio:
 | M3TR (`ACRE_M3TRS_M3TR`), in the rack's mount with amplifier | 50 W | The M3TR in its vehicle mount, next to the amplifier |
 | MR3000P (`ACRE_M3TRS_MR3000P`), in a vehicle adapter | 10 W | The MR3000P's normal window |
 
-The rack uses ACRE2's vehicle antenna. A radio taken out of the rack goes back to its own power (M3TR 20 W, MR3000P 5 W) and antenna.
+The rack uses ACRE2's vehicle antenna. A radio taken out of the rack goes back to its own power (MR3000U and MR3000H 10 W, MR3000P 5 W) and antenna.
 
 With [batteries](batteries.md) enabled, a mounted radio runs on vehicle power and the rack charges its battery (2 hours from empty by default, a CBA setting).
 
@@ -41,7 +41,7 @@ class CfgVehicles {
                 shortName = "Dash";                        // Shown on the HUD, max. 5 characters
                 componentName = "ACRE_M3TRS_VEHICLE";
                 allowedPositions[] = {"driver", "commander"};
-                mountedRadio = "ACRE_M3TRS_M3TR";            // Mounted from the start; "" for an empty rack
+                mountedRadio = "ACRE_M3TRS_MR3000U";            // Mounted from the start; "" for an empty rack
                 isRadioRemovable = 1;
                 intercom[] = {"intercom_1"};
             };
@@ -57,8 +57,8 @@ Add `"m3trs_m3tr"` (the addon with the rack) to your `requiredAddons[]`. Use a c
 ACRE2's API adds racks at mission time. Run it on the server. The third argument forces the vehicle's rack initialisation: ACRE2 otherwise initialises racks only when someone gets in, and refuses to add racks to a vehicle before that.
 
 ```sqf
-// A rack with an M3TR mounted, for driver and commander
-[_vehicle, ["ACRE_M3TRS_VEHICLE", "Radio", "Rad", false, ["driver", "commander"], [], "ACRE_M3TRS_M3TR", [], ["intercom_1"]], true] call acre_api_fnc_addRackToVehicle;
+// A rack with an MR3000U mounted, for driver and commander
+[_vehicle, ["ACRE_M3TRS_VEHICLE", "Radio", "Rad", false, ["driver", "commander"], [], "ACRE_M3TRS_MR3000U", [], ["intercom_1"]], true] call acre_api_fnc_addRackToVehicle;
 ```
 
 The initialisation isn't finished right away. To add more racks to the same vehicle, wait for it instead of forcing it again; a rack added before it is finished is refused:
@@ -76,13 +76,13 @@ The rack arguments are ACRE2's: rack class, name, short name, radio removable, a
 
 ## Radio station
 
-`m3trs_m3tr_station` ("M3TR Radio Station") is a placeable M3TR in its vehicle mount, for a command post, a base or a checkpoint. Find it in Eden and Zeus under *Things > Electronics*, or create it by script:
+`m3trs_m3tr_station` ("M3TR Radio Station") is a placeable MR3000U in its vehicle mount, for a command post, a base or a checkpoint. Find it in Eden and Zeus under *Things > Electronics*, or create it by script:
 
 ```sqf
 private _station = createVehicle ["m3trs_m3tr_station", getPosATL player, [], 0, "CAN_COLLIDE"];
 ```
 
-- It has one vehicle rack with an M3TR mounted: 50 W and the vehicle antenna, like in a vehicle.
+- It has one vehicle rack with an MR3000U mounted: 50 W and the vehicle antenna, like in a vehicle.
 - Anyone on foot within 10 m can use it: ACE3 interaction on the station > *Racks*, then use the radio like a vehicle's.
 - The radio can't be taken out.
 - Switch its radio to the loudspeaker on the AUDIO menu page so everyone at the station hears the net.
@@ -92,4 +92,4 @@ private _station = createVehicle ["m3trs_m3tr_station", getPosATL player, [], 0,
 
 - Mount and unmount radios through ACE3's interaction menu, as with ACRE2's racks.
 - From an allowed seat, use the rack's radio like your own: select it, open it with ACRE2's *Open radio* key and talk with PTT.
-- The M3TR opens a wide window showing it in the rack's vehicle mount. Its knobs, keys and display work like in the M3TR window.
+- The MR3000U and MR3000H open a wide window showing them in the rack's vehicle mount. Their knobs, keys and display work like in their own window.

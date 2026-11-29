@@ -47,7 +47,7 @@ class CfgAcreComponents {
         connector = CONNECTOR_TNC;
         height = 0.42;
         binaryGainFile = "\idi\acre\addons\sys_antenna\binary\sem52_short_gain.aba";
-        compatibleRadios[] = {"ACRE_M3TRS_MR3000P", "ACRE_M3TRS_M3TR"};
+        compatibleRadios[] = {"ACRE_M3TRS_MR3000P", "ACRE_M3TRS_MR3000U", "ACRE_M3TRS_MR3000H"};
         m3trs_isAntenna = 1;
     };
 

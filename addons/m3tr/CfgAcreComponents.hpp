@@ -3,8 +3,9 @@ class CfgAcreComponents {
     class EGVAR(common,radioBase);
     class EGVAR(common,rackBase);
 
+    // VHF/UHF version (R&S MR300xU)
     class RADIO_CLASS: EGVAR(common,radioBase) {
-        name = CSTRING(DisplayName);
+        name = CSTRING(MR3000U_DisplayName);
         // Manpack: other players can use it through ACRE2's external radio use
         isPackRadio = 1;
         isDeployable = 0;
@@ -32,18 +33,26 @@ class CfgAcreComponents {
         // drains this many times faster
         m3trs_batteryLife = 12;
         m3trs_batteryTransmitFactor = 8;
-        // 20 W, like ACRE2's AN/PRC-117F
         m3trs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
-        m3trs_transmitPower = 20000;
-        // VHF/UHF (MR300xU)
-        m3trs_frequencyMin = 30;
+        // 10 W, the real radio's maximum
+        m3trs_transmitPower = 10000;
+        // VHF/UHF, 25 to 512 MHz like the real radio
+        m3trs_frequencyMin = 25;
         m3trs_frequencyMax = 512;
-        // The M3TR has its own power switch
+        // The manpack has its own power switch
         m3trs_volumeIsPower = 0;
     };
 
-    // Vehicle rack for both radios, with the vehicle antenna. The M3TR goes in the rack's VT3050C
-    // mount with amplifier (50 W) and opens a window showing it in the mount;
+    // HF/VHF version (R&S MR300xH): the same radio with its own band, 1.5 to 108 MHz like the
+    // real radio. ACRE2 has no HF propagation, so below 30 MHz it works like VHF.
+    class RADIO_CLASS_H: RADIO_CLASS {
+        name = CSTRING(MR3000H_DisplayName);
+        m3trs_frequencyMin = 1.5;
+        m3trs_frequencyMax = 108;
+    };
+
+    // Vehicle rack for all radios, with the vehicle antenna. The manpacks go in the rack's VT3050C
+    // mount with amplifier (50 W) and open a window showing them in the mount;
     // the MR3000P goes in a vehicle adapter (10 W, no model) and opens its normal window.
     class RACK_CLASS: EGVAR(common,rackBase) {
         name = CSTRING(Vehicle_DisplayName);
@@ -61,6 +70,7 @@ class CfgAcreComponents {
                 m3trs_dialog = QGVAR(VehicleDialog);
                 m3trs_knobImages = QPATHTOF(data\ui\knobs_vehicle\%1_%2_ca.paa);
             };
+            class RADIO_CLASS_H: RADIO_CLASS {};
             class ACRE_M3TRS_MR3000P {
                 transmitPower = 10000;
             };
@@ -75,16 +85,16 @@ class CfgAcreComponents {
         connector = CONNECTOR_TNC;
         height = 0.75;
         binaryGainFile = "\idi\acre\addons\sys_antenna\binary\sem52_long_gain.aba";
-        compatibleRadios[] = {"ACRE_M3TRS_MR3000P", "ACRE_M3TRS_M3TR"};
+        compatibleRadios[] = {"ACRE_M3TRS_MR3000P", "ACRE_M3TRS_MR3000U", "ACRE_M3TRS_MR3000H"};
         m3trs_isAntenna = 1;
     };
 
     // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, like ACRE2's
     // handhelds and manpacks: it's TNC like the radio's antenna connector. See common's README.
     class ACRE_243CM_VHF_TNC: ACRE_BaseAntenna {
-        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
+        compatibleRadios[] += {QUOTE(RADIO_CLASS), QUOTE(RADIO_CLASS_H)};
     };
     class ACRE_643CM_VHF_TNC: ACRE_BaseAntenna {
-        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
+        compatibleRadios[] += {QUOTE(RADIO_CLASS), QUOTE(RADIO_CLASS_H)};
     };
 };

@@ -8,7 +8,7 @@ Each radio comes with a full battery. With batteries enabled, the battery drains
 | Battery | Classname | Fits | Battery life (default) |
 |---|---|---|---|
 | MR3000P Battery | `m3trs_mr3000p_battery` | MR3000P | 10 hours |
-| M3TR Battery | `m3trs_m3tr_battery` | M3TR | 12 hours |
+| M3TR Battery | `m3trs_m3tr_battery` | MR3000U, MR3000H | 12 hours |
 
 Each radio only takes its own battery.
 
@@ -20,7 +20,8 @@ Each radio only takes its own battery.
 |---|---|---|
 | Batteries | off | Turns batteries on. Changing it needs a mission restart. |
 | MR3000P battery life (hours) | 10 | How long a full battery lasts in a radio that is switched on and only receiving. |
-| M3TR battery life (hours) | 12 | The same for the M3TR. |
+| MR3000U battery life (hours) | 12 | The same for the MR3000U. |
+| MR3000H battery life (hours) | 12 | The same for the MR3000H. |
 | Charge time in a vehicle rack (hours) | 2 | How long a vehicle rack takes to charge an empty battery to full. 0: racks don't charge. |
 
 The defaults are about the real radios'. Most missions are shorter: lower the battery life to make batteries matter.
@@ -31,11 +32,11 @@ The defaults are about the real radios'. Most missions are shorter: lower the ba
 ## How batteries drain
 
 - A battery drains while its radio is switched on.
-- Transmitting drains it faster: the MR3000P 5 times and the higher-power M3TR 8 times as fast as receiving.
+- Transmitting drains it faster: the MR3000P 5 times and the higher-power manpacks 8 times as fast as receiving.
 - A radio that is switched off doesn't drain.
 - A radio mounted in a [vehicle rack](racks.md) runs on vehicle power and doesn't drain either.
 
-The charge shows on the radio's display: battery bars on the MR3000P, a battery gauge on the M3TR. Below 10% it blinks. When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
+The charge shows on the radio's display: battery bars on the MR3000P, a battery gauge on the manpacks. Below 10% it blinks. When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
 
 ## Charging in a vehicle rack
 
@@ -43,7 +44,7 @@ A radio mounted in a vehicle rack charges its battery, engine running or not: wi
 
 ## Swapping
 
-Open ACE3 self interaction (default <kbd>Ctrl</kbd>+<kbd>Win</kbd>) > *Radios* (ACRE2's radio menu) > your MR3000P or M3TR > *Battery: ...*. It shows the charge, and inside:
+Open ACE3 self interaction (default <kbd>Ctrl</kbd>+<kbd>Win</kbd>) > *Radios* (ACRE2's radio menu) > your radio > *Battery: ...*. It shows the charge, and inside:
 
 - *Remove battery* takes the battery out and puts it in your inventory (on the ground if you have no room). Without a battery the radio is off.
 - *Insert battery* / *Swap to battery* puts in a battery you carry, one entry per charge level, fullest first. A battery already in the radio goes back to your inventory with its charge.
@@ -53,7 +54,7 @@ On the MR3000P, these open the radio window and you see the battery slide off an
 ### In the radio window
 
 - **MR3000P:** click the battery (the black block at the bottom) to take it out. Click the empty space where it was to put in the fullest battery you carry.
-- **M3TR:** the window doesn't show the battery. The round button left of the rotary switch (channel selector) is a quick change: it puts in the fullest battery you carry, also when the radio is off with an empty battery.
+- **MR3000U, MR3000H:** the window doesn't show the battery. The round button left of the rotary switch (channel selector) is a quick change: it puts in the fullest battery you carry, also when the radio is off with an empty battery.
 
 The tooltip shows what a click does. To put in a particular battery, use the ACE3 entries above.
 
