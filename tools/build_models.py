@@ -200,9 +200,10 @@ MODELS = {
             # Straight from the front, no parallax on the knobs; the tiny +Z only orients the
             # camera.
             "view": [0, 1, 0.0001],
-            # Light from the front, a little above and to the left: the default sun comes from above and
-            # barely reaches the mount's upright front, which left the window dark and flat
-            "light": [0.2, 1, 0.35],
+            # The default sun turned with the radio (its rotation above), so the radio's panel is lit
+            # as in its own window and both look alike. The default sun comes from above and barely
+            # reaches the mount's upright front, which left the window dark and flat.
+            "light": [0.087, 0.694, -0.715],
             "size": [2048, 1024],
             "layout": "gui_layout_vehicle.hpp",
             "prefix": "GUI_VEHICLE",
