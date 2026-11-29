@@ -51,7 +51,7 @@ The ACRE2 radio implementation shared by all M3TRS radios (MR3000P, M3TR). A rad
 | BAT | `fnc_menuBattery` | none: charge and time left, or vehicle power |
 | ANT | `fnc_menuAntenna` | none: fitted antenna, none, the rack's, or the ground spike antenna |
 | GPS | `fnc_menuGps` | none: grid and altitude from `fnc_getGpsPosition`, or no fix |
-| LINK | `fnc_menuLink` | none: transmit power, received or last signal in dBm (`handleMultipleTransmissions` keeps it as scratch `signal`) |
+| LINK | `fnc_menuLink` | none: transmit power, received or last signal in dBm (`handleMultipleTransmissions` keeps it as scratch `signal`), grid of the last heard station (scratch `heardPosition`: `fnc_getGpsPosition` of the transmitting radio, taken when reception of a new transmitter starts, `[]` without a fix) |
 
 **Frequencies and tones.** FREQ only accepts frequencies in the radio's band (`m3trs_frequencyMin` / `m3trs_frequencyMax`, MHz), TONE only the standard CTCSS tones (`CTCSS_TONES`, stored as the list's own value so it compares equal with ACRE2's radios). Channel hashes can't be sent over the network, so the changes are the radio states `frequencies` (`[channel index, MHz]`) and `tones` (`[channel index, Hz]`, 0 = off), set with `setState`, so every machine and JIP get them. `fnc_applyTransmitPower` gives the channel a local copy with that frequency (TX and RX) and tone (`CTCSSTx` and `CTCSSRx`), like it does for rack power. Presets have no tone; ACRE2's own radios send and require 250.3 Hz by default, so talking to them needs that tone set on TONE. ACRE2's `setChannelData` stays unsupported.
 
