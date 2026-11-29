@@ -34,6 +34,6 @@ if (_event == "key") exitWith {
 createHashMapFromArray [
     ["title", "AUDIO"],
     ["line1", ["HEADSET", "SPEAKER"] select _speaker],
-    ["line2", ["ONLY YOU HEAR", "HEARD NEARBY"] select _speaker],
+    ["line2", ""],
     ["hint", ["ENT = SPEAKER", "ENT = HEADSET"] select _speaker]
 ]
