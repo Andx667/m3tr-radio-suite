@@ -17,6 +17,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 * MR3000P, M3TR - Add a loudspeaker mode on the AUDIO menu page, so everyone nearby hears the radio (#48) by Andx
 * M3TR - Add the MR3000H, the HF/VHF version of the manpack (1.5 to 108 MHz) (#50) by Andx
+* M3TR - Add a lit display to the radio station while its radio is on (#49) by Andx
 
 ### Changed
 
