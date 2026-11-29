@@ -29,6 +29,10 @@
 #define IDC_BATTERY_PICTURE 305
 // Invisible button over the battery (onBattery): take it out, or put one in
 #define IDC_BATTERY 205
+// Invisible buttons over the antenna connector and the GPS socket (onConnector): take it off, or
+// fit one the player carries
+#define IDC_ANTENNA 206
+#define IDC_GPS 207
 
 // LCD controls are placed in fractions of the display region. A dialog defines LCD_BOX_X/Y/W/H
 // (its picture box) and LCD_DISPLAY_X/Y/W/H (the display region from its gui_layout.hpp) and

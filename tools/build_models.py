@@ -131,6 +131,8 @@ MODELS = {
             "keys": {
                 "HandheltRadio.003": [["cal", "syn", "up"], ["aut", "sel", "down"], ["alr", "pwr", "spc"], ["esc", "set", "ent"]],
             },
+            # The antenna connector on top (the window shows the radio without its antenna)
+            "buttons": {"antenna_button": ["HandheltRadio.007", "HandheltRadio.027"]},
         },
     },
     "m3tr": {
@@ -183,7 +185,13 @@ MODELS = {
             },
             # The round button left of the channel selector, below the earth symbol: the
             # real one has another use, here it changes the battery (the window doesn't show it)
-            "buttons": {"battery_button": ["RadioMR300.189", "RadioMR300.188"]},
+            # The antenna connector (ANT, the small one) and the GPS socket (the large toothed
+            # one) at the left, without antenna or GPS antenna
+            "buttons": {
+                "battery_button": ["RadioMR300.189", "RadioMR300.188"],
+                "antenna_button": ["RadioMR300.175", "RadioMR300.179", "RadioMR300.180"],
+                "gps_button": ["RadioMR300.173", "RadioMR300.176", "RadioMR300.177", "RadioMR300.178"],
+            },
         },
     },
     "m3tr_vehicle": {

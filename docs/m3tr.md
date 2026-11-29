@@ -24,6 +24,8 @@ In the radio window (the control panel seen from above):
 | Mode switch (OFF / RX / RX-TX, middle) | Switch on | Switch off |
 | Rotary switch (channel selector, bottom) | Next channel | Previous channel |
 | Round button left of the rotary switch | Battery quick change: puts in the fullest battery you carry | |
+| Antenna connector (ANT, small socket at the left) | Take the antenna off; without one, fit the first antenna you carry, see [Antennas](antennas.md) | |
+| GPS socket (large socket above it) | Unplug the GPS antenna, or plug in the one you carry, see [GPS antenna](antennas.md#gps-antenna) | |
 
 The rotary switch points at 1 to 9 for channels 1 to 9 and at MORE for channels 10 to 16; the display always shows the exact channel.
 

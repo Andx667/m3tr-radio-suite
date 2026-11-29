@@ -3,7 +3,7 @@
 Each radio comes with its own antenna fitted. Antennas can be taken off and swapped, and the antenna changes how far the radio reaches.
 
 !!! info "Requirements"
-    Swapping antennas is done through the [ACE3](https://github.com/acemod/ACE3) interaction menu. Without ACE3, radios keep their own antenna.
+    Antennas are swapped in the radio window, or through the [ACE3](https://github.com/acemod/ACE3) interaction menu, which also lets you pick which antenna.
 
 | Antenna | Classname | Length | Fitted to |
 |---|---|---|---|
@@ -14,7 +14,9 @@ Both antennas fit all radios. The longer M3TR antenna gives an MR3000P more rang
 
 ## Swapping
 
-Open ACE3 self interaction (default <kbd>Ctrl</kbd>+<kbd>Win</kbd>) > *Radios* (ACRE2's radio menu) > your radio > *Antenna: ...*. It shows the fitted antenna, and inside:
+In the radio window, click the antenna connector (the MR3000P's on top, the manpacks' ANT socket at the left): it takes the fitted antenna off and puts it in your inventory, or, without one, fits the first antenna you carry. The tooltip shows what a click does.
+
+With ACE3, open self interaction (default <kbd>Ctrl</kbd>+<kbd>Win</kbd>) > *Radios* (ACRE2's radio menu) > your radio > *Antenna: ...*. It shows the fitted antenna, and inside:
 
 - *Remove ...* takes the fitted antenna off and puts it in your inventory (on the ground if you have no room).
 - *Attach ...* / *Swap to ...* fits an antenna you carry. A fitted antenna goes back to your inventory.
@@ -31,7 +33,7 @@ A radio mounted in a [vehicle rack](racks.md) uses the vehicle's antenna, so its
 
 The manpacks (MR3000U, MR3000H) have a GPS receiver with its own socket next to the antenna socket. It needs the M3TR GPS Antenna (`m3trs_m3tr_gpsAntenna`) plugged in to get a fix; the radio then shows its grid and altitude on the GPS menu page. The MR3000P has GPS built in and needs nothing. In a vehicle rack or radio station the manpacks use the vehicle antenna's GPS.
 
-With [ACE3](https://github.com/acemod/ACE3): self interaction > *Radios* > your manpack > *GPS: ...* shows whether the GPS antenna is plugged in. Inside, *Attach M3TR GPS Antenna* plugs in one you carry, *Remove M3TR GPS Antenna* puts it back in your inventory (on the ground if you have no room). It stays on the radio when the radio is dropped or handed over. Radios come without one.
+In the manpack's radio window, click the GPS socket (the large round socket at the left, above the antenna connector) to plug in the GPS antenna you carry, or to unplug it. With [ACE3](https://github.com/acemod/ACE3): self interaction > *Radios* > your manpack > *GPS: ...* shows whether the GPS antenna is plugged in. Inside, *Attach M3TR GPS Antenna* plugs in one you carry, *Remove M3TR GPS Antenna* puts it back in your inventory (on the ground if you have no room). It stays on the radio when the radio is dropped or handed over. Radios come without one.
 
 ```sqf
 player addItem "m3trs_m3tr_gpsAntenna";
