@@ -32,7 +32,7 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 ## Features
 
 - MR3000P handheld and M3TR manpack radio for ACRE2, with radio windows like the real radios': turning knobs, clickable keys and a working display
-- Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), battery, antenna and link status
+- Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), headset or loudspeaker, battery, antenna and link status
 - Vehicle racks for both radios (M3TR at 50 W in its vehicle mount, MR3000P at 10 W) and a placeable M3TR radio station
 - Swappable antennas that change the radio's range
 - Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3, and charged in vehicle racks

@@ -85,6 +85,7 @@ private _station = createVehicle ["m3trs_m3tr_station", getPosATL player, [], 0,
 - It has one vehicle rack with an M3TR mounted: 50 W and the vehicle antenna, like in a vehicle.
 - Anyone on foot within 10 m can use it: ACE3 interaction on the station > *Racks*, then use the radio like a vehicle's.
 - The radio can't be taken out.
+- Switch its radio to the loudspeaker on the AUDIO menu page so everyone at the station hears the net.
 - Its rack sets itself up once the first player is in the mission. Its channels come from that player's preset, like a vehicle's racks.
 
 ## Using a rack
