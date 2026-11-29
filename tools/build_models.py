@@ -88,8 +88,9 @@ MAX_TEXTURE_SIZE = 2048
 # Its region may reach past the picture; gui_layout.hpp also gets its frame count and, for a
 # hidden part, <part>_visible: where it shows at its first position (the dialog's click area).
 # A hidden part with "frame": False doesn't count for the picture's framing (an overlay that
-# reaches far out, like a whip seen from above). A window whose knobs name another model takes
-# only its turning knobs, not its hidden parts.
+# reaches far out, like a whip seen from above), and with "clip": True its region is cut to the
+# picture, so it runs out of the window (the MR3000P's antenna). A window whose knobs name
+# another model takes only its turning knobs, not its hidden parts.
 
 # Volume knob without a scale (MR3000P): six positions 30 degrees apart, turning clockwise to
 # go up. Modelled at position 4, ACRE2's default volume (0.8).
@@ -115,9 +116,11 @@ MODELS = {
         # From high up, so the upright antenna doesn't shrink the radio in the picture
         "icon_view": [-0.6, 1, 2.2],
         "gui": {
+            # The antenna as in the model: an overlay the window shows while it is fitted
             "parts": [
                 ["mr3000p_body", [0, 0, 0]],
                 ["mr3000p_battery", [-0.0053, -0.0004, 0]],
+                ["mr3000p_antenna_short", [-0.0353, -0.0081, 0.1848]],
             ],
             "view": [0, 1, 0.5],
             # Left and right knurled knobs on top, seen from the front. Endless knobs: the
@@ -128,12 +131,15 @@ MODELS = {
                 # The battery slides down off the body when it is swapped (batteries addon)
                 "battery": {"objects": ["HandheltRadio_low", "HandheltRadio.023"], "hidden": True,
                             "offsets": [[0, 0, -0.03 * i / 11] for i in range(12)], "frame_size": [512, 256]},
+                # The antenna on its connector, running out of the top of the window
+                "antenna_overlay": {"objects": ["HandheltRadio.028"], "offsets": [[0, 0, 0]], "hidden": True,
+                                    "frame": False, "clip": True},
             },
             # Keypad: one object, each key two loose parts (body and face), named by row
             "keys": {
                 "HandheltRadio.003": [["cal", "syn", "up"], ["aut", "sel", "down"], ["alr", "pwr", "spc"], ["esc", "set", "ent"]],
             },
-            # The antenna connector on top (the window shows the radio without its antenna)
+            # The antenna connector on top (the background shows it without the antenna)
             "buttons": {"antenna_button": ["HandheltRadio.007", "HandheltRadio.027"]},
         },
     },

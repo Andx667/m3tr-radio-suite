@@ -430,6 +430,13 @@ def render_gui(obj, path):
         xs, ys = zip(*(project(p) for p in points))
         regions[name] = [round(min(xs), 4), round(min(ys), 4), round(max(xs) - min(xs), 4), round(max(ys) - min(ys), 4)]
     regions.update(key_regions(project))
+    # A "clip" part's region is cut to the picture: it runs out of the window instead of being
+    # drawn past it (the MR3000P's antenna)
+    for knob, spec in job.get("gui_knobs", {}).items():
+        if spec.get("clip"):
+            x, y, w, h = regions[knob]
+            x0, y0, x1, y1 = max(0, x), max(0, y), min(1, x + w), min(1, y + h)
+            regions[knob] = [round(x0, 4), round(y0, 4), round(x1 - x0, 4), round(y1 - y0, 4)]
     with open(os.path.splitext(path)[0] + ".json", "w") as f:
         json.dump(regions, f)
     log("regions", regions)
