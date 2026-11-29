@@ -16,6 +16,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 ### Added
 
 * MR3000P, M3TR - Add a loudspeaker mode on the AUDIO menu page, so everyone nearby hears the radio (#48) by Andx
+* M3TR - Add a lit display to the radio station while its radio is on (#49) by Andx
 
 ### Changed
 

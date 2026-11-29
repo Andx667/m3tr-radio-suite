@@ -486,6 +486,10 @@ def apply_arma_materials(obj):
         remap.append(targets.index(pair))
     indices = [0] * len(obj.data.polygons)
     obj.data.polygons.foreach_get("material_index", indices)
+    sources = [re.sub(r"\.\d{3}$", "", slot.material.name) if slot.material else "" for slot in obj.material_slots]
+    display = split_display(obj, [sources[i] for i in indices]) if job.get("display") else []
+    if display:
+        targets.append(tuple(job["display"]["pair"]))
     # clear() resets every face's material index, so the remapped indices are set afterwards.
     obj.data.materials.clear()
     for texture, rvmat in targets:
@@ -495,10 +499,63 @@ def apply_arma_materials(obj):
         a3.color_raw = texture
         a3.material_path = rvmat
         obj.data.materials.append(material)
+    # split_display's edge split keeps the faces and their order, so the indices still match
     indices = [remap[i] for i in indices]
+    for index in display:
+        indices[index] = len(targets) - 1
     obj.data.polygons.foreach_set("material_index", indices)
     log("materials", [(rvmat, indices.count(i)) for i, (_, rvmat) in enumerate(targets)])
     return obj
+
+
+def split_display(obj, face_sources):
+    # The lit display (job "display"): the faces of its source material whose UVs lie on the
+    # display's part of the texture. They get their own material and UVs (the box stretched to
+    # the whole of the display's small texture), their own part tag so decimation leaves them
+    # whole, and are cut loose from the rest so the "display" selection holds exactly them.
+    spec = job["display"]
+    u0, v0, u1, v1 = spec["uv_box"]
+    mesh = obj.data
+    uv = mesh.uv_layers.active.data
+    faces = []
+    for polygon in mesh.polygons:
+        if face_sources[polygon.index] != spec["material"]:
+            continue
+        us = [uv[i].uv[0] for i in polygon.loop_indices]
+        vs = [uv[i].uv[1] for i in polygon.loop_indices]
+        if u0 <= sum(us) / len(us) <= u1 and v0 <= sum(vs) / len(vs) <= v1:
+            faces.append(polygon.index)
+    if not faces:
+        raise RuntimeError("No display faces found in the display's box")
+    for index in faces:
+        for i in mesh.polygons[index].loop_indices:
+            u, v = uv[i].uv
+            uv[i].uv = ((u - u0) / (u1 - u0), (v - v0) / (v1 - v0))
+    tags = [0] * len(mesh.polygons)
+    mesh.attributes[PART_ATTRIBUTE].data.foreach_get("value", tags)
+    tag = max(tags) + 1
+    for index in faces:
+        tags[index] = tag
+    mesh.attributes[PART_ATTRIBUTE].data.foreach_set("value", tags)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bm.faces.ensure_lookup_table()
+    chosen = {bm.faces[i] for i in faces}
+    edges = [e for e in bm.edges if len({f in chosen for f in e.link_faces}) > 1]
+    bmesh.ops.split_edges(bm, edges=edges)
+    bm.to_mesh(mesh)
+    bm.free()
+    log("display faces", len(faces))
+    return faces
+
+
+def add_display_selection(obj):
+    # Named selection "display" (a vertex group) on the display's faces: the model's hidden
+    # selection, whose texture and material the game swaps while the radio is on
+    rvmat = job["display"]["pair"][1]
+    material = next(i for i, m in enumerate(obj.data.materials) if m.a3ob_properties_material.material_path == rvmat)
+    verts = {v for p in obj.data.polygons if p.material_index == material for v in p.vertices}
+    obj.vertex_groups.new(name=job["display"]["selection"]).add(list(verts), 1.0, "REPLACE")
 
 
 def main():
@@ -525,6 +582,8 @@ def main():
         obj = visual if resolution == 1 else link(f"visual_{resolution}", visual.data.copy())
         if ratio < 1:
             decimate(obj, ratio)
+        if job.get("display"):
+            add_display_selection(obj)
         make_lod(obj, LOD_VISUAL, resolution)
 
     hull = job.get("hull") or [bounds(visual)]
