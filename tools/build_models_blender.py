@@ -599,7 +599,10 @@ def main():
         if obj.type == "MESH" and PART_ATTRIBUTE in obj.data.attributes:
             obj.data.attributes.remove(obj.data.attributes[PART_ATTRIBUTE])
 
+    # Meshes only: the icon render, in the same run, leaves its sun and camera in the scene
     for obj in bpy.context.scene.objects:
+        if obj.type != "MESH":
+            continue
         log(obj.name, "lod", obj.a3ob_properties_object.lod, "res", obj.a3ob_properties_object.resolution,
             "faces", len(obj.data.polygons))
 
