@@ -15,7 +15,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Added
 
-* ACE compatibility - Add an optional ACE Arsenal category for M3TRS radios, batteries and antennas.
+* ACE compatibility - Add an optional ACE Arsenal category for M3TRS radios, batteries and antennas (#64) by Andx
 
 ## [1.0.0] - 2026-11-29
 
