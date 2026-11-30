@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="m3trs">
+    <Package name="compat_ace">
+        <Key ID="STR_m3trs_compat_ace_ArsenalCategory">
+            <English>ACE Arsenal</English>
+            <German>ACE Arsenal</German>
+        </Key>
+        <Key ID="STR_m3trs_compat_ace_ArsenalTab">
+            <English>M3TR Radio Suite</English>
+            <German>M3TR Radio Suite</German>
+        </Key>
+        <Key ID="STR_m3trs_compat_ace_ArsenalTab_Description">
+            <English>Adds a dedicated ACE Arsenal right-panel category for this mod's radios, batteries and antennas, including the GPS antenna. Takes effect after restarting the mission.</English>
+            <German>Fügt im rechten Bereich des ACE Arsenal eine eigene Kategorie für Funkgeräte, Akkus und Antennen dieser Mod hinzu, einschließlich der GPS-Antenne. Wird nach einem Neustart der Mission wirksam.</German>
+        </Key>
+        <Key ID="STR_m3trs_compat_ace_EnableArsenalTab">
+            <English>Show M3TR Radio Suite in ACE Arsenal</English>
+            <German>M3TR Radio Suite im ACE Arsenal anzeigen</German>
+        </Key>
+        <Key ID="STR_m3trs_compat_ace_SettingsCategory">
+            <English>M3TR Radio Suite</English>
+            <German>M3TR Radio Suite</German>
+        </Key>
+    </Package>
+</Project>
