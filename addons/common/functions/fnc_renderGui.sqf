@@ -1,8 +1,9 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Updates the radio dialog: LCD (layout and fields of the current menu page, see menuHome), knob
- * positions, knob tooltips, and the battery picture and its button.
+ * Updates the radio dialog: LCD (layout and fields of the current menu page, see menuHome, or
+ * the boot screen, see startBoot), knob positions, knob tooltips, and the battery picture and its
+ * button.
  *
  * Arguments:
  * 0: Radio dialog <DISPLAY> (default: the open radio dialog)
@@ -21,7 +22,11 @@ params [["_display", findDisplay IDD_RADIO, [displayNull]]];
 if (isNull _display) exitWith {};
 
 private _radioId = GVAR(currentRadioId);
-private _on = ([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) == 1;
+private _state = [_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent;
+private _on = _state > 0;
+// The boot screen stays on after the radio already works (see startBoot); onKey checks it too
+private _bootStart = [_radioId, "getState", "bootStart"] call acre_sys_data_fnc_dataEvent;
+GVAR(bootScreen) = _on && {!isNil "_bootStart"} && {CBA_missionTime - _bootStart < BOOT_SCREEN_TIME};
 private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
 private _volume = [_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent;
 // Mode switch: 0 OFF, 1 RX (receive only), 2 RX-TX
@@ -39,10 +44,22 @@ if (GVAR(lcdControls) isEqualTo []) then {
         };
     } forEach allControls _display;
 };
+// After the boot screen, the radio shows its home page
+if (GVAR(bootScreen)) then {
+    GVAR(menuPage) = "home";
+    GVAR(menuInput) = "";
+    GVAR(menuMessage) = "";
+};
 // The home page has its own layout; the other pages share the menu layout
 private _layout = ["menu", "home"] select (GVAR(menuPage) == "home");
 private _fields = createHashMap;
-if (_on) then {
+if (GVAR(bootScreen)) then {
+    private _elapsed = CBA_missionTime - _bootStart;
+    _layout = ["boot", "logo"] select (_elapsed < BOOT_TIME);
+    _fields set ["name", getText (([_radioId] call FUNC(getRadioConfig)) >> "name")];
+    _fields set ["progress", linearConversion [BOOT_TIME, BOOT_SCREEN_TIME, _elapsed, 0, 1, true]];
+};
+if (_on && {!GVAR(bootScreen)}) then {
     _fields = ["render"] call (GVAR(menuPages) get GVAR(menuPage));
     _fields set ["number", format ["%1/%2", (GVAR(menuOrder) find GVAR(menuPage)) + 1, count GVAR(menuOrder)]];
     if (GVAR(menuMessage) != "") then {_fields set ["hint", GVAR(menuMessage)]};

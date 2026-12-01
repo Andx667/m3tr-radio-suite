@@ -17,7 +17,7 @@
 
 private _empty = ([] call acre_api_fnc_getCurrentRadioList) select {
     getNumber (([_x] call FUNC(getRadioConfig)) >> "m3trs_isRadio") == 1
-    && {([_x, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) == 1}
+    && {([_x, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) > 0}
     && {([_x, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent) == 0}
 };
 

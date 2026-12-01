@@ -64,6 +64,7 @@ PREP(removeAntenna);
 PREP(removeBattery);
 PREP(removeGpsAntenna);
 PREP(replaceDeprecatedItems);
+PREP(startBoot);
 PREP(updateBattery);
 PREP(updateDisplay);
 PREP(getRadioConfig);

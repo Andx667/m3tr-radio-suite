@@ -22,10 +22,19 @@ The ACRE2 radio implementation shared by all M3TRS radios (MR3000P, M3TR). A rad
 ### Radio data and presets
 
 - ACRE2 calls the interface functions with `[radioId, event, eventData, radioData]` and syncs `radioData` between machines itself; the functions only read and write that hash.
-- Radio data: `channels` (array of channel hashes copied from the preset), `currentChannel` (from 0), `volume` (knob position 0-1; `getVolume` returns its cube as the gain), `radioOn` (0/1) and ACRE2's own `ACRE_INTERNAL_RADIOSPATIALIZATION`, which ACRE2 reads by name.
+- Radio data: `channels` (array of channel hashes copied from the preset), `currentChannel` (from 0), `volume` (knob position 0-1; `getVolume` returns its cube as the gain), `radioOn` (0 off, 0.5 booting, 1 on), `bootStart` (see *Booting*) and ACRE2's own `ACRE_INTERNAL_RADIOSPATIALIZATION`, which ACRE2 reads by name.
 - Presets (`fnc_registerPresets`): all radios share one channel plan (`script_component.hpp`), so a handheld and a manpack are in the same net by default. Each channel hash holds every key ACRE2's signal code reads (`mode`, `frequencyTX/RX`, `power`, `modulation`, `encryption`, `TEK`, `trafficRate`, `syncLength`, `CTCSSTx/Rx`, `squelch`), so `getChannelData` returns the stored hash without copying.
 - `setChannelData` is a no-op: programming a radio in play isn't supported yet. Presets can be changed with ACRE2's `acre_api_fnc_setPresetChannelField` before radios are created, because `initializeRadio` copies the channels from the preset and the channel keys are ACRE2's standard field names.
 - `fnc_getRadioConfig` maps a radio ID to its `CfgAcreComponents` class and caches it, because reception reads the receiver sensitivity many times a second.
+
+### Booting
+
+Switching a radio on boots it with the same timing as ACRE2's AN/PRC-152: it works after 3 s (`BOOT_TIME`, logo on the LCD), and its boot screen ends after 8.25 s (`BOOT_SCREEN_TIME`, progress bar for the last 5.25 s). `fnc_startBoot` sets the on/off state to 0.5 (`RADIO_BOOTING`) and, after `BOOT_TIME`, to 1. ACRE2 only transmits and receives on radios whose state is exactly 1.
+
+- **What boots:** switching on with a knob (`onKnob`), and a switched-on radio getting power: a battery put in or swapped (`insertBattery`, batteries enabled), or a radio without charge mounted in a rack (`rackMountRadio`, only on the machine that mounts it, as ACRE2 runs that event everywhere). New radios start on, and `setOnOffState` 1 from outside switches on at once.
+- **The final event** is needed although the time is known: on `setOnOffState` ACRE2 clears its cached on/off states and picks up transmissions already running. The timer only sends it if the radio is still in the boot it belongs to (same `bootStart`).
+- **No stuck radios:** each machine stores `bootStart` (`CBA_missionTime`) when the state becomes 0.5, and `getOnOffState` returns 1 once `BOOT_TIME` has passed, even if the player who switched it on disconnected. `radioOn` then stays 0.5, so check `radioOn` with `> 0`, and use `getOnOffState` to ask whether the radio is ready.
+- **Display:** until `BOOT_SCREEN_TIME` after `bootStart`, `renderGui` sets `GVAR(bootScreen)`, shows the `logo` layout (until `BOOT_TIME`) or the `boot` layout with the fields `name` and `progress`, and resets the menu to the home page. `onKey` ignores the keys meanwhile; the knobs work. This is display only: during the progress bar the radio already sends and receives. The radio station's display is lit while booting.
 
 ### Reception
 
@@ -93,7 +102,7 @@ Objects can show their racked radio on their model: the M3TR radio station's dis
 ACRE2 has no public API for implementing radios; its own guide ("Creating New Radio") builds radios on these functions, all marked `Public: No`. This is a deliberate exception to the "public functions only" rule. Check them when updating ACRE2:
 
 - `acre_sys_data_fnc_dataEvent`, `guiDataEvent`, `guiInteractEvent`, `getPresetData`, `registerRadioPreset`, `getScratchData`, `setScratchData`
-- `acre_sys_radio_fnc_canOpenRadio`, `setRadioOpenState`, `canUnitTransmit`, `canUnitReceive`, `playRadioSound`, `getRadioObject`
+- `acre_sys_radio_fnc_canOpenRadio`, `radioExists`, `setRadioOpenState`, `canUnitTransmit`, `canUnitReceive`, `playRadioSound`, `getRadioObject`
 - `acre_sys_sounds_fnc_loadSound`, `playSound`; `acre_main_fnc_fastHashCreate`, `fastHashCopy`
 - Antennas: `acre_sys_components_fnc_attachSimpleComponent`; gain files under `\idi\acre\addons\sys_antenna\binary\`
 - Ground spike antenna: the CBA event `acre_sys_gsa_connectGsa` (server), the radio state `externalAntennaConnected`, and in config the antenna classes `ACRE_243CM_VHF_TNC` / `ACRE_643CM_VHF_TNC` with `compatibleRadios[]`

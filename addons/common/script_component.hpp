@@ -26,6 +26,14 @@
 // How often (seconds) the open radio dialog's LCD is updated
 #define LCD_REFRESH_INTERVAL 0.25
 
+// Switching a radio on (startBoot), timed like ACRE2's AN/PRC-152: its on/off state while it boots
+// (ACRE2 only uses radios whose state is 1) and how long that takes (seconds), with the logo on
+// the LCD. After that the radio works, but the LCD shows a progress bar and the keys do nothing
+// until BOOT_SCREEN_TIME (seconds from switching on).
+#define RADIO_BOOTING 0.5
+#define BOOT_TIME 3
+#define BOOT_SCREEN_TIME 8.25
+
 // Battery swap animation in the radio dialog (changeBattery): seconds per slide off or on, and
 // the pause without battery between them
 #define BATTERY_SLIDE_TIME 0.6

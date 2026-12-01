@@ -30,4 +30,8 @@ if (_container == -1) exitWith {false};
 
 [_radioId, _unit] call FUNC(removeBattery);
 [_radioId, "setState", ["battery", [_battery, _count / 100, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;
+// A radio left switched on boots with its new battery
+if (GVAR(batteries) && {([_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) > 0}) then {
+    [_radioId] call FUNC(startBoot);
+};
 true

@@ -3,6 +3,7 @@
 class RscPicture;
 class EGVAR(common,LcdText);
 class EGVAR(common,LcdSegment);
+class EGVAR(common,LcdBar);
 class EGVAR(common,KeyArea);
 class EGVAR(common,KeyPressed);
 class EGVAR(common,Knob);
@@ -89,6 +90,12 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class MenuLine1: MenuTitle {LCD_POS(0.03,0.24,0.94,0.3); m3trs_field = "line1";};
         class MenuLine2: MenuTitle {LCD_POS(0.03,0.59,0.94,0.15); m3trs_field = "line2";};
         class MenuHint: MenuTitle {LCD_POS(0.03,0.82,0.94,0.14); m3trs_field = "hint";};
+
+        // Boot screen: the logo, then its name and a progress bar
+        class BootLogo: EGVAR(common,LcdText) {LCD_POS(0.03,0.3,0.94,0.4); style = 2; m3trs_page = "logo"; text = "M3TR";};
+        class BootName: EGVAR(common,LcdText) {LCD_POS(0.03,0.1,0.94,0.28); style = 2; m3trs_page = "boot"; m3trs_field = "name";};
+        class BootStatus: BootName {LCD_POS(0.03,0.47,0.94,0.15); m3trs_field = ""; text = "INITIALIZING";};
+        class BootProgress: EGVAR(common,LcdBar) {LCD_POS(0.1,0.74,0.8,0.11); m3trs_page = "boot"; m3trs_field = "progress";};
 
         // Keys: the shade under the invisible key area over the keypad
         class KeyPressed: EGVAR(common,KeyPressed) {};
