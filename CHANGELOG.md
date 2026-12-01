@@ -17,6 +17,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 * MR3000P, M3TR - Add a boot with a loading screen when a radio is switched on, timed like ACRE2's AN/PRC-152: it works after 3 seconds (#65) by Andx
 
+### Fixed
+
+* MR3000P, M3TR - Fix the lighting of the radio windows: all are now lit alike from the front and above, so the MR3000P's front is no longer dark and the M3TR's shadows no longer point up (#67) by Andx
+
 ## [1.0.0] - 2026-11-29
 
 ### Added

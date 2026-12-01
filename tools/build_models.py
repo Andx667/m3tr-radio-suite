@@ -72,7 +72,8 @@ MAX_TEXTURE_SIZE = 2048
 # size [width, height] for a wide picture (default 1024 square), layout (header file name,
 # default gui_layout.hpp), prefix (macro prefix, default GUI) and knob_dir (default knobs),
 # so one addon can hold several radio windows; light [x, y, z], the direction from the model to
-# the sun, for views the default sun (from above) barely reaches.
+# the sun (default: the inventory pictures' sun, from above). Every window uses FRONT_LIGHT, turned
+# to its panel, so all radios are lit alike.
 # keys: clickable keys, source object name prefix -> rows of key names (top to bottom, left to
 # right on screen) or "dpad" for a four-way pad; or another model's name to reuse its keys.
 # buttons: other clickable parts, region name -> source object name prefixes. They stay in the
@@ -96,6 +97,12 @@ MAX_TEXTURE_SIZE = 2048
 # Volume knob without a scale (MR3000P): six positions 30 degrees apart, turning clockwise to
 # go up. Modelled at position 4, ACRE2's default volume (0.8).
 VOLUME_ANGLES = [(4 - i) * 30 for i in range(6)]
+
+# The radio windows' sun for a front facing +Y: from the front, above and a little to the left,
+# so shadows fall down. It is relative to the radio's front, not to the camera, so fronts seen
+# at a slant (the MR3000P) are as bright as those seen straight on. Steeper, shadows reach the
+# vehicle mount's labels and its base's edge glares.
+FRONT_LIGHT = [0.15, 0.8, 0.5]
 
 MODELS = {
     "mr3000p": {
@@ -124,6 +131,7 @@ MODELS = {
                 ["mr3000p_antenna_short", [-0.0353, -0.0081, 0.1848]],
             ],
             "view": [0, 1, 0.5],
+            "light": FRONT_LIGHT,
             # Left and right knurled knobs on top, seen from the front. Endless knobs: the
             # channel knob turns 22.5 degrees per channel.
             "knobs": {
@@ -181,6 +189,8 @@ MODELS = {
             # pointer knobs' tops against the panel markings (parallax); the tiny -Y offset
             # only orients the camera so the labels read upright.
             "view": [0, -0.01, 1],
+            # FRONT_LIGHT for a panel facing up (+Z) with its labels' top towards +Y
+            "light": [-0.15, 0.5, 0.8],
             # Angles measured from the panel markings in a top-down render:
             # - Channel selector: marks every 30 degrees clockwise MAN, 1-9, MORE, modelled at
             #   1. Channels 1-9 use positions 1-9, channels 10-16 rest on MORE.
@@ -229,10 +239,7 @@ MODELS = {
             # Straight from the front, no parallax on the knobs; the tiny +Z only orients the
             # camera.
             "view": [0, 1, 0.0001],
-            # The default sun turned with the radio (its rotation above), so the radio's panel is lit
-            # as in its own window and both look alike. The default sun comes from above and barely
-            # reaches the mount's upright front, which left the window dark and flat.
-            "light": [0.087, 0.694, -0.715],
+            "light": FRONT_LIGHT,
             "size": [2048, 1024],
             "layout": "gui_layout_vehicle.hpp",
             "prefix": "GUI_VEHICLE",
