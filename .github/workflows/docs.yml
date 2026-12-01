@@ -22,7 +22,7 @@ concurrency:
 jobs:
   build:
     # TEMPLATE: skipped on the template itself and on forks. Needs GitHub Pages enabled
-    # with "GitHub Actions" as source, see SETUP.md.
+    # with "GitHub Actions" as source.
     if: github.repository == 'Andx667/m3tr-radio-suite'
     runs-on: ubuntu-latest
     steps:
