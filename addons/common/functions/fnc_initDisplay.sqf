@@ -36,5 +36,5 @@ if (!hasInterface || {isNull _object}) exitWith {};
     if (isNull _object) exitWith {};
     private _radioId = [([_object] call acre_api_fnc_getVehicleRacks) select 0] call acre_api_fnc_getMountedRackRadio;
     private _on = [_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent;
-    [_object, !isNil "_on" && {_on == 1}] call FUNC(updateDisplay);
+    [_object, !isNil "_on" && {_on > 0}] call FUNC(updateDisplay);
 }, [_object]] call CBA_fnc_waitUntilAndExecute;

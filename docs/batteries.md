@@ -38,6 +38,8 @@ The defaults are about the real radios'. Most missions are shorter: lower the ba
 
 The charge shows on the radio's display: battery bars on the MR3000P, a battery gauge on the manpacks. Below 10% it blinks. When a battery runs empty, the radio switches off and you get a notification. It stays off until it gets a battery with charge left.
 
+A radio left switched on boots again after its battery is put in or swapped, and so does an empty one when mounted in a vehicle rack. It can send and receive after 3 seconds; the loading screen lasts about 8 seconds.
+
 ## Charging in a vehicle rack
 
 A radio mounted in a vehicle rack charges its battery, engine running or not: with the default setting, an empty battery is full after 2 hours, a half-empty one after 1. The battery bars on the display fill up, and the BAT menu page shows `CHARGING` and the charge, then `BATTERY FULL`. Batteries can only be swapped on carried radios: to charge a spare, put it in a radio, mount that, and take the radio out again once it's charged.
