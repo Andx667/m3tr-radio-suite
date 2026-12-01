@@ -29,6 +29,8 @@ In the radio window (the control panel seen from above):
 
 On RX the radio is on and receives, but doesn't transmit: pressing PTT gives a low beep. Use it to listen in on a net without keying it by accident. Switching on from OFF goes to RX first, so turn it once more for RX-TX. The setting stays with the radio, also in a vehicle rack or radio station.
 
+After switching on, the radio can receive (and on RX-TX send) after 3 seconds, and its display shows a loading screen for about 8 seconds, like ACRE2's AN/PRC-152. The keys work once the loading screen is gone; the knobs and the mode switch work right away.
+
 The rotary switch points at 1 to 9 for channels 1 to 9 and at MORE for channels 10 to 16; the display always shows the exact channel.
 
 The window shows the antenna (seen from above, its foot) and the GPS antenna on their sockets while they are connected, and the bare sockets otherwise.

@@ -5,9 +5,10 @@ class RscProgress;
 // Base controls for the radio dialogs. Each radio's dialog places them from its gui_layout.hpp.
 
 // LCD: everything with m3trs_lcd = 1 is hidden while the radio is off, and shown only on the pages
-// of its m3trs_page layout ("home": the home page, "menu": the other pages). renderGui fills controls
-// that name an m3trs_field from the current menu page (format with m3trs_format, default "%1"):
-// text controls show it, bars (LcdBar) take it as 0-1, segments (m3trs_segment = n) show while
+// of its m3trs_page layout ("home": the home page, "menu": the other pages, "logo" and "boot":
+// on the boot screen). renderGui fills controls that name an m3trs_field from the current menu page,
+// or "name" (the radio's name) and "progress" (0-1) on the boot screen (format with
+// m3trs_format, default "%1"): text controls show it, bars (LcdBar) take it as 0-1, segments (m3trs_segment = n) show while
 // it is at least n. Controls without a field are fixed labels.
 class GVAR(LcdText): RscText {
     m3trs_lcd = 1;

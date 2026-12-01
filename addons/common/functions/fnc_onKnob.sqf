@@ -3,7 +3,8 @@
  * Author: Andx
  * Turns a knob on the radio dialog: left click turns it up, right click down. The power knob
  * (mode switch) steps OFF, RX (receive only, radio state rxOnly) and RX-TX. On radios with
- * m3trs_volumeIsPower, volume all the way down switches the radio off.
+ * m3trs_volumeIsPower, volume all the way down switches the radio off. Switching on boots it
+ * (startBoot).
  *
  * Arguments:
  * 0: Knob, "channel", "volume" or "power" <STRING>
@@ -32,7 +33,15 @@ switch (_knob) do {
         ["setVolume", _new] call acre_sys_data_fnc_guiDataEvent;
         if (getNumber (([_radioId] call FUNC(getRadioConfig)) >> "m3trs_volumeIsPower") == 1) then {
             // Allow for float rounding: anything below half a step is the off position
-            ["setOnOffState", parseNumber (_new > VOLUME_STEP / 2)] call acre_sys_data_fnc_guiDataEvent;
+            // Only a change counts, so turning the volume further up doesn't restart the boot.
+            private _on = _new > VOLUME_STEP / 2;
+            private _wasOn = ([_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) > 0;
+            if (_on isEqualTo _wasOn) exitWith {};
+            if (_on) then {
+                [_radioId] call FUNC(startBoot);
+            } else {
+                ["setOnOffState", 0] call acre_sys_data_fnc_guiDataEvent;
+            };
         };
         ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], _new ^ 3, false] call acre_sys_sounds_fnc_playSound;
     };
@@ -46,13 +55,14 @@ switch (_knob) do {
     };
     case "power": {
         // OFF, RX (receive only), RX-TX. Switching on from OFF passes RX first, like the real switch.
-        private _on = ([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) == 1;
+        private _on = ([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) > 0;
         private _rxOnly = [_radioId, "getState", "rxOnly"] call acre_sys_data_fnc_dataEvent;
         private _position = [0, [2, 1] select (!isNil "_rxOnly" && {_rxOnly})] select _on;
         private _new = ((_position + _step) max 0) min 2;
         if (_new == _position) exitWith {};
         if (_new > 0) then {[_radioId, "setState", ["rxOnly", _new == 1]] call acre_sys_data_fnc_dataEvent};
-        if ((_new > 0) != _on) then {["setOnOffState", parseNumber (_new > 0)] call acre_sys_data_fnc_guiDataEvent};
+        if (_new == 0) then {["setOnOffState", 0] call acre_sys_data_fnc_guiDataEvent};
+        if (_new > 0 && {!_on}) then {[_radioId] call FUNC(startBoot)};
         ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
     };
 };

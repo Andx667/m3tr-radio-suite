@@ -3,8 +3,8 @@
  * Author: Andx
  * Handles a click on the radio dialog's key area: finds the key under the mouse (the dialog's
  * m3trs_keys[], regions as fractions of the key area, which covers the keypad), darkens it
- * briefly, clicks and, while the radio is on, passes the key to the menu as the action and digit
- * the dialog's m3trs_keyActions[] give it ({key, action, digit}).
+ * briefly, clicks and, while the radio is on and past its boot screen, passes the key to the menu as the
+ * action and digit the dialog's m3trs_keyActions[] give it ({key, action, digit}).
  *
  * Arguments:
  * 0: Key area control <CONTROL>
@@ -47,8 +47,8 @@ _shade ctrlCommit 0;
 }, _shade, 0.1] call CBA_fnc_waitAndExecute;
 ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 0.6, false] call acre_sys_sounds_fnc_playSound;
 
-// The keys do nothing while the radio is off
-if (([GVAR(currentRadioId), "getOnOffState"] call acre_sys_data_fnc_dataEvent) != 1) exitWith {};
+// The keys do nothing while the radio is off or shows its boot screen
+if (GVAR(bootScreen) || {([GVAR(currentRadioId), "getOnOffState"] call acre_sys_data_fnc_dataEvent) != 1}) exitWith {};
 private _actions = getArray (_dialog >> "m3trs_keyActions");
 private _mapped = _actions findIf {_x select 0 == _key};
 if (_mapped == -1) exitWith {};

@@ -24,6 +24,7 @@ GVAR(replacedItems) = ("getText (_x >> 'm3trs_replacedBy') != '' && {getNumber (
 if (hasInterface) then {
     GVAR(currentRadioId) = "";
     GVAR(batteryAnimating) = false;
+    GVAR(bootScreen) = false;
     GVAR(lcdControls) = [];
     // Radio menu pages, see fnc_menuHome; the order is the order of the pages on the radio
     GVAR(menuOrder) = ["home", "channel", "frequency", "tone", "audio", "battery", "antenna", "gps", "link"];

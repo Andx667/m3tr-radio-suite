@@ -20,3 +20,9 @@ class MenuNumber: MenuTitle {LCD_POS(0.66,0.07,0.3,0.19); style = 1; m3trs_field
 class MenuLine1: MenuTitle {LCD_POS(0.04,0.31,0.92,0.19); m3trs_field = "line1";};
 class MenuLine2: MenuTitle {LCD_POS(0.04,0.54,0.92,0.19); m3trs_field = "line2";};
 class MenuHint: MenuTitle {LCD_POS(0.04,0.77,0.92,0.19); m3trs_field = "hint";};
+
+// Boot screen: the logo, then its name and a progress bar
+class BootLogo: EGVAR(common,LcdText) {LCD_POS(0.04,0.3,0.92,0.4); style = 2; m3trs_page = "logo"; text = "M3TR";};
+class BootName: EGVAR(common,LcdText) {LCD_POS(0.04,0.07,0.92,0.28); style = 2; m3trs_page = "boot"; m3trs_field = "name";};
+class BootStatus: BootName {LCD_POS(0.04,0.45,0.92,0.19); m3trs_field = ""; text = "INITIALIZING";};
+class BootProgress: EGVAR(common,LcdBar) {LCD_POS(0.1,0.75,0.8,0.13); m3trs_page = "boot"; m3trs_field = "progress";};
