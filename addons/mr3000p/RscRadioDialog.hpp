@@ -62,7 +62,8 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class LcdRxTx: EGVAR(common,LcdText) {LCD_POS(0.36,0.02,0.15,0.13); m3trs_field = "rxtx";};
         class LcdOwn: EGVAR(common,LcdText) {LCD_POS(0.6,0.02,0.37,0.13); style = 1; m3trs_field = "own"; m3trs_format = "OWN:%1";};
         class LcdChannelLabel: LcdMode {LCD_POS(0.03,0.16,0.12,0.12); text = "CH";};
-        class LcdFrequencyLabel: LcdMode {LCD_POS(0.3,0.16,0.45,0.12); text = "FREQUENCY";};
+        // Shows the channel name set by the mission instead, if there is one
+        class LcdFrequencyLabel: LcdMode {LCD_POS(0.3,0.16,0.45,0.12); text = "FREQUENCY"; m3trs_field = "channelName";};
         class LcdUnit: LcdMode {LCD_POS(0.78,0.16,0.19,0.12); style = 1; text = "MHz";};
         // Two digits wide: the original shows one (9 presets), the mod has 16 channels
         class LcdChannel: EGVAR(common,LcdText) {LCD_POS(0.02,0.29,0.21,0.32); m3trs_field = "channel";};

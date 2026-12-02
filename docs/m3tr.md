@@ -92,13 +92,14 @@ private _radio = ["ACRE_M3TRS_MR3000U"] call acre_api_fnc_getRadioByType;
 ["ACRE_M3TRS_MR3000U", "default", 1, "frequencyTX", 45.125] call acre_api_fnc_setPresetChannelField;
 ["ACRE_M3TRS_MR3000U", "default", 1, "frequencyRX", 45.125] call acre_api_fnc_setPresetChannelField;
 
-// Name channel 1, shown in ACRE2's radio list, channel switch hint and interaction menu
+// Name channel 1, shown on the radio's screen and in ACRE2's radio list, channel switch hint
+// and interaction menu
 ["ACRE_M3TRS_MR3000U", "default", 1, "label", "PLT NET"] call acre_api_fnc_setPresetChannelField;
 ```
 
 Presets are per radio type: change the other radios' too (MR3000H, MR3000P) if they should stay in the same net. In game, players change a channel's frequency and tone on the FREQ and TONE menu pages. Changing the channels of a radio that is already in play by script isn't supported.
 
-Channel names work with the field names ACRE2's radios use (`label`, `name` or `description`) and with ACRE2's Name Channels module. A channel without a name shows as "Channel 1" and so on. The radio's own screen shows the channel number only.
+Channel names work with the field names ACRE2's radios use (`label`, `name` or `description`) and with ACRE2's Name Channels module. A channel without a name shows as "Channel 1" and so on. The radio's screen shows the first 7 characters of the name on its third line, after the power.
 
 ### Notes for ACRE2 mission setups
 

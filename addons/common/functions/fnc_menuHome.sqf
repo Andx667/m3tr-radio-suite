@@ -35,6 +35,9 @@ if (_event == "key") exitWith {
 private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
 private _channelData = [_radioId, "getCurrentChannelData"] call acre_sys_data_fnc_dataEvent;
 private _power = _channelData getVariable ["power", 0];
+// Channel name set by the mission (see registerPresets), cut to the space on the displays
+private _nameIndex = ["label", "name", "description"] findIf {(_channelData getVariable [_x, ""]) != ""};
+private _channelName = ["", (_channelData getVariable (["label", "name", "description"] select (_nameIndex max 0))) select [0, CHANNEL_NAME_LENGTH]] select (_nameIndex != -1);
 private _receiving = [_radioId, "receiving", false] call acre_sys_data_fnc_getScratchData;
 private _transmitting = [_radioId, "PTTDown", false] call acre_sys_data_fnc_getScratchData;
 
@@ -48,6 +51,7 @@ if (GVAR(batteries)) then {
 createHashMapFromArray [
     ["channel", str (_channel + 1)],
     ["channel2", (["", "0"] select (_channel < 9)) + str (_channel + 1)],
+    ["channelName", _channelName],
     ["frequency", (_channelData getVariable ["frequencyRX", 0]) toFixed 3],
     ["modulation", "FM"],
     ["rxtx", ["RX", "TX"] select _transmitting],

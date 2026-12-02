@@ -11,6 +11,8 @@ class LcdFrequency: EGVAR(common,LcdText) {LCD_POS(0.04,0.31,0.62,0.19); m3trs_f
 class LcdRxTx: EGVAR(common,LcdText) {LCD_POS(0.7,0.31,0.26,0.19); style = 1; m3trs_field = "rxtx";};
 class LcdModulation: EGVAR(common,LcdText) {LCD_POS(0.04,0.54,0.15,0.19); m3trs_field = "modulation";};
 class LcdPower: EGVAR(common,LcdText) {LCD_POS(0.24,0.54,0.3,0.19); m3trs_field = "power";};
+// Channel name set by the mission, in the free space after the power; empty without one
+class LcdChannelName: EGVAR(common,LcdText) {LCD_POS(0.52,0.54,0.44,0.19); style = 1; m3trs_field = "channelName";};
 class LcdMode: EGVAR(common,LcdText) {LCD_POS(0.04,0.77,0.3,0.19); text = "PLAIN";};
 class LcdSecure: EGVAR(common,LcdText) {LCD_POS(0.4,0.77,0.56,0.19); style = 1; m3trs_field = "secure"; m3trs_format = "SEC %1";};
 
