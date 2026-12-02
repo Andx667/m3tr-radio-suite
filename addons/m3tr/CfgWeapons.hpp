@@ -13,6 +13,13 @@ class CfgWeapons {
         descriptionShort = CSTRING(MR3000U_DescriptionShort);
         model = QPATHTOF(data\m3trs_m3tr.p3d);
         picture = QPATHTOF(data\ui\m3trs_m3tr_ca.paa);
+        // ACE3 arsenal stats, shown by ACRE2's ace_interact: band in Hz (as in
+        // CfgAcreComponents.hpp), power in mW, range as text like ACRE2's own radios
+        acre_arsenalStats_frequencyMin = 25e6;
+        acre_arsenalStats_frequencyMax = 512e6;
+        acre_arsenalStats_transmitPower = 10000;
+        acre_arsenalStats_effectiveRange = "10-15km (5-10km)";
+        acre_arsenalStats_externalSpeaker = 1;
         class ItemInfo: CBA_MiscItem_ItemInfo {
             mass = 120;
             scope = 0;
@@ -29,6 +36,8 @@ class CfgWeapons {
         displayName = CSTRING(MR3000H_DisplayName);
         useActionTitle = CSTRING(MR3000H_DisplayName);
         descriptionShort = CSTRING(MR3000H_DescriptionShort);
+        acre_arsenalStats_frequencyMin = 1.5e6;
+        acre_arsenalStats_frequencyMax = 108e6;
         class Library {
             libTextDesc = CSTRING(MR3000H_DisplayName);
         };
