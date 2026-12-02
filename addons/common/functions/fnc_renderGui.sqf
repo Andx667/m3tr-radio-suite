@@ -40,7 +40,7 @@ if (GVAR(lcdControls) isEqualTo []) then {
         private _config = _dialog >> ctrlClassName _x;
         if (getNumber (_config >> "m3trs_lcd") == 1) then {
             private _format = getText (_config >> "m3trs_format");
-            GVAR(lcdControls) pushBack [_x, getText (_config >> "m3trs_page"), getText (_config >> "m3trs_field"), [_format, "%1"] select (_format == ""), getNumber (_config >> "m3trs_segment")];
+            GVAR(lcdControls) pushBack [_x, getText (_config >> "m3trs_page"), getText (_config >> "m3trs_field"), [_format, "%1"] select (_format == ""), getNumber (_config >> "m3trs_segment"), getText (_config >> "text")];
         };
     } forEach allControls _display;
 };
@@ -65,7 +65,7 @@ if (_on && {!GVAR(bootScreen)}) then {
     if (GVAR(menuMessage) != "") then {_fields set ["hint", GVAR(menuMessage)]};
 };
 {
-    _x params ["_ctrl", "_page", "_field", "_format", "_segment"];
+    _x params ["_ctrl", "_page", "_field", "_format", "_segment", "_text"];
     private _shown = _on && {_page == _layout};
     _ctrl ctrlShow _shown;
     if (_shown && {_field != ""}) then {
@@ -73,6 +73,8 @@ if (_on && {!GVAR(bootScreen)}) then {
         switch (true) do {
             case (_segment > 0): {_ctrl ctrlShow (_value >= _segment)};
             case (ctrlType _ctrl == 8): {_ctrl progressSetPosition _value}; // CT_PROGRESS
+            // An empty text field shows the control's own text instead (e.g. a caption)
+            case (_value isEqualTo ""): {_ctrl ctrlSetText _text};
             default {_ctrl ctrlSetText format [_format, _value]};
         };
     };

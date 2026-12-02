@@ -18,7 +18,7 @@ class EditorData
 	};
 };
 binarizationWanted=0;
-sourceName="trs_test";
+sourceName="m3trs_test";
 addons[]=
 {
 	"A3_Characters_F"
@@ -41,6 +41,27 @@ randomSeed=1;
 class ScenarioData
 {
 	author="Andx";
+};
+class CustomAttributes
+{
+	class Category0
+	{
+		name="Scenario";
+		class Attribute0
+		{
+			property="cba_settings_hasSettingsFile";
+			expression="false";
+			class Value
+			{
+				class data
+				{
+					singleType="BOOL";
+					value=1;
+				};
+			};
+		};
+		nAttributes=1;
+	};
 };
 class Mission
 {

@@ -46,7 +46,7 @@ RADIOS = {
         "addon": "mr3000p",
         "dialog": "RscRadioDialog.hpp",
         "values": {"rxtx": "RX", "own": "03", "channel": "1", "modulation": "FM", "frequency": "40.000", "signal": "NO",
-                   "secure": "NO", "squelch": "OFF", "power": "5W", "batteryBars": 4},
+                   "secure": "NO", "squelch": "OFF", "power": "5W", "batteryBars": 4, "channelName": "PLT NET"},
         "labels": [
             ["left", "channel", "Channel selector", "Left click next, right click\nprevious channel", "channel"],
             ["right", 0.03, "Antenna connector", "Click to take the antenna off;\nwithout one, fit a spare", "antenna_button"],
@@ -65,7 +65,7 @@ RADIOS = {
         "addon": "m3tr",
         "dialog": "lcd.hpp",
         "values": {"channel2": "01", "signalLevel": 0.0, "battery": 0.75, "frequency": "40.000", "rxtx": "RX", "modulation": "FM",
-                   "power": "10W", "secure": "NO"},
+                   "power": "10W", "secure": "NO", "channelName": "PLT NET"},
         "labels": [
             ["left", 0.22, "Volume control", "Left click up, right click down", "volume", [0.012, 0]],
             ["left", 0.27, "Mode switch", "OFF / RX / RX-TX: left up, right down", "power", [-0.012, 0]],
@@ -167,7 +167,8 @@ def draw_lcd(canvas, font, dialog, display, values):
             draw.rectangle([left, top, left + w, top + h], outline=LCD, width=2)
             draw.rectangle([left, top, left + w * value, top + h], fill=LCD)
         else:
-            text = props.get("text", "") if field == "" else props.get("m3trs_format", "%1").replace("%1", str(value))
+            # Like renderGui: an empty field shows the control's own text (e.g. the MR3000P's caption)
+            text = props.get("text", "") if value in (None, "") else props.get("m3trs_format", "%1").replace("%1", str(value))
             x = {0: left, 1: left + w - font.width(text, h), 2: left + (w - font.width(text, h)) / 2}[int(props.get("style", 0))]
             font.draw(canvas, text, x, top, h)
 

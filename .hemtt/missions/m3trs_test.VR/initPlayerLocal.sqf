@@ -1,5 +1,7 @@
 params ["_player"];
 
+call compileScript ["channelNames.sqf"];
+
 // All radios to carry, mount and compare: the manpacks need a big backpack (120 each)
 _player addBackpack "B_Carryall_oli";
 _player addItemToBackpack "ACRE_M3TRS_MR3000U";

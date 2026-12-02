@@ -11,6 +11,8 @@
 #define PRESET_BASE_FREQUENCY 40
 #define PRESET_SPACING 8
 #define CHANNEL_SPACING 0.5
+// Characters of a channel name the radio displays show (menuHome); ACRE2's hints show it all
+#define CHANNEL_NAME_LENGTH 7
 
 // Without an antenna the radio works only at very short range: it transmits with this power
 // (mW) and its receiver is this much (dB) less sensitive. Racked radios use the rack's antenna.
