@@ -20,7 +20,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 ### Fixed
 
 * MR3000P, M3TR - Fix the lighting of the radio windows: all are now lit alike from the front and above, so the MR3000P's front is no longer dark and the M3TR's shadows no longer point up (#67) by Andx
-* MR3000P, M3TR - Fix the ACE arsenal showing "?" for the radios' frequency range and transmit power, no effective range, and "No" for the external speaker by Andx
+* MR3000P, M3TR - Fix the ACE arsenal showing "?" for the radios' frequency range and transmit power, no effective range, and "No" for the external speaker (#68) by Andx
 
 ## [1.0.0] - 2026-11-29
 
