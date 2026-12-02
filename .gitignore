@@ -11,3 +11,6 @@ site/
 
 # sources
 *.pdf
+
+# python (tools/)
+__pycache__/
