@@ -40,7 +40,13 @@ params ["_radioClass", "_power"];
             ["syncLength", 256],
             ["CTCSSTx", 0],
             ["CTCSSRx", 0],
-            ["squelch", 0]
+            ["squelch", 0],
+            // Channel name for missions (acre_api_fnc_setPresetChannelField, ACRE2's Name Channels
+            // module). It only sets fields a channel already has and maps the field name only for
+            // ACRE2's own radios, so all three names it uses are here; see getChannelDescription.
+            ["label", ""],
+            ["name", ""],
+            ["description", ""]
         ];
         _channels pushBack _channel;
     };

@@ -20,5 +20,12 @@
 
 params ["_radioId"];
 
+// Channel name set by the mission (see registerPresets), else "Channel <n>"
+private _channelData = [_radioId, "getCurrentChannelData"] call acre_sys_data_fnc_dataEvent;
+private _index = ["label", "name", "description"] findIf {(_channelData getVariable [_x, ""]) != ""};
+if (_index != -1) exitWith {
+    _channelData getVariable (["label", "name", "description"] select _index)
+};
+
 private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
 format [LLSTRING(ChannelDescription), _channel + 1]

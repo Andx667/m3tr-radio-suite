@@ -3,6 +3,8 @@
 // The racks are added here with ACRE2's API; the mod itself adds no racks to any vehicle.
 // ACRE2's rack interaction (mounting, using a rack from a seat) needs ACE3.
 
+call compileScript ["channelNames.sqf"];
+
 // Prowler: ACRE2 gives it no racks of its own, so only ours are on it. Two vehicle racks for driver
 // and front passenger: one with an MR3000U mounted, one empty for the player's other radios.
 private _prowler = createVehicle ["B_LSV_01_unarmed_F", [3990, 4020, 0], [], 0, "NONE"];
