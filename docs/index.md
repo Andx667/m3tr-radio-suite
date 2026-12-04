@@ -17,3 +17,11 @@ Get it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetail
 - Swappable [antennas](antennas.md) that change the radio's range, swapped in the radio window or with ACE3
 - Optional [batteries](batteries.md) that drain, swapped in the radio window or with ACE3, and charged in vehicle racks
 - [Accessories](accessories.md) as props: handset, speaker microphone, headset and headset stand
+
+## ACE Arsenal
+
+With ACE3 installed, enable **Show M3TR Radio Suite in ACE Arsenal** under
+*Options > Addon Options > M3TR Radio Suite > ACE Arsenal* to add a dedicated right-panel category
+for M3TRS radios, batteries, antennas and the GPS antenna. The category is off by default and takes
+effect after restarting the mission. It appears in the right panel when browsing uniform, vest or
+backpack contents.
