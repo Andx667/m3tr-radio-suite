@@ -31,7 +31,10 @@ private _power = getNumber (([_rackId] call FUNC(getRadioConfig)) >> "m3trs_radi
 private _radioOn = [_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent;
 private _boot = !_remote && {!isNil "_radioOn"} && {_radioOn > 0}
     && {([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) == 0};
-// A racked radio runs on vehicle power: store the battery charge up to now
-[_radioId] call FUNC(updateBattery);
-[_radioId, "setState", ["rackPower", _power]] call acre_sys_data_fnc_dataEvent;
+// A racked radio runs on vehicle power: store the battery charge up to now. Radio states are
+// synced, so only the machine where the radio was mounted sets them.
+if (!_remote) then {
+    [_radioId] call FUNC(updateBattery);
+    [_radioId, "setState", ["rackPower", _power]] call acre_sys_data_fnc_dataEvent;
+};
 if (_boot) then {[_radioId] call FUNC(startBoot)};
