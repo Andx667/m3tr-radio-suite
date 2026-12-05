@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-05
+
 ### Added
 
 * MR3000P, M3TR - Add a boot with a loading screen when a radio is switched on, timed like ACRE2's AN/PRC-152: it works after 3 seconds (#65) by Andx
