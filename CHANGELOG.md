@@ -15,7 +15,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Fixed
 
-* M3TR - Fix the MR3000U and MR3000H reaching much less far than ACRE2's AN/PRC-117F: the M3TR antenna now has the range of the 117F's whip (#PR) by Andx
+* M3TR - Fix the MR3000U and MR3000H reaching much less far than ACRE2's AN/PRC-117F: the M3TR antenna now has the range of the 117F's whip (#72) by Andx
 
 ## [1.1.0] - 2026-12-05
 
