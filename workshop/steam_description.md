@@ -16,6 +16,7 @@
 - Receive-only (RX) position on the manpacks' mode switch
 - Vehicle racks for all radios (manpacks at 50 W in their vehicle mount, MR3000P at 10 W) and a placeable M3TR radio station
 - Swappable antennas that change the radio's range, swapped in the radio window or with ACE3
+- Connect to ACRE2's ground spike antenna and the SATCOM antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
 - Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3, and charged in vehicle racks
 - Inventory items and placeable props for Eden and Zeus
 

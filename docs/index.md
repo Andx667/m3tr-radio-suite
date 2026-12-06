@@ -15,5 +15,6 @@ Get it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetail
 - Receive-only (RX) position on the [manpacks'](m3tr.md) mode switch
 - [Vehicle racks](racks.md) for all radios, and a placeable M3TR radio station
 - Swappable [antennas](antennas.md) that change the radio's range, swapped in the radio window or with ACE3
+- Connect to ACRE2's [ground spike antenna](antennas.md#ground-spike-antenna) and the [SATCOM antennas](antennas.md#satcom-antennas-from-other-mods) of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
 - Optional [batteries](batteries.md) that drain, swapped in the radio window or with ACE3, and charged in vehicle racks
 - [Accessories](accessories.md) as props: handset, speaker microphone, headset and headset stand
