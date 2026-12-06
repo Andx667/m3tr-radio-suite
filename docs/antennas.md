@@ -46,3 +46,14 @@ All radios connect to ACRE2's [ground spike antenna](https://acre2.idi-systems.c
 - Connecting takes the radio's antenna off, because the cable goes on the antenna connector: the antenna goes into your inventory (or on the ground if there's no room).
 - While connected, no antenna can be attached.
 - When the cable comes off (disconnected, picked up, or walked away too far), the radio has no antenna. Attach one again (*Radios* > the radio > *Antenna: none*, see above).
+
+### SATCOM antennas from other mods
+
+The radios also connect to these mods' antennas, which work like the ground spike antenna (connect, disconnect and the points above are the same). Nothing to set up: the compatibility is loaded only when the mod is.
+
+| Mod | Antenna |
+|---|---|
+| [[AZM-9GU] Satcom for ACRE2](https://steamcommunity.com/sharedfiles/filedetails/?id=3670774478) | [AZM-9GU] SatCom ACRE |
+| [CTB ACRE UHF SATCOM Antenna](https://steamcommunity.com/sharedfiles/filedetails/?id=3733192126) | CTB Portable UHF SATCOM Antenna |
+
+How far a radio reaches on them is set by those mods.

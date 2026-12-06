@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Added
+
+* Compat - Add connecting all radios to the SATCOM antennas of "[AZM-9GU] Satcom for ACRE2" and "CTB ACRE UHF SATCOM Antenna" (#PR) by Andx
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
