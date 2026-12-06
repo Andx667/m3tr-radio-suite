@@ -5,10 +5,10 @@ Each radio comes with its own antenna fitted. Antennas can be taken off and swap
 !!! info "Requirements"
     Antennas are swapped in the radio window, or through the [ACE3](https://github.com/acemod/ACE3) interaction menu, which also lets you pick which antenna.
 
-| Antenna | Classname | Length | Fitted to |
+| Antenna | Classname | Range like | Fitted to |
 |---|---|---|---|
-| MR3000P Antenna | `m3trs_mr3000p_antenna` | about 0.4 m | MR3000P |
-| M3TR Antenna | `m3trs_m3tr_antenna` | about 0.75 m | MR3000U, MR3000H |
+| MR3000P Antenna | `m3trs_mr3000p_antenna` | a 0.4 m whip | MR3000P |
+| M3TR Antenna | `m3trs_m3tr_antenna` | ACRE2's AN/PRC-117F whip (1.23 m) | MR3000U, MR3000H |
 
 Both antennas fit all radios. The longer M3TR antenna gives an MR3000P more range; the short antenna gives a manpack less.
 
