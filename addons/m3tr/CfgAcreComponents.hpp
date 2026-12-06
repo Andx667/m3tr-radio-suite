@@ -79,14 +79,17 @@ class CfgAcreComponents {
         };
     };
 
-    // Antenna (about 0.75 m). Gain: ACRE2's SEM-52 long antenna (0.9 m, 30-90 MHz).
+    // Antenna (the model's is about 0.75 m). Height and gain are those of ACRE2's AN/PRC-117F
+    // whip (1.23 m, 30-514 MHz): ACRE2 computes the signal at `height` above the carrier's feet, so
+    // the model's length cost the manpacks much of their range, and the SEM-52 gain used before
+    // only covered 30-90 MHz of the MR3000U's band.
     // Same name as the inventory item. TNC like both radios' antenna connectors, so it fits either.
     class GVAR(antenna): ACRE_BaseAntenna {
         name = CSTRING(Antenna_DisplayName);
         shortName = "M3TR";
         connector = CONNECTOR_TNC;
-        height = 0.75;
-        binaryGainFile = "\idi\acre\addons\sys_antenna\binary\sem52_long_gain.aba";
+        height = 1.23;
+        binaryGainFile = "\idi\acre\addons\sys_antenna\binary\Harris_123cm_Whip_gain.aba";
         compatibleRadios[] = {"ACRE_M3TRS_MR3000P", "ACRE_M3TRS_MR3000U", "ACRE_M3TRS_MR3000H"};
         m3trs_isAntenna = 1;
     };
