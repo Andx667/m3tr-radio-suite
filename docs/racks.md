@@ -16,7 +16,7 @@ One rack, `ACRE_M3TRS_VEHICLE` ("Vehicle Radio Rack"), takes all three radios:
 
 The manpacks' mode switch in the vehicle mount works as on the carried radio, including the receive-only RX position, see [MR3000U and MR3000H](m3tr.md).
 
-The rack uses ACRE2's vehicle antenna. A radio taken out of the rack goes back to its own power (MR3000U and MR3000H 10 W, MR3000P 5 W) and antenna.
+The rack uses ACRE2's vehicle antenna (2.7 m vehicle whip), unless the vehicle's rack entry gives other antennas (`defaultComponents[]` in `AcreRacks`, or the components argument of `acre_api_fnc_addRackToVehicle`). A radio taken out of the rack goes back to its own power (MR3000U and MR3000H 10 W, MR3000P 5 W) and antenna.
 
 With [batteries](batteries.md) enabled, a mounted radio runs on vehicle power and the rack charges its battery (2 hours from empty by default, a CBA setting).
 
