@@ -25,10 +25,10 @@ __M3TR Radio Suite__ (M3TRS) is an ACRE2 radio suite built around the M3TR famil
 
 The project is entirely __open-source__ and any contributions are welcome.
 
-Radio Matrix: <https://radio.andx.eu>
-Documentation: <https://andx667.github.io/m3tr-radio-suite/>
-Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3847288712>
-Discord: <https://discord.gg/ag4v6kxYAa>
+Radio Matrix: <https://radio.andx.eu>  
+Documentation: <https://andx667.github.io/m3tr-radio-suite/>  
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3847288712>  
+Discord: <https://discord.gg/ag4v6kxYAa>  
 
 ## Features
 
