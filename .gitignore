@@ -12,5 +12,8 @@ site/
 # sources
 *.pdf
 
-# python (tools/)
+# python
 __pycache__/
+
+# blender backups
+*.blend1

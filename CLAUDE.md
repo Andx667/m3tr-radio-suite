@@ -4,8 +4,9 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
 
 - **Prefix**: `m3trs` (globals `m3trs_<component>_*`, classnames `m3trs_*`)
 - **ACRE2 radio and rack classnames** start with `ACRE_M3TRS_` (e.g. `ACRE_M3TRS_MR3000P`, `ACRE_M3TRS_VEHICLE`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `m3trs_`.
-- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/m3tr-radio-suite/>)
+- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/m3tr-radio-suite/>); real-radio specs in `docs/research.md`, open work in GitHub issues
 - **Hard dependencies**: CBA_A3, ACRE2
+- **Scope**: the Rohde & Schwarz M3TR radio family on ACRE2, with its own feature set (radio window, menus, CTCSS, batteries, swappable antennas, GPS, vehicle racks, radio station). Values follow the real radio (`docs/research.md`) unless a gameplay reason is written down there.
 - **Assets**: based on "R&S Military radio" by ~D-Try~ (Sketchfab, CC BY 4.0) — credit required wherever the mod is published. The model depicts radios of the Rohde & Schwarz M3TR family: the MR3000P handheld and the manpack/vehicle transceiver (MR300xU VHF/UHF or MR300xH HF/VHF, same look), with a shock-mounted vehicle installation and amplifier/filter unit; in-game names use these real-world names (MR3000P, MR3000U, MR3000H), matching ACRE2 (e.g. AN/PRC-152).
 
 ## Guiding principles
@@ -60,7 +61,7 @@ Follow the ACE3 coding guidelines: <https://ace3.acemod.org/wiki/development/cod
 - Macros (`GVAR`, `QGVAR`, `EGVAR`, `FUNC`, `EFUNC`, `QPATHTOF`) instead of hardcoded prefixed strings.
 - Every function has the ACE header (`Author`, description, `Arguments`, `Return Value`, `Example`, `Public`).
 - Typed `params` with defaults; `private` for every local; 4 spaces, no tabs.
-- User-facing text only via `stringtable.xml`.
+- User-facing text only via `stringtable.xml`. Exception: the radio's display texts (`CHANNEL`, `FREQUENCY`, page titles) copy the real radio's display and stay untranslated.
 - Guard clauses with `exitWith` — inside `if/then` it only exits that block.
 - CBA log macros instead of `diag_log`; no RPT spam in normal operation.
 
