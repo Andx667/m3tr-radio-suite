@@ -66,6 +66,9 @@ MAX_TEXTURE_SIZE = 2048
 # build_models_blender.py), for models too big for the default lowest LOD to cast a shadow.
 # icon_view: direction from the model to the camera for the inventory picture; icon_roll
 # turns the picture by that many degrees. icon: False for models without one (props).
+# selections: named selection -> indices into parts (and "display" for the display's faces); those
+# faces get the selection in every visual LOD, for model.cfg animations (the station's radio,
+# hidden while its rack is empty).
 # shadow_box: False leaves out the shadow box, for thin props whose box would cast a solid
 # rectangle; they cast their shadow from the lowest visual LOD.
 # gui: radio GUI background: the parts to show, the camera direction and the knobs. Optional:
@@ -361,6 +364,9 @@ MODELS = {
             "size": [128, 256],
             "selection": "display",
         },
+        # The radio with its display, hidden while the station's rack is empty (model.cfg), which
+        # leaves the empty mount
+        "selections": {"radio": [1, "display"]},
     },
 }
 

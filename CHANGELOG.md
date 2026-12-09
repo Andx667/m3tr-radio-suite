@@ -13,6 +13,14 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Added
+
+* M3TR - Add the M3TR Radio Station (Empty), `m3trs_m3tr_station_empty`: an empty vehicle mount to put your own radio in (#<PR>) by Andx
+
+### Changed
+
+* M3TR - Change the M3TR Radio Station so players can take its radio out and mount their own; the model shows the radio only while one is mounted (#<PR>) by Andx
+
 ### Fixed
 
 * Common - Fix vehicle racks and the radio station not having the vehicle antenna: ACRE2 never attached it, so a mounted radio used its own antenna (#76) by Andx

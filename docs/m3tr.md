@@ -134,6 +134,7 @@ The radio comes with its antenna fitted; spare antennas can be swapped in the ra
 |---|---|
 | `m3trs_m3tr_prop` | Eden and Zeus: *Things > Electronics > MR3000U* |
 | `m3trs_m3tr_station` | Eden and Zeus: *Things > Electronics > M3TR Radio Station*, a usable radio, see [Radio station](racks.md#radio-station) |
+| `m3trs_m3tr_station_empty` | Eden and Zeus: *Things > Electronics > M3TR Radio Station (Empty)*, the station without a radio, see [Radio station](racks.md#radio-station) |
 
 It can also be created by script:
 

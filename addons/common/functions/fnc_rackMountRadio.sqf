@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Mounts a radio in a M3TRS rack: connects the rack's radio connector to the radio's vehicle connector, so the radio uses the rack's antenna, and sets the radio's rackPower state to the transmit power in the rack's entry for that radio. ACRE2 rack interface.
+ * Mounts a radio in a M3TRS rack: connects the rack's radio connector to the radio's vehicle connector, so the radio uses the rack's antenna, sets the radio's rackPower state to the transmit power in the rack's entry for that radio, and shows the radio on the rack object's model (fnc_rackShowRadio, fnc_updateDisplay). ACRE2 rack interface.
  *
  * Arguments:
  * 0: Rack ID <STRING>
@@ -38,3 +38,12 @@ if (!_remote) then {
     [_radioId, "setState", ["rackPower", _power]] call acre_sys_data_fnc_dataEvent;
 };
 if (_boot) then {[_radioId] call FUNC(startBoot)};
+
+// The object's model may show the radio (the radio station): animateSource is global, the display
+// is lit locally on every machine (this event runs on each). A radio that boots now lights it
+// through setOnOffState.
+if (!_remote) then {[_rackId, true] call FUNC(rackShowRadio)};
+if (hasInterface) then {
+    private _object = [_rackId] call acre_sys_rack_fnc_getVehicleFromRack;
+    if (!isNull _object) then {[_object, !isNil "_radioOn" && {_radioOn > 0}] call FUNC(updateDisplay)};
+};
