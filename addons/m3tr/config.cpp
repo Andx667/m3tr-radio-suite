@@ -10,7 +10,7 @@ class CfgPatches {
         // m3trs_mr3000p provides the whip antenna textures
         requiredAddons[] = {"m3trs_common", "m3trs_mr3000p"};
         units[] = {QGVAR(prop), QGVAR(station), QGVAR(station_empty)};
-        weapons[] = {QUOTE(RADIO_CLASS), QUOTE(RADIO_CLASS_H), QUOTE(RADIO_CLASS_OLD), QGVAR(antenna), QGVAR(gpsAntenna)};
+        weapons[] = {QUOTE(RADIO_CLASS), QUOTE(RADIO_CLASS_H), QGVAR(antenna), QGVAR(gpsAntenna)};
         VERSION_CONFIG;
     };
 };

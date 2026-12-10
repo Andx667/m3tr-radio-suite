@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Removed
+
+* M3TR - Remove the old manpack classname `ACRE_M3TRS_M3TR`, deprecated since 1.0.0: use `ACRE_M3TRS_MR3000U` (#PR) by Andx
+
 ### Added
 
 * M3TR - Add the M3TR Radio Station (Empty), `m3trs_m3tr_station_empty`: an empty vehicle mount to put your own radio in (#79) by Andx
