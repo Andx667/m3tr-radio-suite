@@ -8,16 +8,6 @@ if (isServer) then {
 
 if (!hasInterface) exitWith {};
 
-// Deprecated radio items become their successor before ACRE2 looks at them (replaceDeprecatedItems)
-["loadout", {
-    params ["_unit"];
-    [_unit] call FUNC(replaceDeprecatedItems);
-}] call CBA_fnc_addPlayerEventHandler;
-["unit", {
-    params ["_unit"];
-    [_unit] call FUNC(replaceDeprecatedItems);
-}, true] call CBA_fnc_addPlayerEventHandler;
-
 // On the machine of the player who connected the ground spike antenna, where the antenna item goes
 [QGVAR(antennaRemovedForGroundSpike), {
     params ["_radioId", "_unit"];

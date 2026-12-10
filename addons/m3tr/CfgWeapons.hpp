@@ -45,20 +45,6 @@ class CfgWeapons {
 
     M3TRS_RADIO_IDS(ACRE_M3TRS_MR3000H)
 
-    // Deprecated classname (script_component.hpp), hidden. Not an ACRE2 radio itself
-    // (acre_hasUnique = 0): common swaps it for an MR3000U in players' inventories
-    // (m3trs_replacedBy), and ACRE2 mounts an MR3000U in racks that name it (acre_baseClass).
-    // Its ID classes, e.g. from loadouts saved while it was in use, are MR3000Us too.
-    class RADIO_CLASS_OLD: RADIO_CLASS {
-        scope = 1;
-        scopeCurator = 0;
-        acre_hasUnique = 0;
-        acre_baseClass = QUOTE(RADIO_CLASS);
-        m3trs_replacedBy = QUOTE(RADIO_CLASS);
-    };
-
-    M3TRS_RADIO_IDS_AS(ACRE_M3TRS_M3TR,ACRE_M3TRS_MR3000U)
-
     // GPS antenna for the manpacks' GPS socket (common's attachGpsAntenna, m3trs_gpsAntenna)
     class GVAR(gpsAntenna): CBA_MiscItem {
         author = AUTHOR;
