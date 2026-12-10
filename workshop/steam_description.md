@@ -1,5 +1,7 @@
 # M3TR Radio Suite
 
+> **Update 2.0:** The old manpack classname ACRE_M3TRS_M3TR is gone. Missions that still use it need ACRE_M3TRS_MR3000U instead.
+
 **M3TR Radio Suite** (M3TRS) is an ACRE2 radio suite built around the M3TR family of military radios: the MR3000P handheld and the MR3000U and MR3000H manpacks, which also mount in vehicles and as a radio station.
 
 # Requirements
@@ -14,7 +16,7 @@
 - Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), headset or loudspeaker, battery, antenna, GPS position and link status
 - GPS built into the MR3000P, and a GPS antenna for the manpacks; the LINK page shows the grid of the station last heard
 - Receive-only (RX) position on the manpacks' mode switch
-- Vehicle racks for all radios (manpacks at 50 W in their vehicle mount, MR3000P at 10 W) and a placeable M3TR radio station
+- Vehicle racks for all radios (manpacks at 50 W in their vehicle mount, MR3000P at 10 W) and placeable M3TR radio stations: one with a radio players can take out, one empty for their own
 - Swappable antennas that change the radio's range, swapped in the radio window or with ACE3
 - Connect to ACRE2's ground spike antenna and the SATCOM antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
 - Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3, and charged in vehicle racks

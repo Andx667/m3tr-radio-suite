@@ -13,9 +13,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
-### Removed
-
-* M3TR - Remove the old manpack classname `ACRE_M3TRS_M3TR`, deprecated since 1.0.0: use `ACRE_M3TRS_MR3000U` (#80) by Andx
+## [2.0.0] - 2026-12-10
 
 ### Added
 
@@ -24,6 +22,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 ### Changed
 
 * M3TR - Change the M3TR Radio Station so players can take its radio out and mount their own; the model shows the radio only while one is mounted (#79) by Andx
+
+### Removed
+
+* M3TR - Remove the old manpack classname `ACRE_M3TRS_M3TR`, deprecated since 1.0.0: use `ACRE_M3TRS_MR3000U` (#80) by Andx
 
 ### Fixed
 

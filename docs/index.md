@@ -13,7 +13,7 @@ Get it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetail
 - Radio menus: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), headset or loudspeaker, battery, antenna, GPS position and link status
 - GPS built into the MR3000P, and a [GPS antenna](antennas.md#gps-antenna) for the manpacks; the LINK page shows the grid of the station last heard
 - Receive-only (RX) position on the [manpacks'](m3tr.md) mode switch
-- [Vehicle racks](racks.md) for all radios, and a placeable M3TR radio station
+- [Vehicle racks](racks.md) for all radios, and placeable M3TR radio stations: one with a radio players can take out, one empty for their own
 - Swappable [antennas](antennas.md) that change the radio's range, swapped in the radio window or with ACE3
 - Connect to ACRE2's [ground spike antenna](antennas.md#ground-spike-antenna) and the [SATCOM antennas](antennas.md#satcom-antennas-from-other-mods) of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
 - Optional [batteries](batteries.md) that drain, swapped in the radio window or with ACE3, and charged in vehicle racks
