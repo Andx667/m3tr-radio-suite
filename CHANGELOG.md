@@ -15,7 +15,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Removed
 
-* M3TR - Remove the old manpack classname `ACRE_M3TRS_M3TR`, deprecated since 1.0.0: use `ACRE_M3TRS_MR3000U` (#PR) by Andx
+* M3TR - Remove the old manpack classname `ACRE_M3TRS_M3TR`, deprecated since 1.0.0: use `ACRE_M3TRS_MR3000U` (#80) by Andx
 
 ### Added
 
