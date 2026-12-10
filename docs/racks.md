@@ -75,15 +75,22 @@ The rack arguments are ACRE2's: rack class, name, short name, radio removable, a
 
 ## Radio station
 
-`m3trs_m3tr_station` ("M3TR Radio Station") is a placeable MR3000U in its vehicle mount, for a command post, a base or a checkpoint. Find it in Eden and Zeus under *Things > Electronics*, or create it by script:
+The radio station is a placeable M3TR vehicle mount, for a command post, a base or a checkpoint. Find it in Eden and Zeus under *Things > Electronics*:
+
+| Classname | Name | Radio |
+|---|---|---|
+| `m3trs_m3tr_station` | M3TR Radio Station | An MR3000U mounted |
+| `m3trs_m3tr_station_empty` | M3TR Radio Station (Empty) | None: players mount their own |
+
+Or create it by script:
 
 ```sqf
 private _station = createVehicle ["m3trs_m3tr_station", getPosATL player, [], 0, "CAN_COLLIDE"];
 ```
 
-- It has one vehicle rack with an MR3000U mounted: 50 W and the vehicle antenna, like in a vehicle.
+- It has one vehicle rack (*Mount*): a mounted radio gets the vehicle antenna and the rack's power, like in a vehicle (manpacks 50 W, MR3000P 10 W).
 - Anyone on foot within 10 m can use it: ACE3 interaction on the station > *Racks*, then use the radio like a vehicle's.
-- The radio can't be taken out.
+- The radio can be taken out, and any M3TR radio can be mounted, through the same *Racks* menu. The model shows the manpack in the mount while one is mounted; the MR3000P goes in a vehicle adapter that isn't shown, so the mount looks empty while it works.
 - Switch its radio to the loudspeaker on the AUDIO menu page so everyone at the station hears the net.
 - Its rack sets itself up once the first player is in the mission. Its channels come from that player's preset, like a vehicle's racks.
 - Its display is lit while its radio is on, so you can see from a distance whether the station is switched on.
