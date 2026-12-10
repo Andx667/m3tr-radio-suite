@@ -1,5 +1,7 @@
 # M3TR Radio Suite
 
+> **Update 2.0:** The old manpack classname ACRE_M3TRS_M3TR is gone. Missions that still use it need ACRE_M3TRS_MR3000U instead.
+
 **M3TR Radio Suite** (M3TRS) is an ACRE2 radio suite built around the M3TR family of military radios: the MR3000P handheld and the MR3000U and MR3000H manpacks, which also mount in vehicles and as a radio station.
 
 # Requirements
