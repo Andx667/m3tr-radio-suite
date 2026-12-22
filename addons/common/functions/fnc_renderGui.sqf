@@ -119,7 +119,7 @@ if (!isNull _batteryButton) then {
 };
 // Antenna connector and GPS socket (onConnector): only for carried radios, a racked one uses the
 // rack's antenna
-private _carried = _radioId in ([player] call FUNC(getCarriedRadios));
+private _carried = _radioId in ([acre_player] call FUNC(getCarriedRadios));
 // Antenna and GPS antenna pictures on their connectors while connected. Without the
 // antenna state a radio still has its own antenna (see menuAntenna), without the GPS one none.
 {
@@ -136,7 +136,7 @@ if (!isNull _antennaButton) then {
     private _fitted = [_radioId, "getState", "antenna"] call acre_sys_data_fnc_dataEvent;
     if (isNil "_fitted") then {_fitted = ""};
     private _groundSpike = [_radioId, "getState", "externalAntennaConnected"] call acre_sys_data_fnc_dataEvent;
-    private _spare = (items player) select {getNumber (configFile >> "CfgAcreComponents" >> _x >> "m3trs_isAntenna") == 1};
+    private _spare = (items acre_player) select {getNumber (configFile >> "CfgAcreComponents" >> _x >> "m3trs_isAntenna") == 1};
     _antennaButton ctrlSetTooltip (switch (true) do {
         case (!isNil "_groundSpike" && {_groundSpike select 0}): {LLSTRING(GroundSpikeConnected)};
         case (_fitted != ""): {format [LLSTRING(RemoveItem), getText (configFile >> "CfgWeapons" >> _fitted >> "displayName")]};
@@ -153,7 +153,7 @@ if (!isNull _gpsButton) then {
     private _item = getText (([_radioId] call FUNC(getRadioConfig)) >> "m3trs_gpsAntenna");
     _gpsButton ctrlSetTooltip (switch (true) do {
         case (_attached != ""): {format [LLSTRING(RemoveItem), getText (configFile >> "CfgWeapons" >> _attached >> "displayName")]};
-        case (_item == "" || {!(_item in (items player))}): {LLSTRING(NoGpsAntenna)};
+        case (_item == "" || {!(_item in (items acre_player))}): {LLSTRING(NoGpsAntenna)};
         default {format [LLSTRING(AttachItem), getText (configFile >> "CfgWeapons" >> _item >> "displayName")]};
     });
 };
