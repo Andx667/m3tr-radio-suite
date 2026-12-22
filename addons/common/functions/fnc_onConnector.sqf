@@ -22,14 +22,14 @@
 params ["_ctrl", "_button"];
 
 private _radioId = GVAR(currentRadioId);
-if (_button != 0 || {!(_radioId in ([player] call FUNC(getCarriedRadios)))}) exitWith {};
+if (_button != 0 || {!(_radioId in ([acre_player] call FUNC(getCarriedRadios)))}) exitWith {};
 
 private _done = if (ctrlIDC _ctrl == IDC_GPS) then {
-    [_radioId, player] call FUNC(removeGpsAntenna) || {[_radioId, player] call FUNC(attachGpsAntenna)}
+    [_radioId, acre_player] call FUNC(removeGpsAntenna) || {[_radioId, acre_player] call FUNC(attachGpsAntenna)}
 } else {
-    [_radioId, player] call FUNC(removeAntenna) || {
-        private _carried = (items player) select {getNumber (configFile >> "CfgAcreComponents" >> _x >> "m3trs_isAntenna") == 1};
-        _carried isNotEqualTo [] && {[_radioId, player, _carried select 0] call FUNC(attachAntenna)}
+    [_radioId, acre_player] call FUNC(removeAntenna) || {
+        private _carried = (items acre_player) select {getNumber (configFile >> "CfgAcreComponents" >> _x >> "m3trs_isAntenna") == 1};
+        _carried isNotEqualTo [] && {[_radioId, acre_player, _carried select 0] call FUNC(attachAntenna)}
     }
 };
 if (_done) then {

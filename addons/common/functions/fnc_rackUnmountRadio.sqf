@@ -36,4 +36,4 @@ if (_remote) exitWith {};
 
 // Back on its battery from now on
 [_radioId] call FUNC(updateBattery);
-[_radioId, "setState", ["rackPower", 0]] call acre_sys_data_fnc_dataEvent;
+[_radioId, "setStateCritical", ["rackPower", 0]] call acre_sys_data_fnc_dataEvent;
