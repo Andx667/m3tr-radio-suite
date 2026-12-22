@@ -29,9 +29,9 @@ private _bootStart = [_radioId, "getState", "bootStart"] call acre_sys_data_fnc_
 GVAR(bootScreen) = _on && {!isNil "_bootStart"} && {CBA_missionTime - _bootStart < BOOT_SCREEN_TIME};
 private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
 private _volume = [_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent;
-// Mode switch: 0 OFF, 1 RX (receive only), 2 RX-TX
+// Mode switch: 0 OFF, 1 RX (receive only), 2 RX-TX; radioOn, so an empty radio keeps its position
 private _rxOnly = [_radioId, "getState", "rxOnly"] call acre_sys_data_fnc_dataEvent;
-private _mode = [0, [2, 1] select (!isNil "_rxOnly" && {_rxOnly})] select _on;
+private _mode = [0, [2, 1] select (!isNil "_rxOnly" && {_rxOnly})] select (([_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) > 0);
 
 // The dialog's LCD controls, looked up once per dialog (openGui clears the list)
 if (GVAR(lcdControls) isEqualTo []) then {
@@ -104,11 +104,11 @@ if (!isNull _batteryButton) then {
     if !(GVAR(batteryAnimating)) then {
         (_display displayCtrl IDC_BATTERY_PICTURE) ctrlShow (_charge >= 0);
     };
-    private _clickable = GVAR(batteries) && {_radioId in ([player] call FUNC(getCarriedRadios))};
+    private _clickable = GVAR(batteries) && {_radioId in ([acre_player] call FUNC(getCarriedRadios))};
     _batteryButton ctrlShow _clickable;
     if (!_clickable) exitWith {};
     private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "m3trs_battery");
-    private _counts = ((magazinesAmmo player) select {(_x select 0) == _battery}) apply {_x select 1};
+    private _counts = ((magazinesAmmo acre_player) select {(_x select 0) == _battery}) apply {_x select 1};
     private _slot = getText (configFile >> getText (GVAR(currentGuiConfig) >> "m3trs_dialog") >> "m3trs_batteryButton") == "slot";
     _batteryButton ctrlSetTooltip (switch (true) do {
         case (_slot && {_charge >= 0}): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};

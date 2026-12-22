@@ -55,7 +55,8 @@ switch (_knob) do {
     };
     case "power": {
         // OFF, RX (receive only), RX-TX. Switching on from OFF passes RX first, like the real switch.
-        private _on = ([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) > 0;
+        // radioOn, not getOnOffState: a radio with an empty battery reports off but is switched on.
+        private _on = ([_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) > 0;
         private _rxOnly = [_radioId, "getState", "rxOnly"] call acre_sys_data_fnc_dataEvent;
         private _position = [0, [2, 1] select (!isNil "_rxOnly" && {_rxOnly})] select _on;
         private _new = ((_position + _step) max 0) min 2;
