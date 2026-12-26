@@ -27,7 +27,7 @@ private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc
 private _lines = switch (true) do {
     case (!isNil "_rackPower" && {_rackPower > 0}): {
         switch (true) do {
-            case (!GVAR(batteries) || {_charge < 0}): {["EXT", "VEHICLE POWER"]};
+            case (!GVAR(batteries) || _charge < 0): {["EXT", "VEHICLE POWER"]};
             case (_charge >= 1): {["EXT", "BATTERY FULL"]};
             case (GVAR(rackChargeTime) <= 0): {["EXT", format ["BATTERY %1%2", round (_charge * 100), "%"]]};
             default {["EXT", format ["CHARGING %1%2", floor (_charge * 100), "%"]]};

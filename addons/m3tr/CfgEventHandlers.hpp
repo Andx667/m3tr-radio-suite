@@ -1,8 +1,8 @@
 class Extended_InitPost_EventHandlers {
     class GVAR(station) {
         class ADDON {
-            serverInit = QUOTE(_this call EFUNC(common,initStation));
-            clientInit = QUOTE(_this call EFUNC(common,initDisplay));
+            serverInit = QUOTE(call EFUNC(common,initStation));
+            clientInit = QUOTE(call EFUNC(common,initDisplay));
         };
     };
 };

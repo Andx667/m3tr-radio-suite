@@ -24,7 +24,7 @@
 params ["", "_button"];
 
 private _radioId = GVAR(currentRadioId);
-if (_button != 0 || {!GVAR(batteries)} || {GVAR(batteryAnimating)} || {!(_radioId in ([acre_player] call FUNC(getCarriedRadios)))}) exitWith {};
+if (_button != 0 || {!GVAR(batteries)} || GVAR(batteryAnimating) || {!(_radioId in ([acre_player] call FUNC(getCarriedRadios)))}) exitWith {};
 
 private _mode = getText (configFile >> getText (GVAR(currentGuiConfig) >> "m3trs_dialog") >> "m3trs_batteryButton");
 if (_mode == "slot" && {([_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent) >= 0}) exitWith {
